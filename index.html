@@ -2685,7 +2685,7 @@ function drawBowl(g,e,x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.
   g.restore()}
 function lightShopRows(pb,withLat){const P=G.P,I=lightInv(),row=(k,pr,a,x)=>`<div class="item"><div class="ic">${lico(k,36)}</div><div class="tx"><b>${k==='laterne'?'Laterne':LIGHT[k].nm}</b><span class="chips">${chip('sicht',k==='laterne'?'4':LIGHT[k].r)}${k==='laterne'?chip('haken','immer'):chip('sanduhr',LIGHT[k].n)}${k!=='laterne'?chip('rucksack',I[k]):''}</span></div>${x||pb(a,`data-w="${k}"`,pr,P.kerne<pr)}</div>`;
   return row('kerze',5,'buyL')+row('fackel',lPrice('fackel'),'buyL')+(withLat?(I.lat?row('laterne',0,'','<span class="upMax">'+ico('haken',22)+'</span>'):row('laterne',90,'buyLat')):'')}
-function qSetup(L,sv){L.q=sv&&sv.q?sv.q:{};L.qe=[];for(const id of QDEF[L.idx]||[]){L.q[id]=L.q[id]||{s:0,f:{}};const n0=L.qe.length;try{QSET[id](L,L.q[id])}catch(e){console.warn('Nebenaufgabe '+id+' passt nicht auf diese Karte',e);L.qe.length=n0}}
+function qSetup(L,sv){L.q=sv&&sv.q?sv.q:{};L.qe=[];for(const id of QDEF[L.idx]||[]){L.q[id]=L.q[id]||{s:0,f:{}};const n0=L.qe.length;try{QSET[id](L,L.q[id])}catch(e){console.warn('Nebenaufgabe '+id+' passt nicht auf diese Karte',e);L.qe.length=n0;if(!(L.q[id].s>0))delete L.q[id]}}
   L.foes=L.foes.filter(f=>f.q||!L.qe.some(e=>hd(e.c,e.r,f.c,f.r)<=2));L.traps=[];const m=L.world;for(let i=0;i<m.t.length;i++)if(m.t[i].trap)L.traps.push(i)}
 const QSET={
  muehle(L,Q){const m=L.world,rnd=mulberry(L.seed^0x4d55),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),wet=(c,r)=>nbs(c,r).some(([a,b])=>m.inb(a,b)&&m.T(a,b).k==='water');
@@ -6361,11 +6361,13 @@ function kristFight(g,fx,base,fs,mx){if(!K)return;const F=K.F,now=performance.no
      Haben alle drei gerufen, öffnet sich weit draußen eine verborgene Echogrotte mit Truhe: Echomuschel (+1 Sicht, +5 % Volltreffer).
    Ausrüstung zum Finden: Kristallschwert und Tropfsteinpanzer.
    Pippo: Paare finden mit Kristall-Karten (Art 'kmemo', läuft als 'memo' mit GK.kris, eigener Siegzähler gkS().km). */
-QDEF[14]=['edelstein15','floss15','echo15'];GKLAND[14]='kmemo';
+QDEF[14]=['edelstein15','floss15','echo15'];
+/* Auftraggeber nahe beim Dorf; ist dort kein Platz, etwas weiter weg suchen (vorher fehlte dann die ganze Aufgabe) */
+function qNearV(L,rnd,dv,RS){return qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=9,RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=16,RS)}GKLAND[14]='kmemo';
 const Q15={edelstein15:1,floss15:1,echo15:1};Object.assign(Q15L,{kristall15:1,holz15:1,flossbau15:1,echo15:1,grotte15:1});
 const KGEM=[{c:'#e8453c',d:'#7a1a14',l:'#ffc0b0'},{c:'#38b85a',d:'#145a24',l:'#c0ffcc'},{c:'#3c8ce8',d:'#14347a',l:'#c0dcff'}];
 QSET.edelstein15=(L,Q)=>{const rnd=mulberry(L.seed^0xf101),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
-  const gp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'glimmer',typ:'npc',look:'maus',n:'Edelsteinsammlerin Glimmer',fur:'gold',cl:'#8a6ad0',c:gp[0],r:gp[1]});
+  const gp=qNearV(L,rnd,dv,RS);L.qe.push({id:'glimmer',typ:'npc',look:'maus',n:'Edelsteinsammlerin Glimmer',fur:'gold',cl:'#8a6ad0',c:gp[0],r:gp[1]});
   const ks=()=>L.qe.filter(e=>e.look==='kristall15');
   for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=10&&dv(c,r)<=30&&ks().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6,RS);
     if(p)L.qe.push({id:'kr'+i,typ:'qobj',look:'kristall15',n:'Kristall',c:p[0],r:p[1],col:i,hide:Q.s!==1||!!Q.f['kr'+i]})}};
@@ -6384,14 +6386,14 @@ function kfQuestFerry(L,RS){const m=L.world,W=m.w,H=m.h,v=L.vil,T=(c,r)=>m.t[r*W
 function kfAddFerry(L,path){L.ferries=L.ferries||[];const i=L.ferries.length,f={aL:path[0],a:path[1],w:path.slice(1,-1),b:path[path.length-2],bL:path[path.length-1]};L.ferries.push(f);return i}
 function kfRafts(L,i){const f=L.ferries[i];for(const[k,p,o]of[['a',f.a,f.aL],['b',f.b,f.bL]]){L.qe.push({id:'fa'+i+k,typ:'qobj',look:'faehre15',line:i,end:k,n:'Floß',c:p[0],r:p[1]});L.foes=L.foes.filter(x=>x.q||hd(x.c,x.r,o[0],o[1])>1)}}
 QSET.floss15=(L,Q)=>{const rnd=mulberry(L.seed^0xf102),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),path=kfQuestFerry(L,RS);
-  if(!path){Q.none=1;const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'ruder',typ:'npc',look:'maus',n:'Floßbauer Ruder',fur:'schoko',cl:'#4a8ab0',c:p[0],r:p[1]});return}
+  if(!path){Q.none=1;const p=qNearV(L,rnd,dv,RS);L.qe.push({id:'ruder',typ:'npc',look:'maus',n:'Floßbauer Ruder',fur:'schoko',cl:'#4a8ab0',c:p[0],r:p[1]});return}
   Q.none=0;Q.fe=path;const rp=qNb(L,path[0],RS)||qSpot(L,rnd,(c,r)=>hd(c,r,path[0][0],path[0][1])<=3,RS);L.qe.push({id:'ruder',typ:'npc',look:'maus',n:'Floßbauer Ruder',fur:'schoko',cl:'#4a8ab0',c:rp[0],r:rp[1]});
   if(Q.s>=2)kfAddFerry(L,path);else L.qe.push({id:'flossbau15',typ:'qobj',look:'flossbau15',n:'Halbes Floß',c:path[1][0],r:path[1][1]});
   const hs=()=>L.qe.filter(e=>e.look==='holz15'),T=(c,r)=>L.world.T(c,r);
   for(let i=0;i<4;i++){const ok=(c,r)=>dv(c,r)>=6&&dv(c,r)<=26&&hs().every(e=>hd(c,r,e.c,e.r)>=6);const p=qSpot(L,rnd,(c,r)=>ok(c,r)&&T(c,r).k==='shore',RS)||qSpot(L,rnd,ok,RS);
     if(p)L.qe.push({id:'ho'+i,typ:'qobj',look:'holz15',n:'Treibholz',c:p[0],r:p[1],hide:Q.s!==1||!!Q.f['ho'+i]})}};
 QSET.echo15=(L,Q)=>{const rnd=mulberry(L.seed^0xf103),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),m=L.world;
-  const wp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'widerhall',typ:'npc',look:'maus',n:'Höhlenforscher Widerhall',fur:'silber',cl:'#3aa8a0',c:wp[0],r:wp[1]});
+  const wp=qNearV(L,rnd,dv,RS);L.qe.push({id:'widerhall',typ:'npc',look:'maus',n:'Höhlenforscher Widerhall',fur:'silber',cl:'#3aa8a0',c:wp[0],r:wp[1]});
   const es=()=>L.qe.filter(e=>e.look==='echo15');
   for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=8&&dv(c,r)<=28&&es().every(e=>hd(c,r,e.c,e.r)>=9),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&es().every(e=>hd(c,r,e.c,e.r)>=4),RS);
     if(p)L.qe.push({id:'ec'+i,typ:'qobj',look:'echo15',n:'Echostein',c:p[0],r:p[1],ok:!!Q.f['ec'+i]})}
@@ -6676,18 +6678,18 @@ QDEF[15]=['kuchen16','geroell16','salam16'];
 const Q16={kuchen16:1,geroell16:1,salam16:1},Q16L={zutat16:1,geroell16:1,glimma16:1,flaemmchen16:1};
 const ZUT16=['Honig','Beeren','Haselnuss'];
 QSET.kuchen16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a1),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
-  const kp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'krume',typ:'npc',look:'maus',n:'Festbäckerin Krume',fur:'zimt',cl:'#f0e0c0',c:kp[0],r:kp[1]});
+  const kp=qNearV(L,rnd,dv,RS);L.qe.push({id:'krume',typ:'npc',look:'maus',n:'Festbäckerin Krume',fur:'zimt',cl:'#f0e0c0',c:kp[0],r:kp[1]});
   const zs=()=>L.qe.filter(e=>e.look==='zutat16');
   for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=10&&dv(c,r)<=30&&zs().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&zs().every(e=>hd(c,r,e.c,e.r)>=4),RS);
     if(p)L.qe.push({id:'zu'+i,typ:'qobj',look:'zutat16',n:ZUT16[i],c:p[0],r:p[1],col:i,hide:Q.s!==1||!!Q.f['zu'+i]})}};
 const GER16=[{fur:'zimt',cl:'#6a9a3a'},{fur:'braun',cl:'#c86a3a'},{fur:'schoko',cl:'#3a7ab0'}];
 QSET.geroell16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a2),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
-  const kp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'knolle',typ:'npc',look:'maus',n:'Wurzelhüterin Knolle',fur:'schoko',cl:'#5a9a3a',c:kp[0],r:kp[1]});
+  const kp=qNearV(L,rnd,dv,RS);L.qe.push({id:'knolle',typ:'npc',look:'maus',n:'Wurzelhüterin Knolle',fur:'schoko',cl:'#5a9a3a',c:kp[0],r:kp[1]});
   const gs=()=>L.qe.filter(e=>e.look==='geroell16');
   for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=8&&dv(c,r)<=28&&gs().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&gs().every(e=>hd(c,r,e.c,e.r)>=4),RS);
     if(p){const ok=(Q.f['ge'+i]||0)>=3;L.qe.push(Object.assign({id:'ge'+i,typ:'qobj',look:'geroell16',n:ok?'Wurzelpfleger':'Geröll',c:p[0],r:p[1],ok},GER16[i]))}}};
 QSET.salam16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a3),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),m=L.world;
-  const gp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'glimma',typ:'qobj',look:'glimma16',n:'Salamandermama Glimma',c:gp[0],r:gp[1]});
+  const gp=qNearV(L,rnd,dv,RS);L.qe.push({id:'glimma',typ:'qobj',look:'glimma16',n:'Salamandermama Glimma',c:gp[0],r:gp[1]});
   const glut=(c,r)=>nbs(c,r).some(([a,b])=>m.inb(a,b)&&m.T(a,b).k==='lava');
   const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=12&&dv(c,r)<=30&&glut(c,r),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=12&&dv(c,r)<=30,RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=8,RS);
   if(p)L.qe.push({id:'flaemmchen',typ:'qobj',look:'flaemmchen16',n:'Salamanderkind Flämmchen',c:p[0],r:p[1],hide:Q.s!==1||!!Q.f.kid})};
