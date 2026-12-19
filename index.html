@@ -1511,14 +1511,15 @@ CAPYIMG['sh|']=capySvgImg(CAPYSH);capyImg('braun','rot');
 function capyPlate(g){g.beginPath();g.moveTo(-7,-15);g.quadraticCurveTo(1,-18.2,9,-14.4);g.quadraticCurveTo(12.4,-7.5,7.4,-2);g.quadraticCurveTo(0,.4,-6,-2);g.quadraticCurveTo(-10,-8,-7,-15);g.closePath()}
 function drawCapyArmor(g,it,t){const ty=ATYP[it.n]||'leder',rim=it.stufe>=3?'#f2c040':it.stufe>=1?'#c08a48':null,OL='#3b2412';g.save();g.lineJoin='round';g.lineCap='round';
   if(ty==='schuh'){for(const fx of[-5.6,5.6]){g.fillStyle='#8a5a2e';g.strokeStyle=OL;g.lineWidth=.6;ell(g,fx,.4,5.6,1.7);g.fill();g.stroke();g.strokeStyle='#e8d6b0';g.lineWidth=.35;g.beginPath();for(const k of[-3,-1,1,3]){g.moveTo(fx+k,-.9);g.lineTo(fx+k*.9,1.7)}g.moveTo(fx-4.6,.4);g.lineTo(fx+4.6,.4);g.stroke()}if(rim){g.strokeStyle=rim;g.lineWidth=.6;for(const fx of[-5.6,5.6]){ell(g,fx,.4,5.6,1.7);g.stroke()}}g.restore();return}
-  if(ty==='nuss'||ty==='kaefer'){const cx=1.6,cy=-8.6,rx=8.2,ry=7.4;const gr=g.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);if(ty==='nuss'){gr.addColorStop(0,'#d09a5c');gr.addColorStop(1,'#7a4a20')}else{gr.addColorStop(0,'#4f9a90');gr.addColorStop(.55,'#1f4746');gr.addColorStop(1,'#10282a')}
+  if(ty==='nuss'||ty==='kaefer'||ty==='kschild'){const cx=1.6,cy=-8.6,rx=8.2,ry=7.4;const gr=g.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);if(ty==='kschild'){gr.addColorStop(0,'#bfe6ff');gr.addColorStop(.5,'#3c8ce8');gr.addColorStop(1,'#14347a')}else if(ty==='nuss'){gr.addColorStop(0,'#d09a5c');gr.addColorStop(1,'#7a4a20')}else{gr.addColorStop(0,'#4f9a90');gr.addColorStop(.55,'#1f4746');gr.addColorStop(1,'#10282a')}
     g.fillStyle=gr;ell(g,cx,cy,rx,ry,-.08);g.fill();g.strokeStyle=OL;g.lineWidth=.7;g.stroke();
-    if(ty==='nuss'){g.strokeStyle='rgba(70,40,15,.55)';g.lineWidth=.45;for(const k of[-3,0,3]){g.beginPath();g.moveTo(cx+k*.8,cy-ry+.4);g.quadraticCurveTo(cx+k*1.5,cy,cx+k*.8,cy+ry-.4);g.stroke()}}else{g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=.6;g.beginPath();g.moveTo(cx,cy-ry);g.lineTo(cx,cy+ry);g.stroke()}
+    if(ty==='nuss'){g.strokeStyle='rgba(70,40,15,.55)';g.lineWidth=.45;for(const k of[-3,0,3]){g.beginPath();g.moveTo(cx+k*.8,cy-ry+.4);g.quadraticCurveTo(cx+k*1.5,cy,cx+k*.8,cy+ry-.4);g.stroke()}}else if(ty==='kschild'){g.fillStyle='rgba(225,246,255,.85)';g.strokeStyle='#14347a';g.lineWidth=.4;g.beginPath();g.moveTo(cx,cy-4.6);g.lineTo(cx+3,cy);g.lineTo(cx,cy+4.6);g.lineTo(cx-3,cy);g.closePath();g.fill();g.stroke()}else{g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=.6;g.beginPath();g.moveTo(cx,cy-ry);g.lineTo(cx,cy+ry);g.stroke()}
     const sh=ty==='kaefer'?.35+.25*Math.sin(t*2):.3;g.fillStyle=`rgba(255,250,230,${sh})`;ell(g,cx-3.4,cy-3.4,1.6,3.2,-.5);g.fill();
     if(rim){g.strokeStyle=rim;g.lineWidth=1.1;g.beginPath();g.ellipse(cx,cy,rx,ry,-.08,Math.PI*1.08,Math.PI*1.92);g.stroke()}}
-  else{const gr=g.createLinearGradient(-6,-17,8,-1);if(ty==='sonne'){gr.addColorStop(0,'#ffe68a');gr.addColorStop(.5,'#f2a628');gr.addColorStop(1,'#c0461c');g.shadowColor='#ffb02a';g.shadowBlur=4+2*Math.sin(t*3)}else if(ty==='fell'){gr.addColorStop(0,'#b0804e');gr.addColorStop(1,'#6a4428')}else{gr.addColorStop(0,'#b07a44');gr.addColorStop(1,'#6a3f1e')}
+  else{const gr=g.createLinearGradient(-6,-17,8,-1);if(ty==='sonne'){gr.addColorStop(0,'#ffe68a');gr.addColorStop(.5,'#f2a628');gr.addColorStop(1,'#c0461c');g.shadowColor='#ffb02a';g.shadowBlur=4+2*Math.sin(t*3)}else if(ty==='fell'){gr.addColorStop(0,'#b0804e');gr.addColorStop(1,'#6a4428')}else if(ty==='glitzer'){gr.addColorStop(0,'#d8c8ff');gr.addColorStop(.5,'#8a6ad0');gr.addColorStop(1,'#3a2a7a');g.shadowColor='#c8b0ff';g.shadowBlur=3+2*Math.sin(t*3)}else{gr.addColorStop(0,'#b07a44');gr.addColorStop(1,'#6a3f1e')}
     g.fillStyle=gr;capyPlate(g);g.fill();g.shadowBlur=0;g.strokeStyle=ty==='sonne'?'#7a3410':OL;g.lineWidth=.7;g.stroke();
     if(ty==='leder'){g.save();capyPlate(g);g.clip();g.setLineDash([.8,.8]);g.strokeStyle='#ecc890';g.lineWidth=.35;g.beginPath();g.moveTo(-5.6,-13.6);g.quadraticCurveTo(1,-16.4,7.8,-13.2);g.quadraticCurveTo(10.8,-7.5,6.6,-3.2);g.stroke();g.setLineDash([]);g.restore();g.strokeStyle='rgba(60,35,15,.5)';g.lineWidth=.4;g.beginPath();g.moveTo(2.4,-16.2);g.lineTo(2.6,-1.2);g.stroke();g.fillStyle='#f0c860';g.strokeStyle='#7a4a10';g.lineWidth=.3;for(const yy of[-11.6,-7.4]){circ(g,3.4,yy,.75);g.fill();g.stroke()}g.fillStyle='rgba(255,230,190,.28)';ell(g,-2.4,-11,1.6,3,-.4);g.fill()}
+    if(ty==='glitzer'){g.save();capyPlate(g);g.clip();for(let i=0;i<5;i++){const k=.5+.5*Math.sin(t*3+i*1.7);g.globalAlpha=.4+.6*k;starP(g,-4+i*2.8,-14+((i*5)%9)+1.5,.9+.5*k,'#fff8d0')}g.globalAlpha=1;g.restore()}
     if(ty==='fell'||ty==='sonne'){g.fillStyle=ty==='sonne'?'#fff2b0':'#f4efe6';g.strokeStyle='rgba(120,100,80,.5)';g.lineWidth=.35;ell(g,1.4,-15.6,8.8,2);g.fill();g.stroke();if(ty==='sonne'){g.fillStyle='#fff6c8';circ(g,3,-8.6,1.8);g.fill()}}
     if(rim){g.strokeStyle=rim;g.lineWidth=1.1;g.beginPath();g.moveTo(-7,-15);g.quadraticCurveTo(1,-18.2,9,-14.4);g.stroke()}}
   if(it.z==='dornen'){g.fillStyle='#4f9a3c';g.strokeStyle='#2c5a1f';g.lineWidth=.3;for(let i=0;i<7;i++){const a=-2.9+i*.62,cx=1.6+Math.cos(a)*8.4,cy=-8.6+Math.sin(a)*7.6,ox=Math.cos(a),oy=Math.sin(a),l=3.4+.6*Math.sin(t*3+i);
@@ -1935,7 +1936,7 @@ function weaponFx(g,it,t,tip){if(!it.z)return;const c=ZAUBER[it.z].col;g.save();
   g.restore()}
 function starP(g,x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.35:r;g.lineTo(x+Math.sin(a)*rr,y-Math.cos(a)*rr)}g.closePath();g.fill()}
 /* Rüstung am Körper (Maus schaut nach rechts) */
-function drawArmor(g,it,t){const ty0=ATYP[it.n]||'leder',ty=ty0==='schuh'?'leder':ty0==='fell'||ty0==='sonne'?'leder':ty0,rim=it.stufe>=3?'#e0b23a':it.stufe>=1?'#b07a3a':null;g.lineJoin='round';
+function drawArmor(g,it,t){const ty0=ATYP[it.n]||'leder',ty=ty0==='schuh'?'leder':ty0==='fell'||ty0==='sonne'||ty0==='glitzer'?'leder':ty0==='kschild'?'nuss':ty0,rim=it.stufe>=3?'#e0b23a':it.stufe>=1?'#b07a3a':null;g.lineJoin='round';
   if(ty==='blatt'){g.fillStyle=it.n==='Laubumhang'?'#d8662a':'#6fa040';g.beginPath();g.moveTo(4,-16.5);g.quadraticCurveTo(-12,-17,-10,-1.5);g.quadraticCurveTo(-1.5,-7,4,-16.5);g.fill();g.strokeStyle='#3f6a22';g.lineWidth=.6;g.stroke();
     g.beginPath();g.moveTo(3,-15.5);g.quadraticCurveTo(-5,-11,-9.4,-2.4);g.stroke();for(const[a,b,c,d]of[[-1,-13,-4,-15.4],[-3.6,-9.6,-7.4,-11.6],[-5.6,-6.4,-9.2,-7.6],[-1.6,-12.6,-1,-9.4],[-4.4,-8.6,-3.4,-5.4]]){g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
     if(rim){g.strokeStyle=rim;g.lineWidth=.8;g.beginPath();g.moveTo(4,-16.5);g.quadraticCurveTo(-12,-17,-10,-1.5);g.stroke()}}
@@ -2150,8 +2151,8 @@ function gkRow(){const r=$('gkRow');if(!r||!GK)return;const P=G.P,left=gkLeft(),
   r.innerHTML=`<button class="gkBack" data-a="gkHome" aria-label="Zurück" ${idle?'':'disabled'}><svg viewBox="0 0 24 24"><circle cx="15.6" cy="4.4" r="2.2"/><path d="M14.4 7.6 11.6 13.6M13.9 9 17.4 11.6M13.9 9 10 9.4 8.2 12.2M11.6 13.6 15.2 16.2 14.6 20.8M11.6 13.6 9.6 17.6 5.6 18.6M2.8 9.4H5.6M2 13H4.6"/></svg></button>`+(idle&&left?(GK.kind==='fisch'?'<span class="gkL">Köder</span>':'<span class="gkL">Einsatz</span>')+gkBets().map(b=>`<button class="gkBet" data-a="gkGo" data-b="${b}" ${P.kerne-b<gkRes()?'disabled':''}>${ico('kerne',20)}<b>${b}</b></button>`).join(''):'');
   const c=$('gkCnt');if(c)c.innerHTML='<i class="on"></i>'.repeat(left)+'<i></i>'.repeat(GKMAX-left)+`<span>${left}</span>`;
   const nt=$('gkNote');if(nt)nt.textContent=idle&&left&&poor?'Zu wenig Kerne. Ein paar musst du für ein Heilkraut behalten.':idle&&!left?'Für heute ist Schluss. Im nächsten Land spielt Pippo wieder mit dir.':''}
-function gkGame(kind){panel(`<h2>${gkName(kind)}</h2><p class="gkMsg" id="gkMsg"></p><div class="gkWrap"><canvas id="gkCv" class="gkCv" width="1200" height="660"></canvas><div class="gkCnt" id="gkCnt" aria-label="Übrige Spiele"></div></div><div class="row gkRow" id="gkRow"></div><p class="note gkNote" id="gkNote"></p>`,true,()=>{GK=null});
-  GK={kind,st:'bet',t0:performance.now(),id:Math.random()};const cv=$('gkCv');cv.addEventListener('pointerdown',gkTap);
+function gkGame(kind){const kris=kind==='kmemo',ttl=gkName(kind);if(kris)kind='memo';panel(`<h2>${ttl}</h2><p class="gkMsg" id="gkMsg"></p><div class="gkWrap"><canvas id="gkCv" class="gkCv" width="1200" height="660"></canvas><div class="gkCnt" id="gkCnt" aria-label="Übrige Spiele"></div></div><div class="row gkRow" id="gkRow"></div><p class="note gkNote" id="gkNote"></p>`,true,()=>{GK=null});
+  GK={kind,kris,st:'bet',t0:performance.now(),id:Math.random()};const cv=$('gkCv');cv.addEventListener('pointerdown',gkTap);
   if(kind==='nuss'){GK.n=gkS().w>=6?4:3;GK.pos=[...Array(GK.n).keys()];GK.kern=1;gkSay('Wähle deinen Einsatz. Dann merk dir, unter welcher Schale der Kern liegt!')}
   else if(kind==='ziel'){GK.per=gkZPer();GK.ph=0;gkSay('Wähle deinen Einsatz. Dann tippe, wenn die Linie genau auf die Mitte zeigt!')}
   else if(kind==='memo'){gkMDeal(false);gkSay('Wähle deinen Einsatz. Dann merk dir die Bilder!')}
@@ -2166,7 +2167,7 @@ ACT.gkGo=d=>{const b=+d.b,P=G.P;if(!GK||!(GK.st==='bet'||GK.st==='end')||gkLeft(
   if(GK.kind==='nuss'){const w=gkS().w;GK.n=w>=6?4:3;GK.pos=[...Array(GK.n).keys()];GK.kern=Math.floor(Math.random()*GK.n);GK.sw=Math.min(16,3+w);GK.dur=Math.max(230,700*Math.pow(.9,w));GK.swaps=[];let last='';for(let i=0;i<GK.sw;i++){let a,b;do{a=Math.floor(Math.random()*GK.n);b=Math.floor(Math.random()*GK.n)}while(a===b||(a+'-'+b)===last);last=a+'-'+b;GK.swaps.push([a,b])}
     GK.st='show';GK.t0=now;GK.pick=-1;gkSay('Pass gut auf, wo der Kern ist!')}
   else if(GK.kind==='ziel'){GK.per=gkZPer();GK.ph=Math.random()*TAU;GK.st='aim';GK.t0=now;GK.hit=null;gkSay('Tippe, wenn die Linie genau auf die Mitte zeigt!')}
-  else if(GK.kind==='memo'){gkMDeal(true);GK.st='peek';GK.t0=now;GK.peek=Math.max(1800,(GK.np>4?3600:2800)-(gkS().m||0)*150);GK.lives=6;GK.sel=[];gkSay('Merk dir die Bilder!')}
+  else if(GK.kind==='memo'){gkMDeal(true);GK.st='peek';GK.t0=now;GK.peek=Math.max(1800,(GK.np>4?3600:2800)-(gkS()[gkMK()]||0)*150);GK.lives=6;GK.sel=[];gkSay('Merk dir die Bilder!')}
   else if(GK.kind==='hupf')gkHStart(now)
   else if(GK.kind==='drache')gkDStart(now)
   else if(GK.kind==='licht')gkLStart(now)
@@ -2292,18 +2293,18 @@ function gkZiel(g,now){const t=now-GK.t0,{x:TX,y:TY,by:BY,r:R}=GKZ;
 /* ---------- Paare finden: Erst alle Bilder kurz zeigen, dann umdrehen. Wer sich die Bilder merkt, gewinnt. ---------- */
 function gkRR(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 const GKSYM=['eichel','fisch','pilz','blatt','stern','blume'];
-function gkMDeal(mix){const np=(gkS().m||0)>=3?6:4,d=[];for(let i=0;i<np;i++)d.push(GKSYM[i],GKSYM[i]);if(mix)for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+function gkMDeal(mix){const np=(gkS()[gkMK()]||0)>=3?6:4,d=[],SY=GK&&GK.kris?GKKSYM:GKSYM;for(let i=0;i<np;i++)d.push(SY[i],SY[i]);if(mix)for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
   GK.np=np;GK.cards=d.map(s=>({s,f:mix?1:0,fv:mix?1:0,done:false}));GK.lt=performance.now()}
 function gkMGeo(){const n=GK.cards.length,cols=4,rows=n/cols,w=rows>2?150:172,h=rows>2?168:224,gp=rows>2?16:28,W=cols*w+(cols-1)*gp,H=rows*h+(rows-1)*gp,x0=620-W/2,y0=348-H/2;
   return GK.cards.map((c,i)=>({x:x0+(i%cols)*(w+gp),y:y0+Math.floor(i/cols)*(h+gp),w,h}))}
 function gkMTap(x,y,now){if(GK.sel.length>=2)return;const gm=gkMGeo(),i=gm.findIndex(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);if(i<0)return;const c=GK.cards[i];if(c.done||c.f)return;
   c.f=1;GK.sel.push(i);snd('click');if(GK.sel.length<2)return;const[a,b]=GK.sel.map(j=>GK.cards[j]),id=GK.id,P=G.P;
   if(a.s===b.s){setTimeout(()=>{if(!GK||GK.id!==id||GK.st!=='play')return;a.done=b.done=true;a.dt=b.dt=performance.now();GK.sel=[];snd('pling');
-    if(GK.cards.every(c=>c.done)){const k=Math.round(GK.bet*(1+GK.lives*.5));gkWin(k);gkS().m=(gkS().m||0)+1;gkEnd(true,'Alle Paare gefunden! Du bekommst '+k+' Kerne.'+(gkS().m===3?' Beim nächsten Mal gibt es mehr Karten!':''))}},350)}
+    if(GK.cards.every(c=>c.done)){const k=Math.round(GK.bet*(1+GK.lives*.5));gkWin(k);gkS()[gkMK()]=(gkS()[gkMK()]||0)+1;gkEnd(true,'Alle Paare gefunden! Du bekommst '+k+' Kerne.'+(gkS()[gkMK()]===3?' Beim nächsten Mal gibt es mehr Karten!':''))}},350)}
   else{GK.lives--;GK.lost=now;setTimeout(()=>{if(!GK||GK.id!==id||GK.st!=='play')return;snd('plopp');
     if(GK.lives<=0){GK.cards.forEach(c=>c.f=1);GK.sel=[];gkEnd(false,'Keine Herzen mehr! Probier es nochmal!');return}
     a.f=b.f=0;GK.sel=[]},950)}}
-function gkMSym(g,s,k){g.save();g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.strokeStyle='#3b2412';g.lineWidth=5;
+function gkMSym(g,s,k){if(GKKSYM.includes(s)){gkKSym(g,s,k);return}g.save();g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.strokeStyle='#3b2412';g.lineWidth=5;
   if(s==='eichel'){g.fillStyle='#b8783e';g.beginPath();g.ellipse(0,10,26,32,0,0,TAU);g.fill();g.stroke();g.fillStyle='#6e4220';g.beginPath();g.ellipse(0,-14,32,15,0,Math.PI,TAU);g.lineTo(32,-10);g.quadraticCurveTo(0,0,-32,-10);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(0,-28);g.lineTo(4,-40);g.stroke()}
   else if(s==='fisch'){g.fillStyle='#4f9ae0';g.beginPath();g.moveTo(-40,0);g.quadraticCurveTo(0,-34,30,0);g.quadraticCurveTo(0,34,-40,0);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(26,0);g.lineTo(46,-20);g.lineTo(46,20);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(-22,-4,6,0,TAU);g.fill();g.fillStyle='#140a04';g.beginPath();g.arc(-23,-4,3,0,TAU);g.fill()}
   else if(s==='pilz'){g.fillStyle='#f6ead0';g.beginPath();g.moveTo(-12,0);g.lineTo(-14,34);g.quadraticCurveTo(0,40,14,34);g.lineTo(12,0);g.closePath();g.fill();g.stroke();g.fillStyle='#e8453c';g.beginPath();g.moveTo(-42,4);g.bezierCurveTo(-42,-44,42,-44,42,4);g.quadraticCurveTo(0,12,-42,4);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';for(const[x,y,r]of[[-18,-14,7],[8,-22,6],[24,-4,5],[-4,-2,5]]){g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}}
@@ -2313,8 +2314,9 @@ function gkMSym(g,s,k){g.save();g.scale(k,k);g.lineJoin='round';g.lineCap='round
   else if(s==='herz'){g.fillStyle='#e8453c';g.beginPath();g.moveTo(0,-14);g.bezierCurveTo(-8,-38,-44,-30,-40,-4);g.bezierCurveTo(-36,16,-10,28,0,40);g.bezierCurveTo(10,28,36,16,40,-4);g.bezierCurveTo(44,-30,8,-38,0,-14);g.closePath();g.fill();g.stroke()}
   g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-12,-14,8,4,-.6,0,TAU);g.fill();g.restore()}
 function gkMemo(g,now){const t=now-GK.t0,dt=Math.min(.05,(now-(GK.lt||now))/1000);GK.lt=now;
-  const bg=g.createLinearGradient(0,0,0,660);bg.addColorStop(0,'#4a2a6a');bg.addColorStop(1,'#2a1640');g.fillStyle=bg;g.fillRect(0,0,1200,660);
-  g.fillStyle='rgba(255,220,150,.06)';for(let x=-40;x<1240;x+=80)g.fillRect(x,0,40,660);
+  const bg=g.createLinearGradient(0,0,0,660);bg.addColorStop(0,GK.kris?'#1c2c4e':'#4a2a6a');bg.addColorStop(1,GK.kris?'#0a1226':'#2a1640');g.fillStyle=bg;g.fillRect(0,0,1200,660);
+  if(GK.kris){for(let i=0;i<26;i++){const x=hash(i,3,41)*1200,y=hash(i,3,43)*660,tw=.5+.5*Math.sin(now/400+i);g.globalAlpha=.25+.35*tw;g.fillStyle=['#9ff0ff','#c8a8ff','#ffd8f0'][i%3];g.beginPath();g.moveTo(x,y-7);g.lineTo(x+3,y);g.lineTo(x,y+7);g.lineTo(x-3,y);g.closePath();g.fill()}g.globalAlpha=1}
+  else{g.fillStyle='rgba(255,220,150,.06)';for(let x=-40;x<1240;x+=80)g.fillRect(x,0,40,660)}
   const lg=g.createRadialGradient(640,330,60,640,330,600);lg.addColorStop(0,'rgba(255,230,170,.25)');lg.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=lg;g.fillRect(0,0,1200,660);
   if(GK.st==='peek'&&t>GK.peek){GK.st='play';GK.t0=now;GK.cards.forEach(c=>c.f=0);snd('plopp');gkSay('Finde die Paare! Tippe zwei Karten an.')}
   const gm=gkMGeo();
@@ -2322,7 +2324,7 @@ function gkMemo(g,now){const t=now-GK.t0,dt=Math.min(.05,(now-(GK.lt||now))/1000
     g.save();g.translate(cx,cy);g.scale(sx*pop,pop);
     if(c.done){g.shadowColor='rgba(255,220,90,.9)';g.shadowBlur=26}
     g.fillStyle='rgba(0,0,0,.3)';gkRR(g,-r.w/2+5,-r.h/2+7,r.w,r.h,16);g.fill();g.shadowBlur=0;
-    if(face){const cg=g.createLinearGradient(0,-r.h/2,0,r.h/2);cg.addColorStop(0,'#fffaf0');cg.addColorStop(1,'#ecd6a4');g.fillStyle=cg}else{const cg=g.createLinearGradient(0,-r.h/2,0,r.h/2);cg.addColorStop(0,'#9a66c8');cg.addColorStop(1,'#5e3488');g.fillStyle=cg}
+    if(face){const cg=g.createLinearGradient(0,-r.h/2,0,r.h/2);cg.addColorStop(0,'#fffaf0');cg.addColorStop(1,'#ecd6a4');g.fillStyle=cg}else{const cg=g.createLinearGradient(0,-r.h/2,0,r.h/2);cg.addColorStop(0,GK.kris?'#5aa8c8':'#9a66c8');cg.addColorStop(1,GK.kris?'#2a5a88':'#5e3488');g.fillStyle=cg}
     gkRR(g,-r.w/2,-r.h/2,r.w,r.h,16);g.fill();g.strokeStyle=c.done?'#f2c040':'#3b2412';g.lineWidth=c.done?7:5;g.stroke();
     if(face){if(GK.st==='end'&&!GK.won&&!c.done)g.globalAlpha=.55;gkMSym(g,c.s,r.w/120);g.globalAlpha=1}
     else{g.fillStyle='#f2c040';g.strokeStyle='#7a4a10';g.lineWidth=3;g.beginPath();g.moveTo(0,-36);g.lineTo(26,0);g.lineTo(0,36);g.lineTo(-26,0);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(255,230,160,.35)';g.lineWidth=3;gkRR(g,-r.w/2+10,-r.h/2+10,r.w-20,r.h-20,10);g.stroke()}
@@ -2685,7 +2687,7 @@ const QSET={
   L.qe.push({id:'kaefig1',typ:'qobj',look:'kaefig',n:'Käfig',who:'Hilde',c:k1[0],r:k1[1],open:!!Q.f.c1},{id:'kaefig2',typ:'qobj',look:'kaefig',n:'Käfig',who:'Flink',c:k2[0],r:k2[1],open:!!Q.f.c2});
   if(!Q.f.key&&!L.dead.has('qrot')){const p=qSpot(L,rnd,(c,r)=>RDf(c,r)>=21&&RDf(c,r)<=24&&dv(c,r)>=8,RS);if(p)L.foes.push(mkFoe('qrot','rotkappe',p[0],p[1],{dan:.35,q:'rotkappe'}))}}};
 function qRats(L,Q){const b=qE(L,'biber'),m=L.world;let n=0;for(const[a,c2]of nbs(b.c,b.r).concat(...nbs(b.c,b.r).map(([x,y])=>nbs(x,y)))){if(n>=2)break;const id='qb'+n;if(L.dead.has(id)){n++;continue}if(!m.inb(a,c2)||!m.pass(a,c2)||hd(a,c2,b.c,b.r)<2||L.foes.some(f=>f.c===a&&f.r===c2)||L.qe.some(e=>e.c===a&&e.r===c2))continue;L.foes.push(mkFoe(id,'ratte',a,c2,{dan:.25,q:'biber'}));n++}}
-function qSay(e,html,btns){SPKNEXT=true;panel(`<h2>${esc(e.n)}</h2><div class="npcRow"><canvas id="npcAva" width="160" height="160"></canvas><div class="npcTx">${html}</div></div><div class="row">${btns||'<button class="btn p" data-a="close">Weiter</button>'}</div>`);ttsAuto();const c=$('npcAva');if(c){const g=c.getContext('2d'),sc={maus:3.6,fischer:3.3,kinder:3.4,igel:3.2,schneemann:2.4,biber:3.3,kaefer:3.6,muehle:2.2,brunnen:2.6,kaefig:2.6,fbaum:1.25,grabine14:2.2,kruemel14:3,laterne14:1.7,ei14:3.5,stube14:2.4,faehre15:2.4}[e.look]||3;g.save();g.translate(80,e.look==='maus'?140:130);g.scale(sc,sc);drawQE(g,Object.assign({},e,{bub:0}),0,0,true);g.restore()}}
+function qSay(e,html,btns){SPKNEXT=true;panel(`<h2>${esc(e.n)}</h2><div class="npcRow"><canvas id="npcAva" width="160" height="160"></canvas><div class="npcTx">${html}</div></div><div class="row">${btns||'<button class="btn p" data-a="close">Weiter</button>'}</div>`);ttsAuto();const c=$('npcAva');if(c){const g=c.getContext('2d'),sc={maus:3.6,fischer:3.3,kinder:3.4,igel:3.2,schneemann:2.4,biber:3.3,kaefer:3.6,muehle:2.2,brunnen:2.6,kaefig:2.6,fbaum:1.25,grabine14:2.2,kruemel14:3,laterne14:1.7,ei14:3.5,stube14:2.4,faehre15:2.4,kristall15:3.4,holz15:3,flossbau15:2,echo15:2.2,grotte15:1.5}[e.look]||3;g.save();g.translate(80,e.look==='maus'?140:130);g.scale(sc,sc);drawQE(g,Object.assign({},e,{bub:0}),0,0,true);g.restore()}}
 function qNew(Q){Q.nw=1;qBadge()}
 function qBadge(){const L=G.L;const on=!!L&&!!L.q&&Object.values(L.q).some(Q=>Q.nw);for(const id of['dQuest','dQuestL']){const d=$(id);if(d)d.classList.toggle('on',on)}}
 function qMuehleN(Q){return(Q.f.b?1:0)+(Q.f.s2?1:0)+(Q.f.c?1:0)}
@@ -2737,7 +2739,7 @@ function qFoeDown(e){q6FoeDown(e);const L=G.L,msg=(t)=>setTimeout(()=>toast(t),2
   else if(e.q==='rotkappe'){const Q=L.q.befreiung;if(Q){Q.f.key=1;if(Q.s===1)Q.s=2;qNew(Q);msg('Die Rotkappe hatte einen eisernen Schlüssel dabei!')}}
   else if(e.q==='brunnen'){const Q=L.q.befreiung;if(Q){Q.f.hammer=1;Q.s=Math.max(Q.s,5);qNew(Q);msg('Im Schlamm liegt Hildes Hammer! Bring ihn ihr.')}}}
 /* Aufgabenbuch: Text, Ziele */
-function qInfo(id){if(id==='kraeuter'||id==='spion')return qInfo2(id);if(Q3[id])return qInfo3(id);if(Q6[id])return qInfo6(id);if(Q7[id])return qInfo7(id);if(Q9[id])return qInfo9(id);if(Q10[id])return qInfo10(id);if(Q11[id])return qInfo11(id);if(Q12[id])return qInfo12(id);if(Q13[id])return qInfo13(id);if(Q14[id])return qInfo14(id);const L=G.L,Q=L.q[id],F=Q.f,E=x=>{const e=qE(L,x);return e?[e.c,e.r]:null},fo=k=>L.foes.filter(f=>f.q===k).map(f=>[f.c,f.r]);
+function qInfo(id){if(id==='kraeuter'||id==='spion')return qInfo2(id);if(Q3[id])return qInfo3(id);if(Q6[id])return qInfo6(id);if(Q7[id])return qInfo7(id);if(Q9[id])return qInfo9(id);if(Q10[id])return qInfo10(id);if(Q11[id])return qInfo11(id);if(Q12[id])return qInfo12(id);if(Q13[id])return qInfo13(id);if(Q14[id])return qInfo14(id);if(Q15[id])return qInfo15(id);const L=G.L,Q=L.q[id],F=Q.f,E=x=>{const e=qE(L,x);return e?[e.c,e.r]:null},fo=k=>L.foes.filter(f=>f.q===k).map(f=>[f.c,f.r]);
   if(id==='muehle'){const n=qMuehleN(Q);if(Q.s===0)return{t:'Das Mühlenfest',lines:[{t:'Die Müllerin an der alten Mühle braucht Hilfe.'}],tg:[E('muellerin')]};
     if(Q.s>=2)return{t:'Das Mühlenfest',done:1,lines:[{t:'Das Mühlrad dreht sich wieder. Im Dorf ist Mühlenfest!',ok:1}],tg:[]};
     const tg=[];if(!F.b)tg.push(...(F.bv&&ratsLeft(L)?fo('biber'):[E('biber')]));if(!F.s2)tg.push(F.k?E('schaufel'):E('brumm'));if(!F.c)tg.push(E('kiste'));if(n>=3)tg.push(E('muellerin'));
@@ -6195,8 +6197,8 @@ function kristallRide(e){const L=G.L,f=(L.ferries||[])[e.line];if(!f)return true
   PL.ride={from:e.id,p,t0:TT,dur:Math.min(6,p.length*.4),boat:1};PL.c=to[0];PL.r=to[1];PL.path=[];PL.goal=null;PL.act=null;CAM.follow=true;for(const[c,r]of p)reveal(c,r,2);reveal(to[0],to[1],sightNow());updCtx();save();snd('click');
   for(let i=0;i<4;i++)tone(300+(i%2)*60,.25,'sine',.02,0,i*.5);if(!G.P.fl||!G.P.fl.floss){G.P.fl=G.P.fl||{};G.P.fl.floss=1;toast('Plätscher, plätscher! Das Floß bringt dich über den See.')}return true}
 const Q15L={faehre15:1};
-function qTalk15(e){if(e.look==='faehre15')return kristallRide(e);return false}
-function drawQE15(g,e,x,y){if(e.look==='faehre15'){if(PL.ride&&PL.ride.from===e.id&&rideAt())return;g.save();g.translate(x,y+4);g.scale(1.5,1.5);drawFloss15(g,Math.sin(TT*2+e.line)*1.2);g.restore()}}
+function qTalk15(e){if(e.look==='faehre15')return kristallRide(e);return qTalk15b(e)}
+function drawQE15(g,e,x,y){if(e.look==='faehre15'){if(PL.ride&&PL.ride.from===e.id&&rideAt())return;g.save();g.translate(x,y+4);g.scale(1.5,1.5);drawFloss15(g,Math.sin(TT*2+e.line)*1.2);g.restore()}else drawQE15b(g,e,x,y)}
 function drawFloss15(g,b){g.save();g.translate(0,b);g.fillStyle='rgba(0,0,0,.25)';ell(g,0,3,17,4.5);g.fill();for(let i=-2;i<=2;i++){const gr=g.createLinearGradient(0,-5,0,3);gr.addColorStop(0,'#b08a5a');gr.addColorStop(1,'#6a4a2a');g.fillStyle=gr;g.strokeStyle='#3a2414';g.lineWidth=.8;g.beginPath();g.ellipse(i*6,-1,3.2,4.5,0,0,TAU);g.fill();g.stroke()}
   g.strokeStyle='#d8c090';g.lineWidth=1.2;g.beginPath();g.moveTo(-15,-3);g.lineTo(15,-3);g.stroke();g.strokeStyle='#5a4028';g.lineWidth=1.6;g.beginPath();g.moveTo(10,-2);g.lineTo(10,-22);g.stroke();
   const k=.8+.2*Math.sin(TT*4);const gl=g.createRadialGradient(10,-24,1,10,-24,10);gl.addColorStop(0,`rgba(180,220,255,${.7*k})`);gl.addColorStop(1,'rgba(180,220,255,0)');g.fillStyle=gl;circ(g,10,-24,10);g.fill();g.fillStyle='#bfe6ff';g.strokeStyle='#3a4a6a';g.lineWidth=.8;g.beginPath();g.moveTo(7,-27);g.lineTo(13,-27);g.lineTo(12,-21);g.lineTo(8,-21);g.closePath();g.fill();g.stroke();g.restore()}
@@ -6314,6 +6316,166 @@ function kristFight(g,fx,base,fs,mx){if(!K)return;const F=K.F,now=performance.no
   if(K.dk){g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height,gr=g.createRadialGradient(W*.66,H*.52,Math.min(W,H)*.05,W/2,H*.5,Math.max(W,H)*.7);gr.addColorStop(0,'rgba(8,10,30,.55)');gr.addColorStop(1,'rgba(4,6,20,.9)');g.fillStyle=gr;g.fillRect(0,0,W,H);
     g.fillStyle='rgba(180,220,255,.5)';for(let i=0;i<14;i++){const tw=.5+.5*Math.sin(now/300+i*1.7),x=hash(i,5,21)*W,y=hash(i,5,23)*H*.7;g.globalAlpha=tw*.6;g.beginPath();g.arc(x,y,(1+hash(i,5,29)*1.6)*Math.min(W,H)/400,0,TAU);g.fill()}g.restore()}
 }
+/* ---------- Kristallhöhlen (Level 15), Schritt 3: Nebenaufgaben, Ausrüstung, Pippo „Kristall-Paare“ (19.12.) ----------
+   Nebenaufgaben (QDEF[14]):
+   - edelstein15: Edelsteinsammlerin Glimmer sucht drei Kristalle: rot (rund), grün (achteckig), blau (Raute). Im Gespräch als Bilder.
+     Belohnung Glitzerumhang.
+   - floss15: Floßbauer Ruder baut am Ufer eine neue Fähre und braucht 4 Stück Treibholz. Mit jedem Holz wird das Floß größer.
+     Fertig: eine neue Abkürzung über den See (kfQuestFerry, bei jedem Laden gleich; ab Q.s>=2 kommt sie zu L.ferries).
+     Findet sich keine passende Stelle, sagt Ruder nur etwas zum See (Q.none). Belohnung Kristallschild.
+   - echo15: Höhlenforscher Widerhall erzählt von drei Echosteinen. Antippen = das Capy ruft „Hallo!“, Ringe und ein Echo.
+     Haben alle drei gerufen, öffnet sich weit draußen eine verborgene Echogrotte mit Truhe: Echomuschel (+1 Sicht, +5 % Volltreffer).
+   Ausrüstung zum Finden: Kristallschwert und Tropfsteinpanzer.
+   Pippo: Paare finden mit Kristall-Karten (Art 'kmemo', läuft als 'memo' mit GK.kris, eigener Siegzähler gkS().km). */
+QDEF[14]=['edelstein15','floss15','echo15'];GKLAND[14]='kmemo';
+const Q15={edelstein15:1,floss15:1,echo15:1};Object.assign(Q15L,{kristall15:1,holz15:1,flossbau15:1,echo15:1,grotte15:1});
+const KGEM=[{c:'#e8453c',d:'#7a1a14',l:'#ffc0b0'},{c:'#38b85a',d:'#145a24',l:'#c0ffcc'},{c:'#3c8ce8',d:'#14347a',l:'#c0dcff'}];
+QSET.edelstein15=(L,Q)=>{const rnd=mulberry(L.seed^0xf101),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
+  const gp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'glimmer',typ:'npc',look:'maus',n:'Edelsteinsammlerin Glimmer',fur:'gold',cl:'#8a6ad0',c:gp[0],r:gp[1]});
+  const ks=()=>L.qe.filter(e=>e.look==='kristall15');
+  for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=10&&dv(c,r)<=30&&ks().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6,RS);
+    if(p)L.qe.push({id:'kr'+i,typ:'qobj',look:'kristall15',n:'Kristall',c:p[0],r:p[1],col:i,hide:Q.s!==1||!!Q.f['kr'+i]})}};
+/* neue Fähre für den Floßbauern: vom Ufer nahe beim Dorf übers Wasser zu einem Ufer, das zu Fuß weit weg ist */
+function kfQuestFerry(L,RS){const m=L.world,W=m.w,H=m.h,v=L.vil,T=(c,r)=>m.t[r*W+c],I=(c,r)=>r*W+c,land=k=>k==='base'||k==='bloom'||k==='moss'||k==='shore'||k==='path';
+  const used=new Set();for(const f of L.ferries||[])for(const[a,b]of[...f.w,f.aL,f.bL])used.add(I(a,b));
+  const wat=(a,b)=>m.inb(a,b)&&T(a,b).k==='water'&&Math.min(a,b,W-1-a,H-1-b)>=1&&!used.has(I(a,b)),busy=(c,r)=>L.markers.some(o=>hd(o.c,o.r,c,r)<=1)||L.qe.some(e=>hd(e.c,e.r,c,r)<=1);
+  const cand=[];for(const i of RS){const c=i%W,r=(i/W)|0,d=hd(c,r,v.c,v.r);if(d>=3&&d<=14&&land(T(c,r).k)&&nbs(c,r).some(([a,b])=>wat(a,b))&&!used.has(i)&&!busy(c,r))cand.push(i)}
+  cand.sort((a,b)=>hd(a%W,(a/W)|0,v.c,v.r)-hd(b%W,(b/W)|0,v.c,v.r)||hash(a%W,(a/W)|0,L.seed+151)-hash(b%W,(b/W)|0,L.seed+151));
+  for(const s0 of cand.slice(0,120)){const dl=new Map([[s0,0]]),q=[s0];for(let h=0;h<q.length;h++){const i=q[h],d=dl.get(i);if(d>=50)continue;const c=i%W,r=(i/W)|0;for(const[a,b]of nbs(c,r))if(m.inb(a,b)&&m.pass(a,b)&&!dl.has(I(a,b))){dl.set(I(a,b),d+1);q.push(I(a,b))}}
+    const pw=new Map([[s0,-1]]),wq=[[s0,0]];let goal=-1;
+    for(let h=0;h<wq.length&&goal<0;h++){const[i,n]=wq[h],c=i%W,r=(i/W)|0;if(n>=12)continue;for(const[a,b]of nbs(c,r)){if(!m.inb(a,b))continue;const j=I(a,b);if(pw.has(j))continue;
+      if(n>=2&&m.pass(a,b)&&land(T(a,b).k)&&!used.has(j)&&!busy(a,b)&&(!dl.has(j)||dl.get(j)>=2*n+7)){pw.set(j,i);goal=j;break}if(wat(a,b)&&!L.qe.some(e=>e.c===a&&e.r===b)){pw.set(j,i);wq.push([j,n+1])}}}
+    if(goal<0)continue;const path=[];for(let i=goal;i>=0;i=pw.get(i))path.unshift([i%W,(i/W)|0]);if(path.length>=4)return path}
+  return null}
+function kfAddFerry(L,path){L.ferries=L.ferries||[];const i=L.ferries.length,f={aL:path[0],a:path[1],w:path.slice(1,-1),b:path[path.length-2],bL:path[path.length-1]};L.ferries.push(f);return i}
+function kfRafts(L,i){const f=L.ferries[i];for(const[k,p,o]of[['a',f.a,f.aL],['b',f.b,f.bL]]){L.qe.push({id:'fa'+i+k,typ:'qobj',look:'faehre15',line:i,end:k,n:'Floß',c:p[0],r:p[1]});L.foes=L.foes.filter(x=>x.q||hd(x.c,x.r,o[0],o[1])>1)}}
+QSET.floss15=(L,Q)=>{const rnd=mulberry(L.seed^0xf102),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),path=kfQuestFerry(L,RS);
+  if(!path){Q.none=1;const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'ruder',typ:'npc',look:'maus',n:'Floßbauer Ruder',fur:'schoko',cl:'#4a8ab0',c:p[0],r:p[1]});return}
+  Q.none=0;Q.fe=path;const rp=qNb(L,path[0],RS)||qSpot(L,rnd,(c,r)=>hd(c,r,path[0][0],path[0][1])<=3,RS);L.qe.push({id:'ruder',typ:'npc',look:'maus',n:'Floßbauer Ruder',fur:'schoko',cl:'#4a8ab0',c:rp[0],r:rp[1]});
+  if(Q.s>=2)kfAddFerry(L,path);else L.qe.push({id:'flossbau15',typ:'qobj',look:'flossbau15',n:'Halbes Floß',c:path[1][0],r:path[1][1]});
+  const hs=()=>L.qe.filter(e=>e.look==='holz15'),T=(c,r)=>L.world.T(c,r);
+  for(let i=0;i<4;i++){const ok=(c,r)=>dv(c,r)>=6&&dv(c,r)<=26&&hs().every(e=>hd(c,r,e.c,e.r)>=6);const p=qSpot(L,rnd,(c,r)=>ok(c,r)&&T(c,r).k==='shore',RS)||qSpot(L,rnd,ok,RS);
+    if(p)L.qe.push({id:'ho'+i,typ:'qobj',look:'holz15',n:'Treibholz',c:p[0],r:p[1],hide:Q.s!==1||!!Q.f['ho'+i]})}};
+QSET.echo15=(L,Q)=>{const rnd=mulberry(L.seed^0xf103),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),m=L.world;
+  const wp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'widerhall',typ:'npc',look:'maus',n:'Höhlenforscher Widerhall',fur:'silber',cl:'#3aa8a0',c:wp[0],r:wp[1]});
+  const es=()=>L.qe.filter(e=>e.look==='echo15');
+  for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=8&&dv(c,r)<=28&&es().every(e=>hd(c,r,e.c,e.r)>=9),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&es().every(e=>hd(c,r,e.c,e.r)>=4),RS);
+    if(p)L.qe.push({id:'ec'+i,typ:'qobj',look:'echo15',n:'Echostein',c:p[0],r:p[1],ok:!!Q.f['ec'+i]})}
+  const wall=(c,r)=>nbs(c,r).some(([a,b])=>m.inb(a,b)&&!m.pass(a,b)&&m.T(a,b).k!=='water');
+  const gp=qSpot(L,rnd,(c,r)=>dv(c,r)>=12&&wall(c,r)&&es().every(e=>hd(c,r,e.c,e.r)>=5),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=8,RS);
+  if(gp&&es().length>=3){Q.none=0;L.qe.push({id:'grotte15',typ:'qobj',look:'grotte15',n:'Echogrotte',c:gp[0],r:gp[1],hide:!(Q.s>=2||Q.f.auf),open:Q.s>=2})}
+  else{Q.none=1;L.qe=L.qe.filter(e=>e.look!=='echo15')}};
+const nPre15=(Q,p)=>Object.keys(Q.f).filter(k=>k.startsWith(p)).length;
+function qInfo15(id){const L=G.L,Q=L.q[id],E=x=>{const e=qE(L,x);return e&&!e.hide?[e.c,e.r]:null},vis=look=>L.qe.filter(e=>e.look===look&&!e.hide).map(e=>[e.c,e.r]);
+  if(id==='edelstein15'){const t='Die Edelsteinsammlerin',n=nPre15(Q,'kr');if(Q.s>=2)return{t,done:1,lines:[{t:'Glimmer hat alle drei Kristalle.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Edelsteinsammlerin Glimmer sucht etwas.'}],tg:[E('glimmer')]};
+    return{t,lines:[{t:'Finde drei Kristalle ('+n+' von 3)',ok:n>=3},{t:'Bring sie zu Glimmer',ok:0}],tg:n<3?vis('kristall15'):[E('glimmer')]}}
+  if(id==='floss15'){const t='Die neue Fähre',n=nPre15(Q,'ho');if(Q.none)return{t,done:1,lines:[{t:'Ruder schaut auf den stillen See.',ok:1}],tg:[]};
+    if(Q.s>=2)return{t,done:1,lines:[{t:'Die neue Fähre fährt.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Floßbauer Ruder braucht Hilfe.'}],tg:[E('ruder')]};
+    return{t,lines:[{t:'Sammle Treibholz ('+n+' von 4)',ok:n>=4},{t:'Bring es zu Ruder',ok:0}],tg:n<4?vis('holz15'):[E('ruder')]}}
+  if(id==='echo15'){const t='Das Echo-Rätsel',n=nPre15(Q,'ec');if(Q.none)return{t,done:1,lines:[{t:'Widerhall lauscht dem Echo.',ok:1}],tg:[]};if(Q.s>=2)return{t,done:1,lines:[{t:'Die Echogrotte ist offen.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Höhlenforscher Widerhall erzählt etwas.'}],tg:[E('widerhall')]};
+    return{t,lines:[{t:'Ruf an drei Echosteinen ('+n+' von 3)',ok:n>=3},{t:'Geh in die verborgene Grotte',ok:0}],tg:n<3?L.qe.filter(e=>e.look==='echo15'&&!e.ok).map(e=>[e.c,e.r]):[E('grotte15')]}}
+  return null}
+function picRow15(items){return`<div class="nussPics">${items.map(([e,ok])=>{const cv=document.createElement('canvas');cv.width=cv.height=120;const g=cv.getContext('2d'),sc={kristall15:6,holz15:3.4,echo15:3.6,grotte15:2.6,flossbau15:2}[e.look]||2.6;g.translate(60,e.look==='grotte15'?106:e.look==='kristall15'?96:94);g.scale(sc,sc);drawQE15b(g,e,0,0,1);return`<span class="${ok?'ok':''}"><img src="${cv.toDataURL()}" alt="">${ok?'<i>✓</i>':''}</span>`}).join('')}</div>`}
+function kfHallo(e){e.t=TT;const base=[523,659,784];for(let k=0;k<3;k++)for(let j=0;j<3;j++)tone(base[j]*(1+k*.0),.16,'triangle',.05*Math.pow(.45,k),0,k*.55+j*.12)}
+function qTalk15b(e){const L=G.L,B=(x,t)=>`<button class="btn p" data-a="q15" data-x="${x}">${t}</button>`,later='<button class="btn" data-a="close">Später</button>',ED=L.q.edelstein15,FL=L.q.floss15,EC=L.q.echo15;
+  if(ED&&e.id==='glimmer'){const n=nPre15(ED,'kr'),pics=[0,1,2].map(i=>[{look:'kristall15',col:i},!!ED.f['kr'+i]]);
+    if(ED.s===0)qSay(e,`<p>„Ich sammle die schönsten Kristalle der ganzen Höhle! Aber drei fehlen mir noch: ein <b>roter</b>, ein <b>grüner</b> und ein <b>blauer</b>.“</p><p>„Sie funkeln irgendwo weit draußen. Bringst du sie mir?“</p>${picRow15(pics.map(([x])=>[x]))}`,B('edStart','Ich suche sie!')+later);
+    else if(ED.s===1&&n<3)qSay(e,`<p>„Schon <b>${n} von 3</b>! Diese fehlen noch:“</p>${picRow15(pics)}`);
+    else if(ED.s===1)qSay(e,`<p>Glimmer hält die Kristalle ins Licht. „Wunderschön! Danke! Nimm meinen <b>Glitzerumhang</b>. Er funkelt wie die ganze Höhle.“</p>${picRow15(pics)}`,B('edDone','Danke!'));
+    else qSay(e,`<p>„Sieh nur, wie sie funkeln!“</p>`);return true}
+  if(ED&&e.look==='kristall15'){if(ED.s!==1){qSay(e,`<p>Ein funkelnder Kristall. Wer sammelt wohl so etwas?</p>`);return true}
+    ED.f[e.id]=1;e.hide=true;qNew(ED);snd('coin');tone(1200,.1,'triangle',.05);tone(1600,.14,'triangle',.04,0,.1);splinters(e.c,e.r,10,KGEM[e.col||0].c);save();toast('Ein Kristall! ('+nPre15(ED,'kr')+' von 3)');return true}
+  if(FL&&e.id==='ruder'){const n=nPre15(FL,'ho'),pics=[0,1,2,3].map(i=>[{look:'holz15',col:i},!!FL.f['ho'+i]]);
+    if(FL.none){qSay(e,`<p>„Der See ist heute so still. Ich schnitze ein bisschen und schaue aufs Wasser.“</p>`);return true}
+    if(FL.s===0)qSay(e,`<p>„Ich baue eine <b>neue Fähre</b>! Dann kommt man viel schneller über den See. Aber mir ist das Holz ausgegangen.“</p><p>„Am Ufer liegt manchmal <b>Treibholz</b>. Bringst du mir vier Stück?“</p>${picRow15(pics.map(([x])=>[x]))}`,B('flStart','Ich sammle Holz!')+later);
+    else if(FL.s===1&&n<4)qSay(e,`<p>„Schon <b>${n} von 4</b>! Das Floß wird immer größer.“</p>${picRow15(pics)}`);
+    else if(FL.s===1)qSay(e,`<p>Ruder hämmert und bindet. „Fertig! Die neue Fähre fährt. Nimm diesen <b>Kristallschild</b>, den habe ich am Ufer gefunden.“</p>`,B('flDone','Juhu!'));
+    else qSay(e,`<p>„Gute Fahrt mit meiner Fähre!“</p>`);return true}
+  if(FL&&e.look==='holz15'){if(FL.s!==1){qSay(e,`<p>Ein Stück Treibholz, ganz glatt vom Wasser.</p>`);return true}
+    FL.f[e.id]=1;e.hide=true;qNew(FL);snd('coin');tone(300,.1,'square',.03);tone(400,.12,'square',.03,0,.1);save();toast('Treibholz! ('+nPre15(FL,'ho')+' von 4)');return true}
+  if(FL&&e.look==='flossbau15'){qSay(e,`<p>Ein halbes Floß. Hier baut Ruder seine neue Fähre.</p>`);return true}
+  if(EC&&e.id==='widerhall'&&EC.none){qSay(e,`<p>„Hallo … hallo … Hörst du das Echo? Schön, oder?“</p>`);return true}
+  if(EC&&e.id==='widerhall'){const n=nPre15(EC,'ec'),pics=[0,1,2].map(i=>[Object.assign({look:'echo15'},{ok:!!EC.f['ec'+i]}),!!EC.f['ec'+i]]);
+    if(EC.s===0)qSay(e,`<p>„Hörst du? In dieser Höhle wohnt ein Echo! Es gibt drei <b>Echosteine</b>. Wer an allen dreien laut ‚Hallo!‘ ruft, öffnet eine <b>verborgene Grotte</b>.“</p><p>„Probierst du es aus?“</p>${picRow15(pics.map(([x])=>[Object.assign({},x,{ok:0})]))}`,B('ecStart','Hallo!')+later);
+    else if(EC.s===1&&n<3)qSay(e,`<p>„Schon <b>${n} von 3</b> Steinen haben geantwortet!“</p>${picRow15(pics)}`);
+    else if(EC.s===1)qSay(e,`<p>„Die Grotte ist offen! Schnell, geh hinein!“</p>${picRow15([[{look:'grotte15'}]])}`);
+    else qSay(e,`<p>„Hallo, hallo, hallo …“ Widerhall kichert.</p>`);return true}
+  if(EC&&e.look==='echo15'){if(EC.s!==1){qSay(e,`<p>Ein großer, runder Stein mit Wellen-Zeichen.</p>`);return true}
+    kfHallo(e);if(e.ok){toast('Hallo … hallo … hallo …');return true}
+    EC.f[e.id]=1;e.ok=1;qNew(EC);reveal(e.c,e.r,4);MM.dirty=true;save();const n=nPre15(EC,'ec');
+    if(n>=3){EC.f.auf=1;const gr=qE(L,'grotte15');if(gr){gr.hide=false;reveal(gr.c,gr.r,3);MM.dirty=true}setTimeout(()=>{tone(90,.6,'sawtooth',.05,40);splinters(e.c,e.r,14,'#9ff0ff')},900);save();toast('Rumms! Irgendwo hat sich eine verborgene Grotte geöffnet!')}
+    else toast('Hallo … hallo … hallo! ('+n+' von 3)');return true}
+  if(EC&&e.id==='grotte15'){if(e.open){qSay(e,`<p>Die Echogrotte. Die Truhe ist leer, aber das Echo antwortet immer noch.</p>`);return true}
+    qSay(e,`<p>Hinter dem Felsen glitzert eine kleine Grotte. Drinnen steht eine <b>Truhe</b>!</p>${picRow15([[{look:'grotte15'}]])}`,B('ecOpen','Truhe öffnen'));return true}
+  return false}
+ACT.q15=d=>{const L=G.L,P=G.P,x=d.x,ED=L.q.edelstein15,FL=L.q.floss15,EC=L.q.echo15,xpOf=b=>Math.round(b*(1+L.idx*.6)),win=(t,txt,xp)=>{snd('win');save();panel(`<h2>${t}</h2>${txt}<div class="row"><button class="btn p" data-a="close">Super!</button></div>`,true,()=>gainXp(xp))};
+  if(x==='edStart'){ED.s=1;for(const e of L.qe)if(e.look==='kristall15')e.hide=!!ED.f[e.id];qNew(ED);save();closePanel();toast('Neue Aufgabe: Die Edelsteinsammlerin');return}
+  if(x==='edDone'){ED.s=2;ED.nw=0;P.bag.push({uid:uid(),slot:'ruest',rar:1,stufe:0,n:'Glitzerumhang',s:3,tp:8,aus:6,neu:true});const xp=xpOf(65),k=gainKerne(40);
+    win('Die Edelsteinsammlerin',`<p>Glimmers Sammlung ist komplett.</p><p><b>+${xp} Erfahrung · ${k} Kerne · Glitzerumhang</b> (Schutz 3, +8 TP, +6 % Ausweichen)</p><p class="sub">Der Umhang liegt in deinem Rucksack.</p>`,xp);return}
+  if(x==='flStart'){FL.s=1;for(const e of L.qe)if(e.look==='holz15')e.hide=!!FL.f[e.id];qNew(FL);save();closePanel();toast('Neue Aufgabe: Die neue Fähre');return}
+  if(x==='flDone'){FL.s=2;FL.nw=0;L.qe=L.qe.filter(e=>e.look!=='flossbau15');if(FL.fe){const i=kfAddFerry(L,FL.fe);kfRafts(L,i);for(const[c,r]of FL.fe)reveal(c,r,2);MM.dirty=true}
+    P.bag.push({uid:uid(),slot:'ruest',rar:1,stufe:0,n:'Kristallschild',s:5,tp:5,aus:0,neu:true});const xp=xpOf(70),k=gainKerne(40);
+    win('Die neue Fähre',`<p>Die neue Fähre bringt dich jetzt schnell über den See.</p><p><b>+${xp} Erfahrung · ${k} Kerne · Kristallschild</b> (Schutz 5, +5 TP)</p><p class="sub">Der Schild liegt in deinem Rucksack.</p>`,xp);return}
+  if(x==='ecStart'){EC.s=1;qNew(EC);save();closePanel();toast('Neue Aufgabe: Das Echo-Rätsel');return}
+  if(x==='ecOpen'){const g=qE(L,'grotte15');if(!g||g.open)return;g.open=1;EC.s=2;EC.nw=0;P.bag.push({uid:uid(),slot:'talis',rar:2,stufe:0,n:'Echomuschel',sicht:1,krit:5,neu:true});const xp=xpOf(75),k=gainKerne(70);
+    splinters(g.c,g.r,16,'#ffd47a');win('Das Echo-Rätsel',`<p>In der verborgenen Grotte lag ein Schatz!</p><p><b>+${xp} Erfahrung · ${k} Kerne · Echomuschel</b> (+1 Sicht, +5 % Volltreffer)</p><p class="sub">Die Muschel liegt in deinem Rucksack.</p>`,xp);return}};
+/* Zeichnungen */
+function kfGem(g,col,sz,t,pic){const K=KGEM[col%3];g.save();g.scale(sz,sz);g.lineJoin='round';g.strokeStyle=K.d;g.lineWidth=.9;
+  if(!pic){g.fillStyle='rgba(0,0,0,.25)';ell(g,0,1,6,2);g.fill();const k=.5+.5*Math.sin(t*3+col);g.globalAlpha=.18+.14*k;g.fillStyle=K.c;circ(g,0,-6,11);g.fill();g.globalAlpha=1}
+  g.fillStyle=K.c;g.beginPath();
+  if(col%3===0){circ(g,0,-6,5.4)}else if(col%3===1){for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;g.lineTo(Math.cos(a)*5.6,-6+Math.sin(a)*5.6)}g.closePath()}else{g.moveTo(0,-13);g.lineTo(5,-6);g.lineTo(0,1);g.lineTo(-5,-6);g.closePath()}
+  g.fill();g.stroke();g.fillStyle=K.l;g.globalAlpha=.75;g.beginPath();g.ellipse(-1.6,-8.2,1.6,1,-.6,0,TAU);g.fill();g.globalAlpha=1;
+  if(!pic){const k=.5+.5*Math.sin(t*4+col*2);g.globalAlpha=k;starP(g,5,-11,2,'#fff8d0');g.globalAlpha=1}g.restore()}
+function drawQE15b(g,e,x,y,pic){g.save();g.translate(x,y);const t=TT;
+  if(e.look==='kristall15')kfGem(g,e.col||0,1,t,pic);
+  else if(e.look==='holz15'){g.fillStyle='rgba(0,0,0,.22)';ell(g,0,1,9,2.4);g.fill();g.save();g.rotate(-.18);const gr=g.createLinearGradient(0,-7,0,-1);gr.addColorStop(0,'#c8a478');gr.addColorStop(1,'#7a5a38');g.fillStyle=gr;g.strokeStyle='#4a3420';g.lineWidth=.8;
+    g.beginPath();g.roundRect(-9,-7,18,6,3);g.fill();g.stroke();g.fillStyle='#e0c8a0';ell(g,9,-4,1.6,3);g.fill();g.stroke();g.strokeStyle='rgba(74,52,32,.5)';g.lineWidth=.5;g.beginPath();g.moveTo(-6,-5);g.lineTo(4,-5.4);g.moveTo(-4,-3);g.lineTo(6,-2.8);g.stroke();g.restore();
+    if(!pic){const k=.5+.5*Math.sin(t*4+(e.col||0));g.globalAlpha=k;starP(g,8,-11,2,'#fff6c8');g.globalAlpha=1}}
+  else if(e.look==='flossbau15'){const Q=G.L&&G.L.q&&G.L.q.floss15,n=Q?Math.min(4,nPre15(Q,'ho')):0,bob=pic?0:Math.sin(t*2)*1;g.translate(0,4+bob);if(!pic)g.scale(1.5,1.5);
+    for(let i=0;i<4;i++){const on=i<n||i===0;g.globalAlpha=on?1:.28;g.fillStyle=on?'#a07a4a':'#c8e0f0';g.strokeStyle='#4a3420';g.lineWidth=.8;g.beginPath();g.roundRect(-11+i*5.6,-6,5,11,1.6);g.fill();if(on)g.stroke()}g.globalAlpha=1;
+    if(n>=2){g.strokeStyle='#d8c08a';g.lineWidth=1;g.beginPath();g.moveTo(-11,-2);g.lineTo(11,-2);g.moveTo(-11,2);g.lineTo(11,2);g.stroke()}
+    if(!pic){g.fillStyle='#6a4a2a';g.save();g.translate(12,-8);g.rotate(.5);g.fillRect(-1,-6,2,8);g.fillStyle='#8a8a90';g.fillRect(-3,-8,6,3);g.restore()}}
+  else if(e.look==='echo15'){const on=!!e.ok;g.fillStyle='rgba(0,0,0,.25)';ell(g,0,1.5,11,3);g.fill();const gr=g.createRadialGradient(-3,-12,2,0,-8,13);gr.addColorStop(0,on?'#d8f8ff':'#b8c0cc');gr.addColorStop(1,on?'#5aa8c8':'#5a6270');g.fillStyle=gr;g.strokeStyle='#2a3240';g.lineWidth=1;
+    g.beginPath();g.ellipse(0,-8,11,10,0,0,TAU);g.fill();g.stroke();g.strokeStyle=on?'#fff':'#3a8ab0';g.lineWidth=1.3;g.lineCap='round';for(let k=1;k<=3;k++){g.beginPath();g.arc(-4,-8,k*2.4,-.9,.9);g.stroke()}
+    if(on&&!pic){const gl=g.createRadialGradient(0,-8,2,0,-8,22);gl.addColorStop(0,'rgba(160,240,255,.35)');gl.addColorStop(1,'rgba(160,240,255,0)');g.fillStyle=gl;circ(g,0,-8,22);g.fill()}
+    if(!pic&&e.t!=null){const u=(t-e.t)/1.6;if(u>=0&&u<1)for(let k=0;k<3;k++){const v=u-k*.18;if(v<0||v>.8)continue;g.globalAlpha=(1-v/.8)*.9;g.strokeStyle='#bff4ff';g.lineWidth=2.2*(1-v);g.beginPath();g.arc(0,-8,10+v*46,0,TAU);g.stroke()}g.globalAlpha=1}
+    if(!on&&!pic){const k=.5+.5*Math.sin(t*3);g.globalAlpha=k;starP(g,10,-18,2.4,'#bff4ff');g.globalAlpha=1}}
+  else if(e.look==='grotte15'){if(!pic)g.scale(1.3,1.3);g.fillStyle='rgba(0,0,0,.3)';ell(g,0,2,20,5);g.fill();const rg=g.createLinearGradient(0,-34,0,0);rg.addColorStop(0,'#8a8090');rg.addColorStop(1,'#4a4250');g.fillStyle=rg;g.strokeStyle='#2a2430';g.lineWidth=1.2;
+    g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(-22,-30,0,-34);g.quadraticCurveTo(22,-30,20,0);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#120c18';g.beginPath();g.moveTo(-11,0);g.quadraticCurveTo(-12,-22,0,-24);g.quadraticCurveTo(12,-22,11,0);g.closePath();g.fill();
+    for(const[a,b,c]of[[-17,-12,1],[16,-16,2],[-7,-30,0],[10,-29,1]]){g.save();g.translate(a,b);kfGem(g,c,.55,t+a,1);g.restore()}
+    const op=!!e.open;g.fillStyle='#8a5a2e';g.strokeStyle='#3a2410';g.lineWidth=.9;g.beginPath();g.roundRect(-6,-7,12,7,1.2);g.fill();g.stroke();g.fillStyle='#a0703a';g.beginPath();if(op){g.moveTo(-6,-7);g.lineTo(6,-7);g.lineTo(5,-12);g.lineTo(-5,-12);g.closePath()}else{g.roundRect(-6.4,-10,12.8,3.6,1.4)}g.fill();g.stroke();
+    g.fillStyle='#f2c040';g.fillRect(-1,-8.4,2,2.4);if(!op&&!pic){const k=.5+.5*Math.sin(t*4);g.globalAlpha=k;starP(g,8,-12,2.6,'#ffe6a8');g.globalAlpha=1}}
+  g.restore()}
+
+/* ---------- Pippo: Paare finden mit Kristallen ---------- */
+GKNM.kmemo='Kristall-Paare';
+GKI.kmemo='<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#14223e"/><g transform="rotate(-8 34 40)"><rect x="14" y="10" width="40" height="56" rx="7" fill="#fffaf0" stroke="#3b2412" stroke-width="3"/><path d="M34 22l10 16-10 16-10-16z" fill="#3c8ce8" stroke="#14347a" stroke-width="2"/></g><g transform="rotate(7 86 40)"><rect x="66" y="10" width="40" height="56" rx="7" fill="#3a7aa8" stroke="#3b2412" stroke-width="3"/><path d="M86 26l8 12-8 12-8-12z" fill="#bff4ff"/></g></svg>';
+const GKKSYM=['kr','kb','kg','ky','kp','kc'];
+function gkMK(){return GK&&GK.kris?'km':'m'}
+function gkKSym(g,s,k){const C={kr:['#e8453c','#7a1a14'],kb:['#3c8ce8','#14347a'],kg:['#38b85a','#145a24'],ky:['#ffd447','#8a6a10'],kp:['#a46ae0','#4a2a7a'],kc:['#5ae0e0','#1a6a70']}[s];
+  g.save();g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.strokeStyle=C[1];g.lineWidth=5;g.fillStyle=C[0];g.beginPath();
+  if(s==='kr')g.arc(0,0,36,0,TAU);
+  else if(s==='kb'){g.moveTo(0,-44);g.lineTo(34,0);g.lineTo(0,44);g.lineTo(-34,0);g.closePath()}
+  else if(s==='kg'){for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;g.lineTo(Math.cos(a)*38,Math.sin(a)*38)}g.closePath()}
+  else if(s==='ky'){g.moveTo(0,-40);g.lineTo(40,32);g.lineTo(-40,32);g.closePath()}
+  else if(s==='kp'){g.moveTo(-34,34);g.lineTo(-24,-12);g.lineTo(-12,10);g.lineTo(0,-42);g.lineTo(12,10);g.lineTo(24,-12);g.lineTo(34,34);g.closePath()}
+  else{g.moveTo(0,-44);g.bezierCurveTo(16,-20,34,0,34,14);g.arc(0,14,34,0,Math.PI);g.bezierCurveTo(-34,0,-16,-20,0,-44)}
+  g.fill();g.stroke();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;g.beginPath();
+  if(s==='kr'){g.arc(0,0,20,0,TAU)}else if(s==='kb'){g.moveTo(-34,0);g.lineTo(34,0);g.moveTo(0,-44);g.lineTo(0,44)}else if(s==='kg'){g.rect(-18,-18,36,36)}else if(s==='ky'){g.moveTo(0,-40);g.lineTo(0,32)}else if(s==='kp'){g.moveTo(0,-42);g.lineTo(0,34)}else{g.moveTo(0,-30);g.lineTo(0,40)}g.stroke();
+  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-12,-14,9,5,-.6,0,TAU);g.fill();g.restore()}
+/* ---------- Ausrüstung ---------- */
+WAFFEN.push({n:'Kristallschwert',die:12,krit:15,lv:0,land:'kristall'});
+RUEST.push({n:'Tropfsteinpanzer',s:5,tp:5,aus:-2,lv:0,land:'kristall'},{n:'Glitzerumhang',s:3,tp:8,aus:6,lv:0,land:'quest'},{n:'Kristallschild',s:5,tp:5,aus:0,lv:0,land:'quest'});
+TALIS.push({n:'Echomuschel',sicht:1,krit:5,lv:0,land:'quest'});
+Object.assign(WTYP,{'Kristallschwert':'eis'});Object.assign(ATYP,{'Tropfsteinpanzer':'kaefer','Glitzerumhang':'glitzer','Kristallschild':'kschild'});Object.assign(TTYP,{'Echomuschel':'muschel'});TCOL.muschel='#ffc8d8';
+Object.assign(AICO,{Glitzerumhang:`<path d="M9 6q7-3 14 0l4 20q-11 4-22 0z" fill="#8a6ad0" stroke="#3a2a7a" stroke-width="1.2"/><path d="M16 9l1.2 2.6 2.6 1.2-2.6 1.2L16 16.6l-1.2-2.6-2.6-1.2 2.6-1.2zM11 18l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8zM21 20l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z" fill="#fff6c8"/>`,
+  Kristallschild:`<circle cx="16" cy="16" r="11.5" fill="#3c8ce8" stroke="#14347a" stroke-width="1.2"/><path d="M16 7l6 9-6 9-6-9z" fill="#bfe6ff" stroke="#14347a" stroke-width="1"/>`,
+  Tropfsteinpanzer:`<path d="M8 8q8-5 16 0l2 7q0 9-10 13Q6 24 6 15z" fill="#7a7488" stroke="#2a2430" stroke-width="1.2"/><path d="M11 9l2 7 2-7M17 9l2 6 2-6" fill="#c8c0d8" stroke="#2a2430" stroke-width=".8"/>`});
+SVGT.muschel=`<path d="M16 26C8 26 5 18 6 12c3-5 7-7 10-7s7 2 10 7c1 6-2 14-10 14z" fill="#ffc8d8" stroke="#a05a70" stroke-width="1.2"/><path d="M16 25V7M16 25l-6-15M16 25l6-15M16 25l-9-10M16 25l9-10" stroke="#d88aa0" stroke-width="1"/><path d="M12 26h8" stroke="#a05a70" stroke-width="2"/>`;
 /* ---------- Sicherung als Datei: alle Capys in eine Datei speichern und wieder zurückholen (zweite Sicherung neben der Cloud).
    Im Artifact geht das Herunterladen nur über die Fähigkeit „downloads“, in der Datei direkt über einen normalen Download-Link. ---------- */
 const BKAPP='sir-capy-sicherung';let BKDL=null,BKIN=null;
