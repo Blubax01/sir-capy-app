@@ -6956,13 +6956,19 @@ function festCredits(g,W,H,now){const n=LEVELS.length,u=now-FEST.sT;if(FEST.mode
     else starP(g,mx,my,11*s,'#ffd447')}
   for(let k=0;k<n;k++){g.fillStyle=k===i?'#ffd447':k<i?'rgba(255,248,232,.85)':'rgba(255,248,232,.3)';circ(g,cx-(n-1)*9*s+k*18*s,H-28*s,(k===i?6:4)*s);g.fill()}
   g.textAlign='start';g.globalAlpha=1}
-function festEndCard(g,W,H,now,s){const cx=W/2,gy=H*.74;const sk=g.createLinearGradient(0,0,0,gy);sk.addColorStop(0,'#7cc0ee');sk.addColorStop(1,'#fde6c4');g.fillStyle=sk;g.fillRect(0,0,W,gy);
-  g.save();g.globalAlpha*=.6;g.lineWidth=14*s;for(let i=0;i<6;i++){g.strokeStyle=RBF[i][1];g.beginPath();g.arc(cx,gy+40*s,300*s-i*13*s,Math.PI,0);g.stroke()}g.restore();
-  g.fillStyle='#6aae4a';g.fillRect(0,gy,W,H-gy);festTree(g,cx+190*s,gy+20*s,2.6*s,now,0);drawMouse(g,cx-40*s,gy+30*s,4.2*s,1,now,false);
+function festEndCard(g,W,H,now,s){const P0=W<H,k=P0?W/420:s,cx=W/2,gy=H*(P0?.66:.74),rr=P0?W*.46:300*s;const sk=g.createLinearGradient(0,0,0,gy);sk.addColorStop(0,'#7cc0ee');sk.addColorStop(1,'#fde6c4');g.fillStyle=sk;g.fillRect(0,0,W,gy);
+  g.save();g.globalAlpha*=.6;g.lineWidth=14*k*(P0?.8:1);for(let i=0;i<6;i++){g.strokeStyle=RBF[i][1];g.beginPath();g.arc(cx,gy+40*s,rr-i*g.lineWidth*.93,Math.PI,0);g.stroke()}g.restore();
+  g.fillStyle='#6aae4a';g.fillRect(0,gy,W,H-gy);festTree(g,cx+(P0?W*.24:190*s),gy+20*s,(P0?2.2:2.6)*k,now,0);drawMouse(g,cx-(P0?W*.12:40*s),gy+30*s,4.2*k,1,now,false);
   for(let i=0;i<24;i++){const x=hash(i,1,2)*W,y=((now*40+hash(i,3,4)*1000)%(H+40))-20;g.fillStyle=RBF[i%6][1];g.save();g.translate(x,y);g.rotate(now*2+i);g.fillRect(-4*s,-2*s,8*s,4*s);g.restore()}
-  g.textAlign='center';g.fillStyle='#fff8e8';g.strokeStyle='rgba(40,25,10,.85)';g.lineJoin='round';g.lineWidth=7*s;g.font=`700 ${Math.round(58*s)}px "Alegreya SC",serif`;g.strokeText('Der Frühling ist da!',cx,100*s);g.fillText('Der Frühling ist da!',cx,100*s);
-  g.font=`800 ${Math.round(26*s)}px "Alegreya Sans",sans-serif`;g.lineWidth=5*s;const nm=(G.P&&G.P.nm)||'Capy',l2='Danke, '+nm+'! Du hast alle vier Drachen zu Freunden gemacht.';g.strokeText(l2,cx,146*s);g.fillText(l2,cx,146*s);
-  g.font=`700 ${Math.round(20*s)}px "Alegreya Sans",sans-serif`;g.lineWidth=4*s;g.strokeText('Ausgedacht von Papa, für euch zwei.',cx,H-24*s);g.fillText('Ausgedacht von Papa, für euch zwei.',cx,H-24*s);g.textAlign='start'}
+  /* Texte passen sich der Breite an (Handy hoch: Titel schmaler, Dank in mehreren Zeilen, Zeile unten über dem Weiter-Pfeil) */
+  const pt=W<H,maxW=W-(pt?110:160),nm=(G.P&&G.P.nm)||'Capy';g.textAlign='center';g.fillStyle='#fff8e8';g.strokeStyle='rgba(40,25,10,.85)';g.lineJoin='round';
+  let fz=Math.round(58*s);g.font=`700 ${fz}px "Alegreya SC",serif`;const tw=g.measureText('Der Frühling ist da!').width;if(tw>maxW){fz=Math.floor(fz*maxW/tw);g.font=`700 ${fz}px "Alegreya SC",serif`}
+  const ty=pt?Math.max(110,fz+70):100*s;g.lineWidth=Math.max(4,fz*.12);g.strokeText('Der Frühling ist da!',cx,ty);g.fillText('Der Frühling ist da!',cx,ty);
+  const f2=Math.max(17,Math.round(26*s));g.font=`800 ${f2}px "Alegreya Sans",sans-serif`;g.lineWidth=5;const ls=festWrap(g,'Danke, '+nm+'! Du hast alle vier Drachen zu Freunden gemacht.',pt?W-40:maxW);
+  ls.forEach((l,k)=>{const y=ty+f2*1.6+k*f2*1.25;g.strokeText(l,cx,y);g.fillText(l,cx,y)});
+  const f3=Math.max(15,Math.round(20*s));g.font=`700 ${f3}px "Alegreya Sans",sans-serif`;g.lineWidth=4;const l3=festWrap(g,'Ausgedacht von Papa, für euch zwei.',pt?W-40:W-260),y3=H-(pt?108:24*s)-(l3.length-1)*f3*1.2;
+  l3.forEach((l,k)=>{const y=y3+k*f3*1.2;g.strokeText(l,cx,y);g.fillText(l,cx,y)});g.textAlign='start'}
+function festWrap(g,t,w){const out=[];let cur='';for(const wd of t.split(' ')){const tr=cur?cur+' '+wd:wd;if(g.measureText(tr).width>w&&cur){out.push(cur);cur=wd}else cur=tr}if(cur)out.push(cur);return out}
 /* ---------- Tor im Raum des Endgegners (19.12., Sebastian) ----------
    Nach dem Sieg über einen Endgegner erscheint dort, wo er stand, ein schimmerndes Tor (Eintrag typ:'bosstor').
    So muss niemand mehr Baum, Turm, Felsnadel, Ameisenbau oder Herzhöhle wieder hinunter- bzw. hinaufklettern.
