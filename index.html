@@ -6272,7 +6272,9 @@ ACT.bkYes=()=>{if(!BKIN)return;const slots=slotsGet(),now=Date.now();let n=0;
 const APPMQ=matchMedia('(display-mode: fullscreen),(display-mode: standalone)');
 function inApp(){return APPMQ.matches||navigator.standalone===true}
 function appBack(){if(panelOpen()&&ov.dataset.c)closePanel()}
-function appArm(){if(!inApp()||history.state&&history.state.sc)return;try{history.pushState({sc:1},'')}catch(e){}}
+function appArm(){if(!inApp())return;appFull();if(history.state&&history.state.sc)return;try{history.pushState({sc:1},'')}catch(e){}}
+// Manche Tablets lassen im App-Vollbild oben einen leeren Balken stehen (Platz der Statusleiste). Echtes Vollbild beim Tippen nimmt ihn weg.
+function appFull(){const de=document.documentElement;if(document.fullscreenElement||!document.fullscreenEnabled||!de.requestFullscreen)return;try{const p=de.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function appInit(){
   if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&window.parent===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const on=()=>{document.body.classList.toggle('app',inApp());if(inApp())try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
