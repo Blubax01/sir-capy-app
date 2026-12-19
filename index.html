@@ -2161,7 +2161,7 @@ function gkIce(){return G.L&&G.L.D&&G.L.D.biome==='winter'}
 function gkName(k){return k==='fisch'&&gkIce()?'Eisangeln':GKNM[k]}
 function openGaukler(){GK=null;const left=gkLeft(),k=gkKind();
   panel(`<h2>${GKN}</h2><div class="hdHi"><canvas class="hdAva gkAva" width="96" height="80"></canvas><p>${left?'„Hereinspaziert! Wer gut aufpasst, gewinnt bei mir Kerne!“':'„Puh, für heute habe ich genug gespielt! Im nächsten Land bin ich wieder da.“'}</p></div>
-  ${left?`<div class="gkGames one"><button class="gkG" data-a="gkPlay" data-k="${k}">${GKI[k==='fisch'&&gkIce()?'eis':k]}<b>${gkName(k)}</b></button></div><p class="gkLeft">${'<i class="on"></i>'.repeat(left)}${'<i></i>'.repeat(GKMAX-left)}<span>Noch ${left} ${left===1?'Spiel':'Spiele'}</span></p>`:''}`,true,()=>{GK=null});
+  ${left?`<div class="gkGames one"><button class="gkG" data-a="gkPlay" data-k="${k}">${GKI[k==='fisch'?(gkIce()?'eis':'fish'):k]||''}<b>${gkName(k)}</b></button></div><p class="gkLeft">${'<i class="on"></i>'.repeat(left)}${'<i></i>'.repeat(GKMAX-left)}<span>Noch ${left} ${left===1?'Spiel':'Spiele'}</span></p>`:''}`,true,()=>{GK=null});
   const cv=card.querySelector('canvas.gkAva');if(cv){const g=cv.getContext('2d'),d=2;cv.width=96*d;cv.height=80*d;cv.style.width='96px';cv.style.height='80px';const dr=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.scale(d*1.5,d*1.5);drawGaukler(g,{face:1},40,50,true)};dr();CAPYCB.clear();CAPYCB.add(dr)}}
 ACT.gkHome=()=>{snd('click');openGaukler()};
 ACT.gkPlay=d=>{snd('click');gkGame(d.k)};
