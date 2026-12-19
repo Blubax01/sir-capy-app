@@ -1669,7 +1669,7 @@ function render(){const m=G.map,z=CAM.z;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fi
     if(turn&&PL.goal){const[x,y]=m.top(PL.goal[0],PL.goal[1]);D.push([y+1e5,()=>pill(ctx,x,y+14,'noch '+(turn+1)+' Züge')])}}
   if(G.sub){for(const e of G.sub.ents)if(vis(e.c,e.r)&&seen(e.c,e.r)){const[x,y]=m.top(e.c,e.r);if(e.typ==='aus')drawEnt(ctx,e,x,y,TT);else if(e.typ!=='foe')D.push([y,()=>drawEnt(ctx,e,x,y,TT)])}}
   else for(const mk of G.L.markers){if(mk.kind==='portal'&&!G.L.bossDown)continue;if(vis(mk.c,mk.r)&&seen(mk.c,mk.r)){const[x,y]=m.top(mk.c,mk.r);D.push([y,()=>drawMarker(ctx,mk,x,y,TT)])}}
-  dorfDeko(D,vis,seen);petDraw(D);kuekenDraw(D);wetterDeko(D,vis,seen);donnerDeko(D,vis,seen);pilzDeko(D,vis,seen);wurzDeko(D,vis,seen);kristallDeko(D,vis,seen);
+  dorfDeko(D,vis,seen);petDraw(D);kuekenDraw(D);wetterDeko(D,vis,seen);donnerDeko(D,vis,seen);pilzDeko(D,vis,seen);wurzDeko(D,vis,seen);kristallDeko(D,vis,seen);herzDeko(D);
   for(const f of curFoes()){if(!vis(f.c,f.r)||!seen(f.c,f.r)||!litAt(f.c,f.r))continue;const[x,y]=foePos(f),F=FOES[f.kind];D.push([y,()=>{if(f.boss){const gr=ctx.createRadialGradient(x,y-10,2,x,y-10,40);gr.addColorStop(0,'rgba(200,40,40,.35)');gr.addColorStop(1,'rgba(200,40,40,0)');ctx.fillStyle=gr;circ(ctx,x,y-10,40);ctx.fill()}
     if(foeSees(f)||(f.zw&&G.L.alarm>0&&!G.sub)){{const gr=ctx.createRadialGradient(x,y+3,1,x,y+3,22);gr.addColorStop(0,'rgba(255,80,50,.42)');gr.addColorStop(1,'rgba(255,80,50,0)');ctx.save();ctx.translate(x,y+3);ctx.scale(1,.45);ctx.fillStyle=gr;circ(ctx,0,0,22);ctx.fill();ctx.restore()}ctx.fillStyle='#c0392b';ctx.font='900 15px "Alegreya Sans",sans-serif';ctx.fillText('!',x-2,y-34+Math.sin(TT*8)*1.5)}
     if(f.elite){ctx.strokeStyle=`rgba(232,185,35,${.7+.3*Math.sin(TT*3)})`;ctx.lineWidth=3;ell(ctx,x,y+3,17,6.5);ctx.stroke()}ctx.globalAlpha=f.stun>0?.55:1;drawFoe(ctx,F,x,y+2,f.boss?.62:.92,f.face,TT+hash(f.c,f.r,1)*5);ctx.globalAlpha=1;if(f.dieb)drawMagLoot(ctx,f,x,y);if(f.load>0)drawHourglass(ctx,x+15,y-36);if(!f.gefT||frameNo-f.gefT>45){f.gefT=frameNo;f.gef=dangerOf(f)}{const im=GEFIMG[f.gef];if(im&&im.complete)ctx.drawImage(im,x-11,y+3,22,22)}}])}
@@ -2692,12 +2692,12 @@ const QSET={
   L.qe.push({id:'kaefig1',typ:'qobj',look:'kaefig',n:'Käfig',who:'Hilde',c:k1[0],r:k1[1],open:!!Q.f.c1},{id:'kaefig2',typ:'qobj',look:'kaefig',n:'Käfig',who:'Flink',c:k2[0],r:k2[1],open:!!Q.f.c2});
   if(!Q.f.key&&!L.dead.has('qrot')){const p=qSpot(L,rnd,(c,r)=>RDf(c,r)>=21&&RDf(c,r)<=24&&dv(c,r)>=8,RS);if(p)L.foes.push(mkFoe('qrot','rotkappe',p[0],p[1],{dan:.35,q:'rotkappe'}))}}};
 function qRats(L,Q){const b=qE(L,'biber'),m=L.world;let n=0;for(const[a,c2]of nbs(b.c,b.r).concat(...nbs(b.c,b.r).map(([x,y])=>nbs(x,y)))){if(n>=2)break;const id='qb'+n;if(L.dead.has(id)){n++;continue}if(!m.inb(a,c2)||!m.pass(a,c2)||hd(a,c2,b.c,b.r)<2||L.foes.some(f=>f.c===a&&f.r===c2)||L.qe.some(e=>e.c===a&&e.r===c2))continue;L.foes.push(mkFoe(id,'ratte',a,c2,{dan:.25,q:'biber'}));n++}}
-function qSay(e,html,btns){SPKNEXT=true;panel(`<h2>${esc(e.n)}</h2><div class="npcRow"><canvas id="npcAva" width="160" height="160"></canvas><div class="npcTx">${html}</div></div><div class="row">${btns||'<button class="btn p" data-a="close">Weiter</button>'}</div>`);ttsAuto();const c=$('npcAva');if(c){const g=c.getContext('2d'),sc={maus:3.6,fischer:3.3,kinder:3.4,igel:3.2,schneemann:2.4,biber:3.3,kaefer:3.6,muehle:2.2,brunnen:2.6,kaefig:2.6,fbaum:1.25,grabine14:2.2,kruemel14:3,laterne14:1.7,ei14:3.5,stube14:2.4,faehre15:2.4,kristall15:3.4,holz15:3,flossbau15:2,echo15:2.2,grotte15:1.5}[e.look]||3;g.save();g.translate(80,e.look==='maus'?140:130);g.scale(sc,sc);drawQE(g,Object.assign({},e,{bub:0}),0,0,true);g.restore()}}
+function qSay(e,html,btns){SPKNEXT=true;panel(`<h2>${esc(e.n)}</h2><div class="npcRow"><canvas id="npcAva" width="160" height="160"></canvas><div class="npcTx">${html}</div></div><div class="row">${btns||'<button class="btn p" data-a="close">Weiter</button>'}</div>`);ttsAuto();const c=$('npcAva');if(c){const g=c.getContext('2d'),sc={maus:3.6,fischer:3.3,kinder:3.4,igel:3.2,schneemann:2.4,biber:3.3,kaefer:3.6,muehle:2.2,brunnen:2.6,kaefig:2.6,fbaum:1.25,grabine14:2.2,kruemel14:3,laterne14:1.7,ei14:3.5,stube14:2.4,faehre15:2.4,kristall15:3.4,holz15:3,flossbau15:2,echo15:2.2,grotte15:1.5,zutat16:2.6,geroell16:1.8,flaemmchen16:2.3,glimma16:1.5}[e.look]||3;g.save();g.translate(80,e.look==='maus'?140:130);g.scale(sc,sc);drawQE(g,Object.assign({},e,{bub:0}),0,0,true);g.restore()}}
 function qNew(Q){Q.nw=1;qBadge()}
 function qBadge(){const L=G.L;const on=!!L&&!!L.q&&Object.values(L.q).some(Q=>Q.nw);for(const id of['dQuest','dQuestL']){const d=$(id);if(d)d.classList.toggle('on',on)}}
 function qMuehleN(Q){return(Q.f.b?1:0)+(Q.f.s2?1:0)+(Q.f.c?1:0)}
 function ratsLeft(L){return L.foes.filter(f=>f.q==='biber').length}
-function qTalk(e){if(e.id==='haendler'){snd('click');openHaendler();return}if(e.id==='gaukler'){snd('click');openGaukler();return}if(qTalk3(e))return;if(qTalk6(e))return;if(qTalk7(e))return;if(qTalk9(e))return;if(qTalk10(e))return;if(qTalk11(e))return;if(qTalk12(e))return;if(qTalk13(e))return;if(qTalk14(e))return;if(qTalk15(e))return;const L=G.L,P=G.P,Q=L.q.muehle||L.q.befreiung,F=Q&&Q.f;snd('click');if(qTalk2(e)!==null&&['salbei','dunkel','federkiel','melisse','kuno','tunnelA','tunnelB'].includes(e.id)||e.id.startsWith('pilz')||(e.id==='anfuehrer'&&L.q.spion&&L.q.spion.s===4))return;
+function qTalk(e){if(e.id==='haendler'){snd('click');openHaendler();return}if(e.id==='gaukler'){snd('click');openGaukler();return}if(qTalk3(e))return;if(qTalk6(e))return;if(qTalk7(e))return;if(qTalk9(e))return;if(qTalk10(e))return;if(qTalk11(e))return;if(qTalk12(e))return;if(qTalk13(e))return;if(qTalk14(e))return;if(qTalk15(e))return;if(qTalk16(e))return;const L=G.L,P=G.P,Q=L.q.muehle||L.q.befreiung,F=Q&&Q.f;snd('click');if(qTalk2(e)!==null&&['salbei','dunkel','federkiel','melisse','kuno','tunnelA','tunnelB'].includes(e.id)||e.id.startsWith('pilz')||(e.id==='anfuehrer'&&L.q.spion&&L.q.spion.s===4))return;
   switch(e.id){
   case'muellerin':{const n=qMuehleN(Q);if(Q.s===0)return qSay(e,`<p>Oh, hallo! Unser <b>Mühlrad</b> steht still. Drei Holzschaufeln sind zerbrochen. Ohne Mühle gibt es kein Mehl und kein Brot für das Dorf.</p><p>Kannst du mir <b>drei neue Schaufeln</b> besorgen?</p>`,`<button class="btn p" data-a="q" data-x="mStart">Ja, ich helfe!</button><button class="btn" data-a="close">Später</button>`);
     if(Q.s===1&&n<3)return qSay(e,`<p>Du hast schon <b>${n} von 3</b> Schaufeln. Prima!</p><p>${!F.b?'Der Biber am Fluss hat bestimmt eine. ':''}${!F.s2?'Käfer Brumm weiß auch etwas. ':''}${!F.c?'Und am Wegrand soll eine alte Truhe stehen.':''}</p>`);
@@ -2744,7 +2744,7 @@ function qFoeDown(e){q6FoeDown(e);const L=G.L,msg=(t)=>setTimeout(()=>toast(t),2
   else if(e.q==='rotkappe'){const Q=L.q.befreiung;if(Q){Q.f.key=1;if(Q.s===1)Q.s=2;qNew(Q);msg('Die Rotkappe hatte einen eisernen Schlüssel dabei!')}}
   else if(e.q==='brunnen'){const Q=L.q.befreiung;if(Q){Q.f.hammer=1;Q.s=Math.max(Q.s,5);qNew(Q);msg('Im Schlamm liegt Hildes Hammer! Bring ihn ihr.')}}}
 /* Aufgabenbuch: Text, Ziele */
-function qInfo(id){if(id==='kraeuter'||id==='spion')return qInfo2(id);if(Q3[id])return qInfo3(id);if(Q6[id])return qInfo6(id);if(Q7[id])return qInfo7(id);if(Q9[id])return qInfo9(id);if(Q10[id])return qInfo10(id);if(Q11[id])return qInfo11(id);if(Q12[id])return qInfo12(id);if(Q13[id])return qInfo13(id);if(Q14[id])return qInfo14(id);if(Q15[id])return qInfo15(id);const L=G.L,Q=L.q[id],F=Q.f,E=x=>{const e=qE(L,x);return e?[e.c,e.r]:null},fo=k=>L.foes.filter(f=>f.q===k).map(f=>[f.c,f.r]);
+function qInfo(id){if(id==='kraeuter'||id==='spion')return qInfo2(id);if(Q3[id])return qInfo3(id);if(Q6[id])return qInfo6(id);if(Q7[id])return qInfo7(id);if(Q9[id])return qInfo9(id);if(Q10[id])return qInfo10(id);if(Q11[id])return qInfo11(id);if(Q12[id])return qInfo12(id);if(Q13[id])return qInfo13(id);if(Q14[id])return qInfo14(id);if(Q15[id])return qInfo15(id);if(Q16[id])return qInfo16(id);const L=G.L,Q=L.q[id],F=Q.f,E=x=>{const e=qE(L,x);return e?[e.c,e.r]:null},fo=k=>L.foes.filter(f=>f.q===k).map(f=>[f.c,f.r]);
   if(id==='muehle'){const n=qMuehleN(Q);if(Q.s===0)return{t:'Das Mühlenfest',lines:[{t:'Die Müllerin an der alten Mühle braucht Hilfe.'}],tg:[E('muellerin')]};
     if(Q.s>=2)return{t:'Das Mühlenfest',done:1,lines:[{t:'Das Mühlrad dreht sich wieder. Im Dorf ist Mühlenfest!',ok:1}],tg:[]};
     const tg=[];if(!F.b)tg.push(...(F.bv&&ratsLeft(L)?fo('biber'):[E('biber')]));if(!F.s2)tg.push(F.k?E('schaufel'):E('brumm'));if(!F.c)tg.push(E('kiste'));if(n>=3)tg.push(E('muellerin'));
@@ -2758,7 +2758,7 @@ function openQuests(){const L=G.L,ids=Object.keys(L.q||{});for(const id of ids)L
   panel(`<h2>Aufgaben</h2>${GL?`<div class="qcard main"><h3><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M12 3c-3.3 0-5.5 2.6-5.5 6v4.5L4.5 17h15l-2-3.5V9c0-3.4-2.2-6-5.5-6z\" fill=\"#7fae6a\" stroke=\"#2a1a10\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M10 19.2a2 2 0 0 0 4 0\" fill=\"none\" stroke=\"#2a1a10\" stroke-width=\"1.6\"/><path d=\"M12 1.6V3\" stroke=\"#2a1a10\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Die Frühlingsglocke</h3>${gl(1,'Die Glocke in Glutzahns Hort gefunden')}${gl(GL.seil,'Das Glockenseil aus dem Frostwald holen')}${gl(GL.kl,'Den Klöppel aus dem Dornental holen')}${gl(GL.rung,'Die Glocke auf dem Glockenberg läuten')}</div>`:''}${ids.length?ids.map(id=>{const I=qInfo(id);return`<div class="qcard ${I.done?'done':''}"><h3>${esc(I.t)}${I.done?' ✓':''}</h3>${I.lines.map(l=>`<div class="ql ${l.ok?'ok':''}"><i>${l.ok?'✓':'○'}</i><span>${esc(l.t)}</span></div>`).join('')}${I.tg.length?`<div class="row" style="margin-top:6px"><button class="btn s" data-a="qShow" data-q="${id}">${ico('pin',20)} Zeigen</button></div>`:''}</div>`}).join(''):(GL?'':'<p class="note">Auf dieser Karte gibt es keine Nebenaufgaben.</p>')}<p class="sub">Ein gelbes <b>!</b> über dem Kopf heißt: neue Aufgabe. Ein gelbes <b>?</b> heißt: hier geht es weiter oder du bekommst deine Belohnung. Capys mit einer Sprechblase „…“ sind gerade beschäftigt. Ein goldener Pfeil am Rand zeigt dir den Weg.</p>`)}
 ACT.qShow=d=>{const I=qInfo(d.q),p=I.tg.filter(Boolean).sort((a,b)=>hd(a[0],a[1],PL.c,PL.r)-hd(b[0],b[1],PL.c,PL.r))[0];if(!p)return;closePanel();if(G.sub){toast('Geh erst hinaus auf die Karte.');return}const[x,y]=G.map.top(p[0],p[1]);reveal(p[0],p[1],1);CAM.follow=false;CAM.x=x;CAM.y=y;$('bZen').classList.add('on')};
 /* Zeichnen */
-function drawQE(g,e,x,y,ava){if(Q6L[e.look]||Q7L[e.look]||Q9L[e.look]||Q10L[e.look]||Q11L[e.look]||Q12L[e.look]||Q13L[e.look]||Q14L[e.look]||Q15L[e.look]){(Q15L[e.look]?drawQE15:Q14L[e.look]?drawQE14:Q13L[e.look]?drawQE13:Q12L[e.look]?drawQE12:Q11L[e.look]?drawQE11:Q10L[e.look]?drawQE10:Q9L[e.look]?drawQE9:Q7L[e.look]?drawQE7:drawQE6)(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-40+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}if(e.look==='pilz'||e.look==='hoehle'||e.look==='tunnel'){drawQE2(g,e,x,y);if(!ava&&e.bub)drawMark(g,e,x,y-36+Math.sin(TT*3)*2.5);return}if(Q3L[e.look]){drawQE3(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-(e.look==='schneemann'?52:40)+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}const L=G.L,Q=L.q&&(L.q.muehle||L.q.befreiung),F=Q?Q.f:{};g.save();
+function drawQE(g,e,x,y,ava){if(Q6L[e.look]||Q7L[e.look]||Q9L[e.look]||Q10L[e.look]||Q11L[e.look]||Q12L[e.look]||Q13L[e.look]||Q14L[e.look]||Q15L[e.look]||Q16L[e.look]){(Q16L[e.look]?drawQE16:Q15L[e.look]?drawQE15:Q14L[e.look]?drawQE14:Q13L[e.look]?drawQE13:Q12L[e.look]?drawQE12:Q11L[e.look]?drawQE11:Q10L[e.look]?drawQE10:Q9L[e.look]?drawQE9:Q7L[e.look]?drawQE7:drawQE6)(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-40+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}if(e.look==='pilz'||e.look==='hoehle'||e.look==='tunnel'){drawQE2(g,e,x,y);if(!ava&&e.bub)drawMark(g,e,x,y-36+Math.sin(TT*3)*2.5);return}if(Q3L[e.look]){drawQE3(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-(e.look==='schneemann'?52:40)+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}const L=G.L,Q=L.q&&(L.q.muehle||L.q.befreiung),F=Q?Q.f:{};g.save();
   switch(e.look){
   case'haendler':drawHaendler(g,e,x,y,ava);break;
   case'gaukler':drawGaukler(g,e,x,y,ava);break;
@@ -6632,6 +6632,136 @@ function spSteinDraw(g,fx,base,fsz,s){const F=K.spFx,u=(performance.now()-F.t0)/
       g.beginPath();for(let j=0;j<7;j++){const a=j/7*TAU,rr=r*(.8+.25*hash(i,j,11));g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,250,230,.4)';g.beginPath();g.ellipse(-r*.3,-r*.35,r*.3,r*.15,-.5,0,TAU);g.fill();g.restore()}
     else if(!F['b'+i]){F['b'+i]=1;K.shake=Math.max(K.shake,.35);tone(90-i*6,.25,'sawtooth',.05,40);kSpawn('puff',x,yt,12,{v:120*k,life:.8,sz:1.5,col:'#8a7e6a'});kSpawn('ember',x,yt,8,{v:120*k,up:50*k,life:.7,cols:['#c8bca6','#8a7a5a','#e8dcc0']})}});
   if(u>F.st[F.st.length-1]+1.2)K.spFx=null}
+/* ---------- Herz des Berges (Level 16), Schritt 3: Nebenaufgaben und Ausrüstung (19.12.) ----------
+   Nebenaufgaben (QDEF[15]):
+   - kuchen16: Festbäckerin Krume backt den Kuchen fürs große Fest. Sie braucht Honig, Beeren und eine Haselnuss
+     (im Gespräch als Bilder). Belohnung 3 Heilkräuter und Honigtöpfchen (+8 TP, +3 % Ausweichen).
+   - geroell16: Wurzelhüterin Knolle; Grollfels' Schnarchen hat drei Wurzelpfleger hinter Geröll eingesperrt.
+     Jeder Haufen braucht drei Tipps (Q.f['ge'+i] zählt mit, jeder Tipp nimmt drei Steine weg), dann ist der Pfleger frei.
+     Belohnung Steinhammer.
+   - salam16: Salamandermama Glimma; ihr Kind Flämmchen wärmt sich weit draußen an der Glut. Antippen: es krabbelt hinter
+     dem Capy her (herzDeko, Spur STR). Zurück bei Mama: Glutschuppe (+6 % Volltreffer, +4 % Ausweichen).
+     Danach sitzt Flämmchen neben Mama.
+   Ausrüstung zum Finden: Glutklinge (Glut) und Felsenpanzer. */
+QDEF[15]=['kuchen16','geroell16','salam16'];
+const Q16={kuchen16:1,geroell16:1,salam16:1},Q16L={zutat16:1,geroell16:1,glimma16:1,flaemmchen16:1};
+const ZUT16=['Honig','Beeren','Haselnuss'];
+QSET.kuchen16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a1),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
+  const kp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'krume',typ:'npc',look:'maus',n:'Festbäckerin Krume',fur:'zimt',cl:'#f0e0c0',c:kp[0],r:kp[1]});
+  const zs=()=>L.qe.filter(e=>e.look==='zutat16');
+  for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=10&&dv(c,r)<=30&&zs().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&zs().every(e=>hd(c,r,e.c,e.r)>=4),RS);
+    if(p)L.qe.push({id:'zu'+i,typ:'qobj',look:'zutat16',n:ZUT16[i],c:p[0],r:p[1],col:i,hide:Q.s!==1||!!Q.f['zu'+i]})}};
+const GER16=[{fur:'zimt',cl:'#6a9a3a'},{fur:'braun',cl:'#c86a3a'},{fur:'schoko',cl:'#3a7ab0'}];
+QSET.geroell16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a2),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r);
+  const kp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'knolle',typ:'npc',look:'maus',n:'Wurzelhüterin Knolle',fur:'schoko',cl:'#5a9a3a',c:kp[0],r:kp[1]});
+  const gs=()=>L.qe.filter(e=>e.look==='geroell16');
+  for(let i=0;i<3;i++){const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=8&&dv(c,r)<=28&&gs().every(e=>hd(c,r,e.c,e.r)>=8),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=6&&gs().every(e=>hd(c,r,e.c,e.r)>=4),RS);
+    if(p){const ok=(Q.f['ge'+i]||0)>=3;L.qe.push(Object.assign({id:'ge'+i,typ:'qobj',look:'geroell16',n:ok?'Wurzelpfleger':'Geröll',c:p[0],r:p[1],ok},GER16[i]))}}};
+QSET.salam16=(L,Q)=>{const rnd=mulberry(L.seed^0x16a3),v=L.vil,RS=qReach(L),dv=(c,r)=>hd(c,r,v.c,v.r),m=L.world;
+  const gp=qSpot(L,rnd,(c,r)=>dv(c,r)>=2&&dv(c,r)<=5,RS);L.qe.push({id:'glimma',typ:'qobj',look:'glimma16',n:'Salamandermama Glimma',c:gp[0],r:gp[1]});
+  const glut=(c,r)=>nbs(c,r).some(([a,b])=>m.inb(a,b)&&m.T(a,b).k==='lava');
+  const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=12&&dv(c,r)<=30&&glut(c,r),RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=12&&dv(c,r)<=30,RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=8,RS);
+  if(p)L.qe.push({id:'flaemmchen',typ:'qobj',look:'flaemmchen16',n:'Salamanderkind Flämmchen',c:p[0],r:p[1],hide:Q.s!==1||!!Q.f.kid})};
+const nPre16=(Q,p)=>Object.keys(Q.f).filter(k=>k.startsWith(p)).length,nFrei16=Q=>[0,1,2].filter(i=>(Q.f['ge'+i]||0)>=3).length;
+function qInfo16(id){const L=G.L,Q=L.q[id],E=x=>{const e=qE(L,x);return e&&!e.hide?[e.c,e.r]:null},vis=look=>L.qe.filter(e=>e.look===look&&!e.hide).map(e=>[e.c,e.r]);
+  if(id==='kuchen16'){const t='Der Festkuchen',n=nPre16(Q,'zu');if(Q.s>=2)return{t,done:1,lines:[{t:'Krume backt den Festkuchen.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Festbäckerin Krume braucht Hilfe.'}],tg:[E('krume')]};
+    return{t,lines:[{t:'Finde Honig, Beeren und eine Haselnuss ('+n+' von 3)',ok:n>=3},{t:'Bring alles zu Krume',ok:0}],tg:n<3?vis('zutat16'):[E('krume')]}}
+  if(id==='geroell16'){const t='Der Steinrutsch',n=nFrei16(Q);if(Q.s>=2)return{t,done:1,lines:[{t:'Alle Wurzelpfleger sind frei.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Wurzelhüterin Knolle macht sich Sorgen.'}],tg:[E('knolle')]};
+    return{t,lines:[{t:'Klopf das Geröll weg ('+n+' von 3 frei)',ok:n>=3},{t:'Sag es Knolle',ok:0}],tg:n<3?L.qe.filter(e=>e.look==='geroell16'&&!e.ok).map(e=>[e.c,e.r]):[E('knolle')]}}
+  if(id==='salam16'){const t='Das kleine Flämmchen';if(Q.s>=2)return{t,done:1,lines:[{t:'Flämmchen ist wieder bei Mama.',ok:1}],tg:[]};
+    if(Q.s===0)return{t,lines:[{t:'Salamandermama Glimma sucht etwas.'}],tg:[E('glimma')]};
+    return{t,lines:[{t:'Finde Flämmchen',ok:!!Q.f.kid},{t:'Bring es zu Mama Glimma',ok:0}],tg:Q.f.kid?[E('glimma')]:[E('flaemmchen')]}}
+  return null}
+function picRow16(items){return`<div class="nussPics">${items.map(([e,ok])=>{const cv=document.createElement('canvas');cv.width=cv.height=120;const g=cv.getContext('2d'),sc={zutat16:5,geroell16:2.6,flaemmchen16:3.4,glimma16:2.4}[e.look]||2.6;g.translate(60,e.look==='zutat16'?96:98);g.scale(sc,sc);drawQE16(g,e,0,0,1);return`<span class="${ok?'ok':''}"><img src="${cv.toDataURL()}" alt="">${ok?'<i>✓</i>':''}</span>`}).join('')}</div>`}
+function qTalk16(e){const L=G.L;if(!L.q)return false;const B=(x,t)=>`<button class="btn p" data-a="q16" data-x="${x}">${t}</button>`,later='<button class="btn" data-a="close">Später</button>',KU=L.q.kuchen16,GE=L.q.geroell16,SA=L.q.salam16;
+  if(KU&&e.id==='krume'){const n=nPre16(KU,'zu'),pics=[0,1,2].map(i=>[{look:'zutat16',col:i},!!KU.f['zu'+i]]);
+    if(KU.s===0)qSay(e,`<p>„Bald feiern alle Dörfer zusammen ein großes <b>Fest</b> unter dem Frühlingsbaum! Ich backe dafür den größten Kuchen der Welt.“</p><p>„Aber mir fehlen noch drei Sachen: <b>Honig</b>, <b>Beeren</b> und eine <b>Haselnuss</b>. Bringst du sie mir?“</p>${picRow16(pics.map(([x])=>[x]))}`,B('kuStart','Ich hole sie!')+later);
+    else if(KU.s===1&&n<3)qSay(e,`<p>„Schon <b>${n} von 3</b>! Das fehlt noch:“</p>${picRow16(pics)}`);
+    else if(KU.s===1)qSay(e,`<p>„Mmmh! Jetzt kann ich backen!“ Krume rührt und knetet. „Hier, drei Stück zum Probieren. Und nimm mein <b>Honigtöpfchen</b>. Wer davon nascht, hält mehr aus.“</p>${picRow16(pics)}`,B('kuDone','Lecker!'));
+    else qSay(e,`<p>„Der Kuchen ist im Ofen. Der wird riesig! Fürs Fest!“</p>`);return true}
+  if(KU&&e.look==='zutat16'){if(KU.s!==1){qSay(e,`<p>${['Ein Töpfchen voll goldenem Honig.','Rote, süße Beeren.','Eine dicke Haselnuss.'][e.col||0]} Wer braucht das wohl?</p>`);return true}
+    KU.f[e.id]=1;e.hide=true;qNew(KU);snd('coin');tone(880,.1,'triangle',.05);tone(1175,.14,'triangle',.04,0,.1);splinters(e.c,e.r,10,['#f2b830','#e8453c','#a0703a'][e.col||0]);save();toast(e.n+'! ('+nPre16(KU,'zu')+' von 3)');return true}
+  if(GE&&e.id==='knolle'){const n=nFrei16(GE),pics=[0,1,2].map(i=>[Object.assign({look:'geroell16',k:Math.min(3,GE.f['ge'+i]||0)},GER16[i]),(GE.f['ge'+i]||0)>=3]);
+    if(GE.s===0)qSay(e,`<p>„Hast du das Schnarchen gehört? Grollfels schnarcht so laut, dass die Steine rutschen! Drei meiner <b>Wurzelpfleger</b> stecken hinter Geröll fest.“</p><p>„Klopf die Steine weg, dann kommen sie frei!“</p>${picRow16(pics.map(([x])=>[Object.assign({},x,{k:0})]))}`,B('geStart','Ich helfe!')+later);
+    else if(GE.s===1&&n<3)qSay(e,`<p>„Schon <b>${n} von 3</b> sind frei!“</p>${picRow16(pics)}`);
+    else if(GE.s===1)qSay(e,`<p>„Alle sind frei! Danke!“ Knolle drückt dir ihren alten <b>Steinhammer</b> in die Pfoten. „Damit klopfst du jeden Stein klein.“</p>${picRow16(pics)}`,B('geDone','Danke!'));
+    else qSay(e,`<p>„Meine Wurzelpfleger gießen schon wieder die Wurzeln.“</p>`);return true}
+  if(GE&&e.look==='geroell16'){if(e.ok){qSay(e,`<p>Der Wurzelpfleger winkt dir zu. „Danke, dass du mich befreit hast!“</p>`);return true}
+    if(GE.s!==1){qSay(e,`<p>Ein großer Haufen Steine. Dahinter ruft jemand ganz leise: „Hilfe!“</p>`);return true}
+    const k=GE.f[e.id]=Math.min(3,(GE.f[e.id]||0)+1);e.t=TT;tone(150,.12,'square',.05,90);tone(110,.1,'square',.04,0,.08);splinters(e.c,e.r,12,'#9a8a78');
+    if(k>=3){e.ok=1;e.n='Wurzelpfleger';qNew(GE);setTimeout(()=>{snd('coin');tone(660,.12,'sine',.04);tone(990,.16,'sine',.04,0,.12)},250);save();toast('Frei! ('+nFrei16(GE)+' von 3)')}
+    else{save();toast('Klopf, klopf!')}return true}
+  if(SA&&e.id==='glimma'){
+    if(SA.s===0)qSay(e,`<p>„Mein kleines <b>Flämmchen</b> ist weggekrabbelt! Es liebt warme Steine und sitzt bestimmt irgendwo an der Glut.“</p><p>„Bringst du es mir zurück? Es krabbelt dir sicher hinterher.“</p>${picRow16([[{look:'flaemmchen16'}]])}`,B('saStart','Ich suche es!')+later);
+    else if(SA.s===1&&!SA.f.kid)qSay(e,`<p>„Hast du mein Flämmchen schon gesehen?“</p>${picRow16([[{look:'flaemmchen16'},false]])}`);
+    else if(SA.s===1)qSay(e,`<p>„Flämmchen!“ Glimma kuschelt ihr Kind ganz fest. „Danke! Nimm diese <b>Glutschuppe</b>. Sie bringt Glück im Kampf.“</p>`,B('saDone','Danke!'));
+    else qSay(e,`<p>Flämmchen blinzelt dir fröhlich zu.</p>`);return true}
+  if(SA&&e.look==='flaemmchen16'){if(SA.s!==1){qSay(e,`<p>Ein kleiner Salamander wärmt sich an der Glut. Er schaut sich suchend um.</p>`);return true}
+    SA.f.kid=1;e.hide=true;qNew(SA);snd('coin');tone(784,.12,'sine',.04);tone(1046,.15,'sine',.04,0,.12);save();toast('Flämmchen krabbelt hinter dir her. Bring es zu Mama Glimma!');return true}
+  return false}
+ACT.q16=d=>{const L=G.L,P=G.P,x=d.x,KU=L.q.kuchen16,GE=L.q.geroell16,SA=L.q.salam16,xpOf=b=>Math.round(b*(1+L.idx*.6)),win=(t,txt,xp)=>{snd('win');save();panel(`<h2>${t}</h2>${txt}<div class="row"><button class="btn p" data-a="close">Super!</button></div>`,true,()=>gainXp(xp))};
+  if(x==='kuStart'){KU.s=1;for(const e of L.qe)if(e.look==='zutat16')e.hide=!!KU.f[e.id];qNew(KU);save();closePanel();toast('Neue Aufgabe: Der Festkuchen');return}
+  if(x==='kuDone'){KU.s=2;KU.nw=0;addH(3);P.bag.push({uid:uid(),slot:'talis',rar:2,stufe:0,n:'Honigtöpfchen',tp:8,aus:3,neu:true});const xp=xpOf(65),k=gainKerne(40);
+    win('Der Festkuchen',`<p>Krume backt den größten Kuchen der Welt.</p><p><b>+${xp} Erfahrung · ${k} Kerne · 3 Heilkräuter · Honigtöpfchen</b> (+8 TP, +3 % Ausweichen)</p><p class="sub">Das Töpfchen liegt in deinem Rucksack.</p>`,xp);return}
+  if(x==='geStart'){GE.s=1;qNew(GE);save();closePanel();toast('Neue Aufgabe: Der Steinrutsch');return}
+  if(x==='geDone'){GE.s=2;GE.nw=0;P.bag.push({uid:uid(),slot:'waffe',rar:1,stufe:0,n:'Steinhammer',die:12,krit:12,aus:-3,bon:2,neu:true});const xp=xpOf(70),k=gainKerne(40);
+    win('Der Steinrutsch',`<p>Alle drei Wurzelpfleger sind wieder frei.</p><p><b>+${xp} Erfahrung · ${k} Kerne · Steinhammer</b></p><p class="sub">Der Hammer liegt in deinem Rucksack.</p>`,xp);return}
+  if(x==='saStart'){SA.s=1;const f=qE(L,'flaemmchen');if(f)f.hide=!!SA.f.kid;qNew(SA);save();closePanel();toast('Neue Aufgabe: Das kleine Flämmchen');return}
+  if(x==='saDone'){SA.s=2;SA.nw=0;STR.pts.length=0;P.bag.push({uid:uid(),slot:'talis',rar:2,stufe:0,n:'Glutschuppe',krit:6,aus:4,neu:true});const xp=xpOf(70),k=gainKerne(40);
+    win('Das kleine Flämmchen',`<p>Flämmchen ist wieder bei Mama Glimma.</p><p><b>+${xp} Erfahrung · ${k} Kerne · Glutschuppe</b> (+6 % Volltreffer, +4 % Ausweichen)</p><p class="sub">Die Schuppe liegt in deinem Rucksack.</p>`,xp);return}};
+/* Flämmchen krabbelt hinter dem Capy her (aus 23-zeichnen) */
+const STR={pts:[]};
+function herzDeko(D){if(!inHerz())return;const Q=G.L.q&&G.L.q.salam16;if(!Q||Q.s!==1||!Q.f.kid)return;const pp=plPos(),T=STR.pts;
+  if(T.length&&Math.hypot(T[0][0]-pp[0],T[0][1]-pp[1])>120)T.length=0;if(!T.length||Math.hypot(T[0][0]-pp[0],T[0][1]-pp[1])>4){T.unshift([pp[0],pp[1]]);if(T.length>40)T.length=40}
+  const p=T[Math.min(8,T.length-1)]||pp,x=p[0]+(T.length<=1?-16:0),y=p[1];D.push([p[1]+.2,()=>{ctx.save();ctx.translate(x,y);if(T.length>1&&T[Math.min(9,T.length-1)][0]>p[0])ctx.scale(-1,1);drawSalam(ctx,1.05,TT,1);ctx.restore()}])}
+/* Feuersalamander von der Seite: schwarz mit gelben Flecken, große Augen. Flämmchen hat eine glühende Schwanzspitze, Mama ein rotes Halstuch. */
+function drawSalam(g,s,t,kid){g.save();g.scale(s,s);g.fillStyle='rgba(0,0,0,.25)';ell(g,0,1.5,15,3);g.fill();const wig=Math.sin(t*(kid?6:2.5))*1.3;
+  g.lineCap='round';g.strokeStyle='#120e10';g.lineWidth=5.6;g.beginPath();g.moveTo(-6,-4);g.quadraticCurveTo(-14,-2+wig,-20,-6+wig);g.stroke();g.strokeStyle='#2e2630';g.lineWidth=4;g.stroke();
+  if(kid){const gl=g.createRadialGradient(-20,-6+wig,.5,-20,-6+wig,7);gl.addColorStop(0,'rgba(255,170,60,.9)');gl.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gl;circ(g,-20,-6+wig,7);g.fill();g.fillStyle='#ff9a3a';circ(g,-20,-6+wig,1.8);g.fill()}
+  g.fillStyle='#221a20';for(const[lx,ph]of[[-5,0],[-2,2],[4,1],[7,3]]){const k=Math.sin(t*7+ph)*(kid?1.2:.3);g.beginPath();g.ellipse(lx+k,-1,1.8,1.4,0,0,TAU);g.fill()}
+  const gr=g.createLinearGradient(0,-10,0,-1);gr.addColorStop(0,'#4a3e4c');gr.addColorStop(1,'#1a1418');g.fillStyle=gr;g.strokeStyle='#120e10';g.lineWidth=.8;
+  g.beginPath();g.ellipse(0,-5,8.5,3.9,0,0,TAU);g.fill();g.stroke();g.beginPath();g.ellipse(9.6,-6.6,4.8,3.8,-.15,0,TAU);g.fill();g.stroke();
+  g.fillStyle='#ffc83a';for(const[a,b,r]of[[-5,-7.2,1.4],[-1,-8,1.2],[3.2,-7.6,1.5],[1,-4,1],[-3.6,-4.2,.9],[-12,-4.4+wig*.6,1.1],[-16,-5.4+wig*.9,.8],[8.2,-9.4,1.2],[11.6,-4.6,.8]]){circ(g,a,b,r);g.fill()}
+  if(!kid){g.fillStyle='#d8382c';g.strokeStyle='#7a1a14';g.lineWidth=.6;g.beginPath();g.moveTo(5.6,-9.6);g.quadraticCurveTo(7.4,-5,6,-2.4);g.lineTo(4.4,-2.8);g.quadraticCurveTo(5.2,-6,4.2,-9.2);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';circ(g,5.6,-6,.5);g.fill();circ(g,5.2,-4,.45);g.fill()}
+  g.fillStyle='#fff';circ(g,11,-8.4,2);g.fill();g.fillStyle='#111';circ(g,11.5,-8.3,1.1);g.fill();g.fillStyle='#fff';circ(g,11.9,-8.8,.45);g.fill();
+  g.fillStyle='rgba(255,120,140,.5)';circ(g,12.4,-5.6,1);g.fill();g.strokeStyle='#ffc83a';g.lineWidth=.6;g.beginPath();g.arc(12.6,-6.6,1.6,.3,1.5);g.stroke();g.restore()}
+const GSTONE=[[-4,-19,4.5],[4,-19,4.5],[8,-12,5],[0,-12,5],[-8,-12,5],[12,-5,5.5],[-12,-5,5.5],[-4,-5,5.5],[4,-5,5.5]];
+function drawStone16(g,x,y,r,i){const gr=g.createRadialGradient(x-r*.4,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,'#b0a494');gr.addColorStop(1,'#5e5448');g.fillStyle=gr;g.strokeStyle='#3a3028';g.lineWidth=.9;
+  g.beginPath();for(let k=0;k<7;k++){const a=k/7*TAU+i,rr=r*(.86+.14*Math.sin(i*3+k*2.1));g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.82)}g.closePath();g.fill();g.stroke();
+  if(i%3===0){g.fillStyle='#6a8a3a';g.beginPath();g.ellipse(x-r*.2,y-r*.62,r*.5,r*.22,0,0,TAU);g.fill()}g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.ellipse(x-r*.35,y-r*.35,r*.3,r*.16,-.6,0,TAU);g.fill()}
+function drawQE16(g,e,x,y,pic){g.save();g.translate(x,y);const t=TT;
+  if(e.look==='zutat16'){const c=e.col||0;if(!pic)g.scale(1.4,1.4);g.fillStyle='rgba(0,0,0,.25)';ell(g,0,1,7,2);g.fill();
+    if(!pic){const k=.5+.5*Math.sin(t*3+c);g.globalAlpha=.16+.12*k;g.fillStyle=['#ffd060','#ff7060','#e0b070'][c];circ(g,0,-6,11);g.fill();g.globalAlpha=1}
+    g.lineJoin='round';
+    if(c===0){g.fillStyle='#c87a3a';g.strokeStyle='#5a3010';g.lineWidth=.9;g.beginPath();g.moveTo(-5,-11);g.quadraticCurveTo(-7.5,-5,-5,0);g.lineTo(5,0);g.quadraticCurveTo(7.5,-5,5,-11);g.closePath();g.fill();g.stroke();
+      g.fillStyle='#f2b830';g.beginPath();g.ellipse(0,-11,5.4,1.8,0,0,TAU);g.fill();g.stroke();g.beginPath();g.moveTo(-2,-11);g.quadraticCurveTo(-3,-7,-2,-6);g.quadraticCurveTo(-1,-7,-1,-11);g.fill();
+      g.fillStyle='#f4e4c0';g.fillRect(-3,-7,6,3.4);g.strokeRect(-3,-7,6,3.4);g.fillStyle='#d89820';circ(g,0,-5.3,1);g.fill();g.strokeStyle='#8a5a2a';g.lineWidth=1.1;g.beginPath();g.moveTo(3,-11);g.lineTo(7,-16);g.stroke()}
+    else if(c===1){g.fillStyle='#4a9a3a';g.strokeStyle='#1e4a18';g.lineWidth=.7;g.beginPath();g.ellipse(3,-11,4,1.8,-.5,0,TAU);g.fill();g.stroke();g.strokeStyle='#4a6a2a';g.lineWidth=.8;g.beginPath();g.moveTo(0,-11);g.lineTo(-3,-5);g.moveTo(0,-11);g.lineTo(3,-4);g.moveTo(0,-11);g.lineTo(0,-7);g.stroke();
+      for(const[a,b]of[[-3.2,-3.6],[3.2,-3],[0,-6]]){const gr=g.createRadialGradient(a-1,b-1,.3,a,b,3);gr.addColorStop(0,'#ff9a90');gr.addColorStop(1,'#c8281c');g.fillStyle=gr;g.strokeStyle='#6a1008';g.lineWidth=.7;circ(g,a,b,3);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.7)';circ(g,a-1,b-1,.7);g.fill()}}
+    else{const gr=g.createRadialGradient(-1.6,-6,.5,0,-4.6,5.6);gr.addColorStop(0,'#d8a060');gr.addColorStop(1,'#7a4a1e');g.fillStyle=gr;g.strokeStyle='#3e2410';g.lineWidth=.9;g.beginPath();g.ellipse(0,-4.6,5,4.6,0,0,TAU);g.fill();g.stroke();
+      g.fillStyle='#8a9a4a';g.strokeStyle='#3e4a1a';g.beginPath();g.moveTo(-5.4,-7);g.quadraticCurveTo(0,-13,5.4,-7);g.quadraticCurveTo(2,-8.6,0,-7.4);g.quadraticCurveTo(-2,-8.6,-5.4,-7);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-2,-5,1.4,.8,-.6,0,TAU);g.fill()}
+    if(!pic){const k=.5+.5*Math.sin(t*4+c*2);g.globalAlpha=k;starP(g,7,-13,2,'#fff6c8');g.globalAlpha=1}}
+  else if(e.look==='geroell16'){const Q=G.L&&G.L.q&&G.L.q.geroell16,k=e.k!=null?e.k:Math.min(3,Q?(Q.f[e.id]||0):0),sh=!pic&&e.t!=null&&t-e.t<.3?Math.sin((t-e.t)*70)*1.4:0;if(!pic)g.scale(1.35,1.35);
+    g.fillStyle='rgba(0,0,0,.28)';ell(g,0,2,18,4.5);g.fill();
+    if(k>=3){for(const[a,b,r]of[[-12,0,2.4],[-8,1,1.8],[11,0,2.2],[14,1,1.6]])drawStone16(g,a,b-1,r,a);
+      drawMouse(g,0,0,.8,-1,t,false,e.cl,{fur:e.fur,npc:1,eq:{}});
+      if(!pic){g.globalAlpha=.6+.4*Math.sin(t*4);g.fillStyle='#e8453c';g.beginPath();g.moveTo(10,-26);g.bezierCurveTo(6,-30,7,-34,10,-31.5);g.bezierCurveTo(13,-34,14,-30,10,-26);g.fill();g.globalAlpha=1}}
+    else{g.save();g.translate(sh,0);if(k>=1)drawMouse(g,0,-1,.75,-1,t,false,e.cl,{fur:e.fur,npc:1,eq:{}});else{g.fillStyle='#2a1e16';g.beginPath();g.ellipse(0,-8,6,6,0,0,TAU);g.fill();g.fillStyle='#fff';circ(g,-2,-9,1.3);g.fill();circ(g,2,-9,1.3);g.fill();g.fillStyle='#111';circ(g,-1.7,-8.8,.7);g.fill();circ(g,2.3,-8.8,.7);g.fill()}
+      GSTONE.slice(3*k).forEach(([a,b,r],i)=>drawStone16(g,a,b,r,i+3*k));g.restore();
+      const Qs=Q&&Q.s;if(!pic&&Qs===1){g.globalAlpha=.55+.45*Math.sin(t*5);g.fillStyle='#ffd447';g.strokeStyle='#6b4a10';g.lineWidth=1;for(let j=0;j<3;j++){const on=j<k;g.globalAlpha=on?.95:.35+.25*Math.sin(t*5);circ(g,-6+j*6,7,2);g.fill();g.stroke()}g.globalAlpha=1}}}
+  else if(e.look==='flaemmchen16'){drawSalam(g,pic?.8:1.1,t,1);if(!pic){const k=.5+.5*Math.sin(t*3);g.globalAlpha=k;starP(g,9,-15,2,'#ffe6a8');g.globalAlpha=1}}
+  else if(e.look==='glimma16'){const Q=G.L&&G.L.q&&G.L.q.salam16;drawSalam(g,pic?1.25:1.7,t,0);if(Q&&Q.s>=2&&!pic){g.save();g.translate(-26,4);drawSalam(g,1,t,1);g.restore()}}
+  g.restore()}
+/* ---------- Ausrüstung ---------- */
+WAFFEN.push({n:'Glutklinge',die:12,krit:14,lv:0,zz:'glut',land:'herz'},{n:'Steinhammer',die:12,krit:12,aus:-3,lv:0,land:'quest'});
+RUEST.push({n:'Felsenpanzer',s:6,tp:6,aus:-3,lv:0,land:'herz'});
+TALIS.push({n:'Honigtöpfchen',tp:8,aus:3,lv:0,land:'quest'},{n:'Glutschuppe',krit:6,aus:4,lv:0,land:'quest'});
+Object.assign(WTYP,{'Glutklinge':'schwert','Steinhammer':'hammer'});Object.assign(ATYP,{'Felsenpanzer':'kaefer'});Object.assign(TTYP,{'Honigtöpfchen':'honig','Glutschuppe':'schuppe'});TCOL.honig='#f2b830';TCOL.schuppe='#f07a2a';
+Object.assign(AICO,{Felsenpanzer:`<path d="M8 8q8-5 16 0l2 7q0 9-10 13Q6 24 6 15z" fill="#8a8072" stroke="#3a3028" stroke-width="1.2"/><path d="M10 12l4-2 3 3-3 3zM18 11l4 1-1 4-3-1zM12 19l4-1 2 3-4 2z" fill="#b0a494" stroke="#3a3028" stroke-width=".7"/><path d="M9 10q3-2 5-1" stroke="#6a8a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`});
+SVGT.honig=`<path d="M10 11q-3 7 0 14h12q3-7 0-14z" fill="#c87a3a" stroke="#5a3010" stroke-width="1.2"/><ellipse cx="16" cy="11" rx="6.5" ry="2.2" fill="#f2b830" stroke="#5a3010" stroke-width="1.1"/><path d="M13 11q-1 4 0 5q1-1 1-5" fill="#f2b830"/><rect x="12.5" y="16" width="7" height="4" fill="#f4e4c0" stroke="#5a3010" stroke-width=".8"/><path d="M20 10l4-5" stroke="#8a5a2a" stroke-width="1.4" stroke-linecap="round"/>`;
+SVGT.schuppe=`<path d="M16 5q9 6 8 14q-2 7-8 8q-6-1-8-8q-1-8 8-14z" fill="#f07a2a" stroke="#7a2a08" stroke-width="1.2"/><path d="M16 9q5 4 4.6 9q-1.4 4.4-4.6 5q-3.2-.6-4.6-5Q11 13 16 9z" fill="#ffc83a"/><circle cx="13.5" cy="13" r="1.6" fill="#fff6c8"/>`;
 /* ---------- Sicherung als Datei: alle Capys in eine Datei speichern und wieder zurückholen (zweite Sicherung neben der Cloud).
    Im Artifact geht das Herunterladen nur über die Fähigkeit „downloads“, in der Datei direkt über einen normalen Download-Link. ---------- */
 const BKAPP='sir-capy-sicherung';let BKDL=null,BKIN=null;
