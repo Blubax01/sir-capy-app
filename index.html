@@ -5593,14 +5593,29 @@ function drawHirsch(g,F,t,dk){const w=Math.sin(t*3)*.08;g.strokeStyle=dk;g.lineW
   g.beginPath();g.moveTo(-14,-8);g.lineTo(9,-8);g.stroke();g.fillStyle='rgba(255,255,255,.25)';ell(g,-5,-11.5,5,1.6);g.fill();
   g.fillStyle=shade(F.col,-.15);g.beginPath();g.ellipse(12,-9,5,4,0,0,TAU);g.fill();g.stroke();g.fillStyle='#fff';circ(g,13.5,-10.5,1);g.fill();
   g.save();g.translate(15,-10);for(const sd of[-1,1]){g.save();g.rotate(sd*.18+w*sd);g.fillStyle=F.c2;g.strokeStyle=shade(F.c2,-.45);g.lineWidth=.9;g.beginPath();g.moveTo(0,sd*1);g.quadraticCurveTo(8,sd*2-6,16,-10+sd*1.5);g.lineTo(14,-7+sd);g.lineTo(11,-9+sd);g.quadraticCurveTo(6,-2+sd,0,sd*2.5);g.closePath();g.fill();g.stroke();g.restore()}g.restore()}
-function drawDachs(g,F,t,dk){const b=Math.sin(t*2)*.5;g.fillStyle='#2a2a2e';for(const x of[-10,-4,5,10]){g.beginPath();g.ellipse(x,-2,2.6,3.4,0,0,TAU);g.fill()}
-  const bg=g.createRadialGradient(-4,-14,2,-1,-9,17);bg.addColorStop(0,shade(F.col,.25));bg.addColorStop(1,F.col);g.fillStyle=bg;g.strokeStyle=shade(F.col,-.45);g.lineWidth=1;g.beginPath();g.ellipse(-1,-9+b,15,8,0,0,TAU);g.fill();g.stroke();
-  g.fillStyle=F.col;g.beginPath();g.ellipse(-15,-9+b,3,2,-.4,0,TAU);g.fill();
-  g.save();g.translate(14,-10+b);g.fillStyle=F.c2;g.strokeStyle='#5a5a60';g.lineWidth=.9;g.beginPath();g.ellipse(0,0,7,6,0,0,TAU);g.fill();g.stroke();g.beginPath();g.moveTo(4,-2);g.quadraticCurveTo(11,0,10,2.5);g.quadraticCurveTo(6,4.5,3,3);g.fill();g.stroke();
-  g.fillStyle='#1e1e22';for(const sd of[-1.6,2])g.fillRect(-6,sd-.9,11,1.8);g.beginPath();g.moveTo(-6,-3);g.lineTo(5,-2.4);g.lineTo(5,-.6);g.lineTo(-6,-1.4);g.fill();
-  g.fillStyle='#fff';circ(g,3,-1.6,1);g.fill();g.fillStyle='#111';circ(g,3.3,-1.6,.5);g.fill();circ(g,10.2,1.6,1.4);g.fill();
-  g.fillStyle='#2a2a2e';g.beginPath();g.ellipse(-3,-5,2.4,1.6,-.4,0,TAU);g.fill();g.restore();
-  g.strokeStyle='#e8e4d8';g.lineWidth=1;for(const x of[8,10,12]){g.beginPath();g.moveTo(x,1);g.lineTo(x+1.5,2.5);g.stroke()}}
+/* Dachs (Sebastian, 19.12.): weißer Kopf mit schwarzem Längsstreifen von der Nase über das Auge zum Ohr, silbergraues Fell, dunkler Bauch, schwarze Beine */
+function drawDachs(g,F,t,dk){const b=Math.sin(t*2)*.5,BK='#1e1e22',WH='#f4f1ea';
+  /* Beine: kurz und schwarz */
+  g.fillStyle=BK;for(const x of[-11,-5,5,10]){g.beginPath();g.ellipse(x,-2.2,2.6,3.4,0,0,TAU);g.fill()}
+  /* Schwanz: kurz, hellgrau */
+  g.fillStyle='#c8c4bc';g.strokeStyle='#6e6a66';g.lineWidth=.8;g.beginPath();g.ellipse(-16,-10+b,3.4,2,-.5,0,TAU);g.fill();g.stroke();
+  /* Körper: lang und flach, oben silbergrau, unten dunkel */
+  const bg=g.createLinearGradient(0,-17+b,0,-2+b);bg.addColorStop(0,'#c4c0b8');bg.addColorStop(.55,'#8a8680');bg.addColorStop(1,'#3a383a');
+  g.fillStyle=bg;g.strokeStyle='#4a4644';g.lineWidth=1;g.beginPath();g.ellipse(-2,-9.5+b,15,7.6,0,0,TAU);g.fill();g.stroke();
+  g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=.5;for(let i=0;i<7;i++){const x=-13+i*3.6;g.beginPath();g.moveTo(x,-14+b);g.lineTo(x+1.6,-11.5+b);g.stroke()}
+  /* Kopf: weiß, keilförmig, Schnauze nach vorn */
+  g.save();g.translate(0,b);g.fillStyle=WH;g.strokeStyle='#5a5652';g.lineWidth=.9;
+  g.beginPath();g.moveTo(3.6,-18);g.quadraticCurveTo(12,-16.5,18.4,-7.8);g.quadraticCurveTo(19,-5,16.4,-4.4);g.quadraticCurveTo(10,-3,4.4,-3.6);g.quadraticCurveTo(0,-10,3.6,-18);g.closePath();g.fill();g.stroke();
+  /* der schwarze Längsstreifen von der Nase über das Auge bis zum Ohr */
+  g.fillStyle=BK;g.beginPath();g.moveTo(17.2,-7.6);g.quadraticCurveTo(11.5,-11.4,3.4,-14.6);g.lineTo(2.6,-9.6);g.quadraticCurveTo(10.5,-8.2,17,-6.3);g.closePath();g.fill();
+  /* Ohr: klein, schwarz mit weißem Rand */
+  g.fillStyle=BK;g.beginPath();g.ellipse(3.4,-15.2,2,1.7,-.3,0,TAU);g.fill();g.strokeStyle=WH;g.lineWidth=.8;g.beginPath();g.arc(3.4,-15.2,1.8,Math.PI*1.05,Math.PI*1.9);g.stroke();
+  /* Auge im Streifen, Nase, Maul */
+  g.fillStyle='#fff';circ(g,11,-9.9,1.1);g.fill();g.fillStyle='#000';circ(g,11.3,-9.9,.62);g.fill();g.fillStyle='#fff';circ(g,11.5,-10.2,.25);g.fill();
+  g.fillStyle=BK;g.beginPath();g.ellipse(18.3,-6.6,1.5,1.25,.2,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';circ(g,18,-7.1,.4);g.fill();
+  g.strokeStyle='#5a5652';g.lineWidth=.6;g.beginPath();g.moveTo(17,-5);g.quadraticCurveTo(15,-4.3,13.4,-4.6);g.stroke();g.restore();
+  /* Grabkrallen an den Vorderpfoten */
+  g.strokeStyle='#e8e4d8';g.lineWidth=1;for(const x of[9,11,13]){g.beginPath();g.moveTo(x,1);g.lineTo(x+1.5,2.5);g.stroke()}}
 /* ---------- Frühlingsbaum-Anzeige rechts (wie der Regenbogen) ---------- */
 const FBN=['ein Samen','ein Keimling','ein kleines Bäumchen','ein grüner Baum','ein blühender Baum'];
 function fbBadge(st){const cv=document.createElement('canvas');cv.width=92;cv.height=72;const g=cv.getContext('2d');g.translate(46,64);g.fillStyle='#7a5a3a';g.beginPath();g.ellipse(0,0,30,7,0,0,TAU);g.fill();g.fillStyle='#5e8a3a';g.beginPath();g.ellipse(0,-2,26,4,0,Math.PI,TAU);g.fill();
