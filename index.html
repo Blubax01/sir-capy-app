@@ -2233,8 +2233,11 @@ function gkNuss(g,now){const n=GK.n,t=now-GK.t0;
   /* Positionen der Schalen */
   const X=[],Y=[],S=[],LIFT=Array(n).fill(0);for(let i=0;i<n;i++){X[i]=gkSlotX(GK.pos[i],n);Y[i]=460;S[i]=n>3?.85:1}
   if(GK.st==='show'){const u=Math.min(1,t/1600);LIFT[GK.kern]=Math.sin(Math.min(1,u*1.25)*Math.PI)*170;if(t>1600){GK.st='shuffle';GK.t0=now;GK.si=0}}
-  else if(GK.st==='shuffle'){const si=Math.floor(t/GK.dur),u=(t%GK.dur)/GK.dur;if(si>=GK.swaps.length){GK.st='pick';GK.t0=now;gkSay('Unter welcher Schale ist der Kern? Tippe drauf!')}
-    else{if(si>GK.si){const[a,b]=GK.swaps[GK.si];const ia=GK.pos.indexOf(a),ib=GK.pos.indexOf(b);GK.pos[ia]=b;GK.pos[ib]=a;GK.si=si}const[a,b]=GK.swaps[si],ia=GK.pos.indexOf(a),ib=GK.pos.indexOf(b),e=ease(u);
+  else if(GK.st==='shuffle'){const si=Math.floor(t/GK.dur),u=(t%GK.dur)/GK.dur;
+    /* Jeden fertigen Tausch übernehmen, auch den letzten und auch, wenn ein Bild ausgefallen ist (vorher blieb der letzte Tausch liegen: Kern unter der falschen Schale) */
+    while(GK.si<Math.min(si,GK.swaps.length)){const[a,b]=GK.swaps[GK.si];const ia=GK.pos.indexOf(a),ib=GK.pos.indexOf(b);GK.pos[ia]=b;GK.pos[ib]=a;GK.si++}
+    if(si>=GK.swaps.length){GK.st='pick';GK.t0=now;gkSay('Unter welcher Schale ist der Kern? Tippe drauf!')}
+    else{const[a,b]=GK.swaps[si],ia=GK.pos.indexOf(a),ib=GK.pos.indexOf(b),e=ease(u);
       X[ia]=gkSlotX(a,n)+(gkSlotX(b,n)-gkSlotX(a,n))*e;X[ib]=gkSlotX(b,n)+(gkSlotX(a,n)-gkSlotX(b,n))*e;Y[ia]=460+Math.sin(e*Math.PI)*40;Y[ib]=460-Math.sin(e*Math.PI)*40;S[ia]*=1+Math.sin(e*Math.PI)*.06;S[ib]*=1-Math.sin(e*Math.PI)*.06}}
   else if(GK.st==='reveal'||GK.st==='end'){const u=Math.min(1,t/450);LIFT[GK.pick]=ease(u)*170;if(GK.pick!==GK.kern&&GK.st==='end')LIFT[GK.kern]=ease(Math.min(1,t/450))*170}
   for(let i=0;i<n;i++)if(LIFT[i]>2&&i===GK.kern)gkKern(g,X[i],Y[i]);
