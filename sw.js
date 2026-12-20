@@ -1,7 +1,7 @@
 // Offline-Speicher der Web-App „Sir Capy“. Die Version setzt build.mjs bei jedem Bauen neu.
 // Das Spiel kommt immer zuerst frisch aus dem Netz (höchstens 3 Sekunden warten), sonst aus dem Speicher.
 // Die Spielstände liegen nicht hier, sondern im localStorage und bleiben bei jedem Update erhalten.
-const V = 'sir-capy-5f89c0c5a23b';
+const V = 'sir-capy-9b4daefeeab8';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
