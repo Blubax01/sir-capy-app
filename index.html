@@ -652,6 +652,10 @@ body.fight #ebB{display:none}
 .spRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
 .spPick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:14px;background:#f4ecd6;border:2px solid #c9b48a;font:inherit;cursor:pointer}
 .spPick small{font-weight:700;color:#4a3a2a}
+.petPick{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 8px 8px;border-radius:14px;background:#f4ecd6;border:2px solid #c9b48a;font:inherit;cursor:pointer}
+.petPick canvas{width:66px;height:66px}
+.petPick small{font-weight:700;color:#4a3a2a}
+.petPick.sel{background:linear-gradient(#fff6d8,#f6e2a8);border-color:#c9952a;box-shadow:0 0 0 3px rgba(242,192,64,.55)}
 .spPick.sel{background:linear-gradient(#f6eeff,#e8dcff);border-color:#7a4ad8;box-shadow:0 0 0 3px rgba(180,140,255,.5)}
 #ovK.la .spDots{top:21%}
 /* Regenmoor: Schlamm von Schlick, Regenbogen-Anzeige */
@@ -2043,11 +2047,11 @@ function openRuck(){const P=G.P,st=stats();SPKNEXT=true;
   if(RSEL&&RSEL.startsWith('eq:')){const s=RSEL.slice(3),it=P.eq[s];if(it)det=itemRow(it,s==='talis'?`<button class="btn s" data-a="unequip" data-s="${s}">Ablegen</button>`:'')+`<p class="note" style="margin-top:0">Das trägt dein Capy gerade als ${SLOTN[s]}.</p>`}
   panel(`<h2>Rucksack</h2>
   <div class="eqWrap"><div class="eqCol">${slot('ruest')}${slot('talis')}</div><div class="eqMid" data-drop="maus"><canvas id="ruPrev" width="300" height="300"></canvas></div><div class="eqCol">${slot('waffe')}<div class="eqSlot herb${P.kraut?'':' empty'}" data-a="useKraut"${P.kraut?' data-drag="kraut"':''}><div class="ic">${HERBSVG}<i class="tCnt">${P.kraut}</i></div></div></div></div>
-  <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}
+  <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}${petRow()}
   <div id="ruDet">${det}</div>
   <h3>Gepäck</h3><p class="sub rd" style="margin-top:-4px">Zieh einen Gegenstand auf das passende Feld oder auf dein Capy. Am Bild geht es sofort, sonst den Finger kurz festhalten und dann ziehen. Tippen zeigt die Knöpfe.</p>
   <div class="bagG" data-drop="bag">${bag.map(tile).join('')}${P.bag.length?'':'<p class="note" style="margin:6px">Noch nichts gefunden. Truhen und Gegner haben Beute.</p>'}
-  <div class="item spanR" data-a="rSpan"><div class="ic">${SPANSVG}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK;RUCKBACK=null;if(b)b()});gearPrev()}
+  <div class="item spanR" data-a="rSpan"><div class="ic">${SPANSVG}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK;RUCKBACK=null;if(b)b()});gearPrev();petPrevDraw()}
 function gearPrev(){const c=$('ruPrev');if(!c||c._run)return;c._run=1;const g=c.getContext('2d');(function lp(){if(!c.isConnected)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);drawMouse(g,158,246,4.9,1,performance.now()/1000,false);requestAnimationFrame(lp)})()}
 function shortStat(it){if(it.slot==='waffe'){const b=(it.bon||0)+Math.min(it.stufe||0,2);return chip('schaden','W'+it.die+(b?' +'+b:''))}if(it.slot==='ruest')return chip('schutz',''+(it.s+((it.stufe||0)>=3?1:0)));return itemChips(it).split('</span>')[0]+'</span>'}
 function popSlot(s){const el=card.querySelector(`.eqSlot[data-s="${s}"]`);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
@@ -3568,6 +3572,13 @@ ACT.ward=d=>{const P=G.P,c=d.c,it=WARD[c].find(x=>x.k===d.k);if(!it)return;
   if(c==='pet'){P.pet=P.pet===it.k?null:it.k;if(P.pet)PET.x=null}
   else{P[WSEL[c]]=it.k||undefined;if(c==='fd'&&it.k&&P.hat&&P.hat!=='helm')P.hat='helm'}
   save();again(SHOP||openDorf);hud()};
+/* Begleiter im Rucksack (Kinder und Sebastian, 20.12.): Alle gekauften Begleiter stehen dort nebeneinander, Antippen wechselt.
+   Vorher ging das nur über den Krämer, und die Kinder dachten, ein gekaufter Begleiter sei weg, sobald sie einen neuen kauften. */
+const PETN={schnecke:'Schnecke',kaefer:'Marienkäfer',spatz:'Spatz',igel:'Igel',gluehwurm:'Glühwürmchen',hoernchen:'Eichhörnchen'};
+function petRow(){const P=G.P,own=WARD.pet.filter(it=>wardP().pet.includes(it.k));if(!own.length)return'';
+  return`<h3>${ico('pfote',22)} Begleiter</h3><div class="spRow petRow">${own.map(it=>`<button class="petPick${P.pet===it.k?' sel':''}" data-a="petSel" data-k="${it.k}" aria-label="${esc(PETN[it.k]||it.k)}"><canvas class="petPrev" width="132" height="132" data-k="${it.k}"></canvas><small>${esc(PETN[it.k]||it.k)}</small></button>`).join('')}</div>`}
+function petPrevDraw(){for(const cv of document.querySelectorAll('canvas.petPrev')){const g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,66,66);drawPet(g,cv.dataset.k,33,54,2.3,TT||0,1)}}
+ACT.petSel=d=>{const P=G.P;if(!wardP().pet.includes(d.k)||P.pet===d.k)return;P.pet=d.k;PET.x=null;snd('click');save();again(openRuck)};
 /* ---------- Dorfkasse: Spenden lassen das Dorf wachsen ---------- */
 const DKB=[40,80,140,220,320];
 function dkCost(i){return DKB[i]*((G.L.idx||0)+1)}
