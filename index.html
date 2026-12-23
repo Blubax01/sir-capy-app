@@ -1375,7 +1375,7 @@ function slideOn(fc,fr,tc,tr){const A=nbs(fc,fr);let d=-1;for(let i=0;i<6;i++)if
   if(!PL.slide){PL.slide=1;tone(880,.25,'sine',.05,440);const[x,y]=G.map.top(tc,tr);floatTxt(x-14,y-30,'huiii!','#e8f6ff')}
   PL.path=[];PL.goal=null;PL.act=null;const a=G.map.top(tc,tr),b=G.map.top(nc,nr);if(b[0]!==a[0])PL.face=b[0]>a[0]?1:-1;PL.seg={fc:tc,fr:tr,tc:nc,tr:nr,t:0,d:.1,slide:1};return true}
 function updatePlayer(dt){if(!PL.seg)return;PL.seg.t+=dt/PL.seg.d;if(PL.seg.t<1)return;const sg=PL.seg;PL.prevT=[sg.fc,sg.fr];PL.c=sg.tc;PL.r=sg.tr;PL.seg=null;reveal(PL.c,PL.r,sightNow());
-  if(touchCheck()){PL.slide=0;return}if(slippery(PL.c,PL.r)&&slideOn(sg.fc,sg.fr,sg.tc,sg.tr))return;PL.slide=0;if(trapCheck())return;if(leafCheck())return;if(webCheck())return;moorStep();dkCollect();pickUp();pilzStep();kristallStep();if(qSneak())return;if(PL.path.length)nextSeg();else endMove()}
+  if(touchCheck()){PL.slide=0;return}if(slippery(PL.c,PL.r)&&!markerAt(PL.c,PL.r)&&slideOn(sg.fc,sg.fr,sg.tc,sg.tr))return;/* Auf einem Ort nie weiterrutschen, sonst kommt kein „Hinein“ (Schneewiesel-Bau auf Eis, 23.12.) */PL.slide=0;if(trapCheck())return;if(leafCheck())return;if(webCheck())return;moorStep();dkCollect();pickUp();pilzStep();kristallStep();if(qSneak())return;if(PL.path.length)nextSeg();else endMove()}
 function touchCheck(){if(PL.imm>0)return false;const f=curFoes().find(f=>f.stun<=0&&hd(f.c,f.r,PL.c,PL.r)<=1&&G.map.fog[f.r*G.map.w+f.c]);if(f){PL.path=[];PL.goal=null;PL.act=null;startFight(f);return true}return false}
 function arrive(){const a=PL.act;PL.act=null;PL.goal=null;pickUp();hopCheck();if(a)a();updCtx();if(++stepSave%3===0)save()}
 let stepSave=0,EP=null;
