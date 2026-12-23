@@ -659,6 +659,9 @@ body.fight #ebB{display:none}
 .petCh .chip{font-size:.78em;padding:1px 6px}
 .wCard .petCh{margin:0 2px}
 .petPick.sel{background:linear-gradient(#fff6d8,#f6e2a8);border-color:#c9952a;box-shadow:0 0 0 3px rgba(242,192,64,.55)}
+.spInfo{display:flex;gap:8px;align-items:flex-start;margin:-2px 4px 12px;padding:8px 12px;border-radius:12px;background:#f3ecff;border:1.5px solid #c8b4f0;color:#3c2a5a;font-size:.95em;line-height:1.35}
+.spInfo svg{flex:none;margin-top:1px}
+@media (max-width:520px){.spRow{gap:6px}.spPick{padding:6px 4px}.spPick .petCh{max-width:128px}}
 .spPick.sel{background:linear-gradient(#f6eeff,#e8dcff);border-color:#7a4ad8;box-shadow:0 0 0 3px rgba(180,140,255,.5)}
 #ovK.la .spDots{top:21%}
 /* Regenmoor: Schlamm von Schlick, Regenbogen-Anzeige */
@@ -4254,11 +4257,11 @@ function bergFinale(){SPKNEXT=true;panel(`<h2>Die Glocke läutet!</h2><p>Von gan
    Danach fliegt der Zauber mit eigener Animation. Schaden: (2 Würfel + Bonus) × (0,5 + 0,35 je Funke), geht durch jeden Schutz,
    gegen Frost-Gegner × 1,5. Feuer und Sonne schmelzen außerdem ein Stück Eispanzer. */
 const SPELLS={
-  feuer:{n:'Feuerball',boss:'glutzahn',col:'#ff7a2a',d:'Ein riesiger Feuerball. Schmilzt Eis.',
+  feuer:{n:'Feuerball',boss:'glutzahn',col:'#ff7a2a',d:'Ein riesiger Feuerball. Macht viel Schaden, geht durch jeden Schutz, schmilzt Eis und wirkt gegen Frost-Gegner besonders gut.',
     svg:'<path d="M14 6.5C10 6 6 4.5 1.5 4.5c2 2 4 3.4 5 5.3C4.5 10.5 2.6 11.2.8 12.4c2.4.6 4.4 1.6 6 3.2-1.4 1.4-3 3.2-4.3 5.6 4-1.6 8-2.4 11.5-1.8z" fill="#ff9a3a" stroke="#a83a10" stroke-width="1" stroke-linejoin="round"/><circle cx="15.5" cy="13" r="6.8" fill="#ff7a2a" stroke="#7a2a08" stroke-width="1.3"/><circle cx="16.4" cy="12.4" r="3.8" fill="#ffd447"/><circle cx="17.4" cy="11.2" r="1.5" fill="#fff6c8"/>'},
-  frost:{n:'Frostzauber',boss:'raureif',col:'#7fd0ff',d:'Ein eisiger Wirbel. Friert den Gegner ein: Er muss eine Runde aussetzen.',
+  frost:{n:'Frostzauber',boss:'raureif',col:'#7fd0ff',d:'Ein eisiger Wirbel. Macht nur wenig Schaden, aber der Gegner friert ein und muss eine Runde aussetzen.',
     svg:'<circle cx="12" cy="12" r="10.5" fill="#d8f1ff" stroke="#3f7fb0" stroke-width="1.3"/><g stroke="#2f6fa8" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 4v16M5.1 8l13.8 8M5.1 16l13.8-8"/><path d="M9.8 5.6 12 7.6l2.2-2M9.8 18.4l2.2-2 2.2 2M5.4 10.6l2.9-.6-.9-2.9M18.6 13.4l-2.9.6.9 2.9M5.4 13.4l2.9.6-.9 2.9M18.6 10.6l-2.9-.6.9-2.9" stroke-width="1.4"/></g><circle cx="12" cy="12" r="1.9" fill="#fff" stroke="#2f6fa8" stroke-width="1"/>'},
-  sonne:{n:'Frühlingssonne',boss:null,col:'#ffd447',d:'Ein warmer Sonnenstrahl vom Himmel. Schmilzt Eis.',
+  sonne:{n:'Frühlingssonne',boss:null,col:'#ffd447',d:'Ein warmer Sonnenstrahl vom Himmel. Macht viel Schaden, geht durch jeden Schutz, schmilzt Eis und wirkt gegen Frost-Gegner besonders gut.',
     svg:'<g stroke="#e8a020" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.6" fill="#ffd447" stroke="#b07a10" stroke-width="1.3"/><circle cx="12" cy="12" r="3.2" fill="#ffe98a"/>'}};
 const SPELLS_SPAETER=['wind','stein','blitz','dornen','sterne'];/* plus die schon fertige Frühlingssonne */
 const SPCD=6;
@@ -4271,7 +4274,14 @@ function spBossDrop(F){const k=Object.keys(SPELLS).find(x=>SPELLS[x].boss===F.ki
   return`<div class="spNew"><div class="spScroll">${spIcon(k,52)}</div><div><b>${neu?'Neuer Zauber':'Zauber'}: ${esc(S.n)}!</b><small>${neu?'Die Schriftrolle leuchtet. Im Kampf gibt es jetzt den Zauberknopf über „Angreifen“.':'Den Zauber kennst du schon.'}</small></div></div>`}
 
 /* Zauberplatz im Rucksack */
-function spRow(){const P=G.P;spInit();if(!P.spells.length)return'';return`<h3>Zauber</h3><div class="spRow">${P.spells.map(k=>`<button class="spPick${P.spell===k?' sel':''}" data-a="spSel" data-k="${k}" aria-label="${esc(SPELLS[k].n)}">${spIcon(k,40)}<small>${esc(SPELLS[k].n)}</small></button>`).join('')}</div>`}
+/* Was ein Zauber macht (Sebastian, 23.12.): Zeichen unter jedem Zauber im Rucksack, darunter der Text zum ausgewählten Zauber */
+const SNOWSVG='<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g stroke="#2f6fa8" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></svg>';
+function spChips(k){const c=(i,t)=>chip(i,t),x=(svg,t)=>`<span class="chip">${svg}<b>${t}</b></span>`;
+  const m={feuer:[c('schaden','stark'),x(SNOWSVG,'schmilzt Eis')],sonne:[c('schaden','stark'),x(SNOWSVG,'schmilzt Eis')],
+    frost:[c('schaden','klein'),c('sanduhr','friert ein')],blitz:[c('schaden','oft'),c('schutz','geht durch')],stein:[c('schaden','mittel'),c('schutz','bricht Panzer')]};
+  return`<span class="petCh">${(m[k]||[]).join('')}</span>`}
+function spRow(){const P=G.P;spInit();if(!P.spells.length)return'';const S=SPELLS[P.spell];
+  return`<h3>Zauber</h3><div class="spRow">${P.spells.map(k=>`<button class="spPick${P.spell===k?' sel':''}" data-a="spSel" data-k="${k}" aria-label="${esc(SPELLS[k].n)}">${spIcon(k,40)}<small>${esc(SPELLS[k].n)}</small>${spChips(k)}</button>`).join('')}</div>${S&&S.d?`<p class="spInfo">${spIcon(P.spell,22)} <span><b>${esc(S.n)}:</b> ${esc(S.d)} Je mehr Zauberfunken du fängst, desto stärker wird er.</span></p>`:''}`}
 ACT.spSel=d=>{const P=G.P;if(!P.spells.includes(d.k))return;P.spell=d.k;snd('click');save();again(openRuck)};
 
 /* Zauberknopf im Kampf */
