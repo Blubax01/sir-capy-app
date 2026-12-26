@@ -1824,12 +1824,16 @@ var SPKNEXT=false;const TTS={u:null,el:null};
 const SPKSVG='<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
 function ttsOk(){return'speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'}
 function ttsVoices(){if(!ttsOk())return[];return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang))}
+/* Stimme wählen (26.12.): natürliche Stimmen zuerst, eSpeak nie freiwillig */
+function ttsScore(v){const n=v.name;let s=0;if(/^de[-_]DE/i.test(v.lang))s+=3;if(/Natural|Neural|Online|Premium|Enhanced|Verbessert|Hohe/i.test(n))s+=6;if(/Google/i.test(n))s+=4;if(v.default)s+=1;if(/espeak|eSpeak|robot/i.test(n))s-=10;return s}
 function ttsVoice(){const vs=ttsVoices();if(!vs.length)return null;const t=SET.ttsV&&vs.find(v=>v.name===SET.ttsV);if(t)return t;
-  return vs.find(v=>/male|mann|männ|Hans|Markus|Stefan|Yannick|Conrad|Killian|Florian|Jonas/i.test(v.name)&&!/female/i.test(v.name))||vs.find(v=>/Google/i.test(v.name))||vs[0]}
+  return vs.slice().sort((a,b)=>ttsScore(b)-ttsScore(a))[0]}
+/* Früher war die Stimme tiefer und langsamer gestellt (verzerrt viele Stimmen). Einmal auf normal zurücksetzen. */
+function ttsMig(){if(SET.ttsN===2)return;delete SET.ttsP;delete SET.ttsR;SET.ttsN=2;try{saveSet()}catch(e){}}
 function ttsClean(t){return t.replace(/×/g,' mal ').replace(/·/g,', ').replace(/\bTP\b/g,'Trefferpunkte').replace(/\bW(\d+)/g,'Würfel $1').replace(/\bK\b/g,'Kerne').replace(/\bSp\b/g,'Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
 function ttsStop(){if(!ttsOk())return;try{speechSynthesis.cancel()}catch(e){}if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}
 function speak(text,el){if(!ttsOk()){toast('Vorlesen geht hier leider nicht. Öffne das Spiel direkt in Chrome, dann klappt es.');return}const was=TTS.el===el&&document.body.classList.contains('tts');ttsStop();if(was||!text)return;
-  const u=new SpeechSynthesisUtterance(ttsClean(text));u.lang='de-DE';const v=ttsVoice();if(v)try{u.voice=v}catch(e){}u.rate=SET.ttsR||.95;u.pitch=SET.ttsP||.85;u.volume=1;
+  const u=new SpeechSynthesisUtterance(ttsClean(text));u.lang='de-DE';const v=ttsVoice();if(v)try{u.voice=v}catch(e){}ttsMig();u.rate=SET.ttsR||1;u.pitch=SET.ttsP||1;u.volume=1;
   u.onend=u.onerror=()=>{if(TTS.u===u){if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}};TTS.u=u;TTS.el=el||null;if(el)el.classList.add('speaking');document.body.classList.add('tts');
   try{speechSynthesis.speak(u)}catch(e){}}
 function textOf(root){if(root===card&&card.querySelector('.rd'))root=wrapAll(card.querySelectorAll('.rd'));const c=root.cloneNode(true);c.querySelectorAll('.ans').forEach(a=>{const o=[...a.querySelectorAll('button')].map(b=>b.textContent.trim());const p=document.createElement('p');p.textContent='Ist es: '+o.join('? Oder ')+'?';a.replaceWith(p)});c.querySelectorAll('button,.btn,.row,svg,canvas,input,select,output,.spk,.x,script,style,[data-nospk]').forEach(n=>n.remove());
@@ -1845,11 +1849,12 @@ function wrapOne(el){const d=document.createElement('div');d.appendChild(el.clon
 $('kEndC').addEventListener('click',e=>{if($('kEndC').dataset.spk!=='1')return;const sb=e.target.closest('.spk');if(sb){speak(textOf($('kEndC')),sb);return}if(e.target.closest('button'))return;const el=e.target.closest('p,h2');if(el)speak(el.textContent,el)});
 if(ttsOk()&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=()=>{};
 /* Einstellungen in der Werkstatt */
-function ttsSetHtml(){if(!ttsOk())return'<h3>Vorlesen</h3><p class="note">Hier kann leider nicht vorgelesen werden. Das liegt meist daran, dass das Spiel in einer App statt im Browser geöffnet ist. Öffne die Datei direkt in Chrome, dann klappt es.</p>';const vs=ttsVoices(),cur=ttsVoice();
+function ttsSetHtml(){if(!ttsOk())return'<h3>Vorlesen</h3><p class="note">Hier kann leider nicht vorgelesen werden. Das liegt meist daran, dass das Spiel in einer App statt im Browser geöffnet ist. Öffne die Datei direkt in Chrome, dann klappt es.</p>';ttsMig();const vs=ttsVoices(),cur=ttsVoice();
   return`<h3>Vorlesen</h3><p class="note" style="margin-top:0">Fenster zur Geschichte, Gespräche, Rätsel und Erklärungen haben oben einen Lautsprecher. Ein Tipp darauf liest vor. Auch ein Tipp auf einen einzelnen Absatz liest ihn vor.</p>
   <div class="set"><label for="sTtsV">Stimme</label>${vs.length?`<select id="sTtsV" data-in="ttsV">${vs.map(v=>`<option value="${esc(v.name)}" ${cur&&v.name===cur.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>`:'<small>Auf diesem Gerät ist keine deutsche Stimme eingerichtet. In den Android-Einstellungen unter „Sprachausgabe“ kann man eine laden.</small>'}</div>
-  <div class="set"><label for="sTtsR">Tempo</label><output id="oTtsR">${Math.round((SET.ttsR||.95)*100)} %</output><input type="range" id="sTtsR" min="0.6" max="1.3" step="0.05" value="${SET.ttsR||.95}" data-in="ttsR"></div>
-  <div class="set"><label for="sTtsP">Stimmhöhe</label><output id="oTtsP">${Math.round((SET.ttsP||.85)*100)} %</output><input type="range" id="sTtsP" min="0.5" max="1.5" step="0.05" value="${SET.ttsP||.85}" data-in="ttsP"><small>Tiefer klingt eher wie ein Erzähler.</small></div>
+  <p class="note">Klingt die Stimme komisch? In den Android-Einstellungen unter „Sprachausgabe“ die Sprachausgabe von Google wählen und dort Deutsch in hoher Qualität laden.</p>
+  <div class="set"><label for="sTtsR">Tempo</label><output id="oTtsR">${Math.round((SET.ttsR||1)*100)} %</output><input type="range" id="sTtsR" min="0.6" max="1.3" step="0.05" value="${SET.ttsR||1}" data-in="ttsR"></div>
+  <div class="set"><label for="sTtsP">Stimmhöhe</label><output id="oTtsP">${Math.round((SET.ttsP||1)*100)} %</output><input type="range" id="sTtsP" min="0.5" max="1.5" step="0.05" value="${SET.ttsP||1}" data-in="ttsP"><small>Bei 100 % klingt die Stimme am natürlichsten.</small></div>
   <div class="set"><label>Geschichten selbst vorlesen</label><button class="tg ${SET.ttsAuto?'on':''}" data-a="tg" data-k="ttsAuto" aria-label="Geschichten selbst vorlesen"></button><small>Liest die wichtigen Fenster zur Geschichte gleich beim Öffnen vor.</small></div>
   <div class="row"><button class="btn s" data-a="ttsTest">Probe hören</button></div>`}
 INP.ttsV=el=>{SET.ttsV=el.value;saveSet()};INP.ttsR=el=>{SET.ttsR=+el.value;$('oTtsR').textContent=Math.round(SET.ttsR*100)+' %';saveSet()};INP.ttsP=el=>{SET.ttsP=+el.value;$('oTtsP').textContent=Math.round(SET.ttsP*100)+' %';saveSet()};
