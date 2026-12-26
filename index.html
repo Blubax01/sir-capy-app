@@ -751,6 +751,16 @@ body.app [data-a=fullscreen]{display:none}
 
 /* Leeres Aufgabenbuch */
 .qEmpty{display:flex;align-items:center;gap:14px;padding:10px 12px;margin:6px 0 10px;border-radius:14px;background:#fff8e2;border:2px solid #e3cf9a}.qEmpty svg{flex:none}.qEmpty p{margin:0}
+
+/* Aufgabenbuch: Bilder statt Zahlen, Zeichen wie über den Köpfen */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.qpics{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.qpic{width:44px;height:44px;border-radius:10px;background:#f3ead2;border:2px solid #e0d0a8;filter:grayscale(1);opacity:.42}
+.qpic.on{filter:none;opacity:1;background:#fff6d6;border-color:#d8b44a;box-shadow:0 0 0 2px rgba(242,192,64,.35)}
+.qmk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffd447;border:1.5px solid #6b4a10;color:#4a2a08;font-weight:900;font-size:15px;line-height:1;vertical-align:-5px;margin:0 2px}
+.qmk.q1::before{content:'!'}.qmk.q2::before{content:'?'}
+.qmk.qd{width:30px;height:20px;border-radius:10px;background:#fff;border-color:#8a7a5a;color:#6a5a3a;font-size:14px;letter-spacing:1px}.qmk.qd::before{content:'…'}
+.qpic.qp-schwarm{background:#2e3b2a;border-color:#56683f}.qpic.qp-schwarm.on{background:#24331f;border-color:#d8b44a}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1852,14 +1862,14 @@ function ttsVoice(){const vs=ttsVoices();if(!vs.length)return null;const t=SET.t
 /* Tempo 125 % (Sebastian 26.12.: 100 % viel zu langsam, 140 % und 135 % noch gehetzt). Merker 5 setzt ein gespeichertes Tempo noch einmal zurück. */
 const TTSR0=1.25;
 function ttsMig(){if(SET.ttsN===5)return;if(SET.ttsN!==2)delete SET.ttsP;delete SET.ttsR;SET.ttsN=5;try{saveSet()}catch(e){}}
-function ttsClean(t){return t.replace(/×/g,' mal ').replace(/·/g,', ').replace(/\bTP\b/g,'Trefferpunkte').replace(/\bW(\d+)/g,'Würfel $1').replace(/\bK\b/g,'Kerne').replace(/\bSp\b/g,'Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
+function ttsClean(t){return t.replace(/×/g,' mal ').replace(/·/g,', ').replace(/(^|[^\p{L}])TP(?![\p{L}])/gu,'$1Trefferpunkte').replace(/(^|[^\p{L}])W(\d+)/gu,'$1Würfel $2').replace(/(^|[^\p{L}])K(?![\p{L}])/gu,'$1Kerne').replace(/(^|[^\p{L}])Sp(?![\p{L}])/gu,'$1Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
 function ttsStop(){if(!ttsOk())return;try{speechSynthesis.cancel()}catch(e){}if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}
 function speak(text,el){if(!ttsOk()){toast('Vorlesen geht hier leider nicht. Öffne das Spiel direkt in Chrome, dann klappt es.');return}const was=TTS.el===el&&document.body.classList.contains('tts');ttsStop();if(was||!text)return;
   const u=new SpeechSynthesisUtterance(ttsClean(text));u.lang='de-DE';const v=ttsVoice();if(v)try{u.voice=v}catch(e){}ttsMig();u.rate=SET.ttsR||TTSR0;u.pitch=SET.ttsP||1;u.volume=1;
   u.onend=u.onerror=()=>{if(TTS.u===u){if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}};TTS.u=u;TTS.el=el||null;if(el)el.classList.add('speaking');document.body.classList.add('tts');
   try{speechSynthesis.speak(u)}catch(e){}}
 function textOf(root){if(root===card&&card.querySelector('.rd'))root=wrapAll(card.querySelectorAll('.rd'));const c=root.cloneNode(true);c.querySelectorAll('.ans').forEach(a=>{const o=[...a.querySelectorAll('button')].map(b=>b.textContent.trim());const p=document.createElement('p');p.textContent='Ist es: '+o.join('? Oder ')+'?';a.replaceWith(p)});c.querySelectorAll('button,.btn,.row,svg,canvas,input,select,output,.spk,.x,script,style,[data-nospk]').forEach(n=>n.remove());
-  const parts=[];c.querySelectorAll('h2,h3,p,.q,.item .tx').forEach(n=>{if(n.closest('.item .tx')&&n.matches('p'))return;const t=n.innerText||n.textContent;if(t&&t.trim())parts.push(t.trim().replace(/\n+/g,', '))});
+  const parts=[];c.querySelectorAll('h2,h3,p,.q,.item .tx,.ql>span').forEach(n=>{if(n.closest('.item .tx')&&n.matches('p'))return;const t=n.innerText||n.textContent;if(t&&t.trim())parts.push(t.trim().replace(/\n+/g,', '))});
   if(!parts.length){const t=(c.innerText||c.textContent||'').trim();if(t)parts.push(t)}return parts.map(p=>/[.!?:]$/.test(p)?p:p+'.').join(' ')}
 ACT.speak=(d,b)=>speak(textOf(card),b);
 function ttsAuto(){if(SET.ttsAuto)setTimeout(()=>{const b=card.querySelector('.spk');if(b&&ov.classList.contains('on'))speak(textOf(card),b)},350)}
@@ -2826,7 +2836,7 @@ function qTargets(){const L=G.L;if(G.sub||!L.q)return[];const out=[];for(const i
 /* Nur echte Aufgaben: L.q.dorf (Dorfkasse) hat kein qInfo, das ließ das Aufgabenbuch seit dem 16.12. abstürzen (Sebastian 26.12.: „es öffnet sich nichts“) */
 function qIds(L){return Object.keys(L.q||{}).filter(id=>{try{return!!qInfo(id)}catch(e){return false}})}
 function openQuests(){const L=G.L,ids=qIds(L);for(const id of Object.keys(L.q||{}))L.q[id].nw=0;qBadge();const GL=G.P.glocke,gl=(ok,t)=>`<div class="ql ${ok?'ok':''}"><i>${ok?'✓':'○'}</i><span>${t}</span></div>`;
-  panel(`<h2>Aufgaben</h2>${GL?`<div class="qcard main"><h3><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M12 3c-3.3 0-5.5 2.6-5.5 6v4.5L4.5 17h15l-2-3.5V9c0-3.4-2.2-6-5.5-6z\" fill=\"#7fae6a\" stroke=\"#2a1a10\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M10 19.2a2 2 0 0 0 4 0\" fill=\"none\" stroke=\"#2a1a10\" stroke-width=\"1.6\"/><path d=\"M12 1.6V3\" stroke=\"#2a1a10\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Die Frühlingsglocke</h3>${gl(1,'Die Glocke in Glutzahns Hort gefunden')}${gl(GL.seil,'Das Glockenseil aus dem Frostwald holen')}${gl(GL.kl,'Den Klöppel aus dem Dornental holen')}${gl(GL.rung,'Die Glocke auf dem Glockenberg läuten')}</div>`:''}${ids.length?ids.map(id=>{const I=qInfo(id);return`<div class="qcard ${I.done?'done':''}"><h3>${esc(I.t)}${I.done?' ✓':''}</h3>${I.lines.map(l=>`<div class="ql ${l.ok?'ok':''}"><i>${l.ok?'✓':'○'}</i><span>${esc(l.t)}</span></div>`).join('')}${I.tg.length?`<div class="row" style="margin-top:6px"><button class="btn s" data-a="qShow" data-q="${id}">${ico('pin',20)} Zeigen</button></div>`:''}</div>`}).join(''):(GL?'':'<div class="qEmpty"><svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#ffd54a" stroke="#8a5a1e" stroke-width="2.5"/><path d="M24 12v14" stroke="#5a3410" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34" r="3.2" fill="#5a3410"/></svg><p>Du hast gerade keine Aufgaben. Halte Ausschau nach einem gelben Ausrufezeichen über einem Kopf. Dort wartet eine neue Aufgabe.</p></div>')}<p class="sub">Ein gelbes <b>!</b> über dem Kopf heißt: neue Aufgabe. Ein gelbes <b>?</b> heißt: hier geht es weiter oder du bekommst deine Belohnung. Capys mit einer Sprechblase „…“ sind gerade beschäftigt. Ein goldener Pfeil am Rand zeigt dir den Weg.</p>`)}
+  panel(`<h2>Aufgaben</h2>${GL?`<div class="qcard main"><h3><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M12 3c-3.3 0-5.5 2.6-5.5 6v4.5L4.5 17h15l-2-3.5V9c0-3.4-2.2-6-5.5-6z\" fill=\"#7fae6a\" stroke=\"#2a1a10\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M10 19.2a2 2 0 0 0 4 0\" fill=\"none\" stroke=\"#2a1a10\" stroke-width=\"1.6\"/><path d=\"M12 1.6V3\" stroke=\"#2a1a10\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Die Frühlingsglocke</h3>${gl(1,'Die Glocke in Glutzahns Hort gefunden')}${gl(GL.seil,'Das Glockenseil aus dem Frostwald holen')}${gl(GL.kl,'Den Klöppel aus dem Dornental holen')}${gl(GL.rung,'Die Glocke auf dem Glockenberg läuten')}</div>`:''}${ids.length?ids.map(id=>{const I=qInfo(id);return`<div class="qcard ${I.done?'done':''}"><h3>${esc(I.t)}${I.done?' ✓':''}</h3>${I.lines.map(l=>qLine(id,l)).join('')}${I.tg.length?`<div class="row" style="margin-top:6px"><button class="btn s" data-a="qShow" data-q="${id}">${ico('pin',20)} Zeigen</button></div>`:''}</div>`}).join(''):(GL?'':'<div class="qEmpty"><svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#ffd54a" stroke="#8a5a1e" stroke-width="2.5"/><path d="M24 12v14" stroke="#5a3410" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34" r="3.2" fill="#5a3410"/></svg><p>Du hast gerade keine Aufgaben. Halte Ausschau nach einem gelben Ausrufezeichen über einem Kopf. Dort wartet eine neue Aufgabe.</p></div>')}<p class="sub">Ein gelbes <span class="qmk q1" aria-hidden="true"></span><span class="sr">Ausrufezeichen</span> über dem Kopf heißt: neue Aufgabe. Ein gelbes <span class="qmk q2" aria-hidden="true"></span><span class="sr">Fragezeichen</span> heißt: hier geht es weiter oder du bekommst deine Belohnung. Capys mit einer Sprechblase <span class="qmk qd" aria-hidden="true"></span> sind gerade beschäftigt. Ein goldener Pfeil am Rand zeigt dir den Weg.</p>`);qPicsDraw()}
 ACT.qShow=d=>{const I=qInfo(d.q),p=I.tg.filter(Boolean).sort((a,b)=>hd(a[0],a[1],PL.c,PL.r)-hd(b[0],b[1],PL.c,PL.r))[0];if(!p)return;closePanel();if(G.sub){toast('Geh erst hinaus auf die Karte.');return}const[x,y]=G.map.top(p[0],p[1]);reveal(p[0],p[1],1);CAM.follow=false;CAM.x=x;CAM.y=y;$('bZen').classList.add('on')};
 /* Zeichnen */
 function drawQE(g,e,x,y,ava){if(Q6L[e.look]||Q7L[e.look]||Q9L[e.look]||Q10L[e.look]||Q11L[e.look]||Q12L[e.look]||Q13L[e.look]||Q14L[e.look]||Q15L[e.look]||Q16L[e.look]){(Q16L[e.look]?drawQE16:Q15L[e.look]?drawQE15:Q14L[e.look]?drawQE14:Q13L[e.look]?drawQE13:Q12L[e.look]?drawQE12:Q11L[e.look]?drawQE11:Q10L[e.look]?drawQE10:Q9L[e.look]?drawQE9:Q7L[e.look]?drawQE7:drawQE6)(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-40+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}if(e.look==='pilz'||e.look==='hoehle'||e.look==='tunnel'){drawQE2(g,e,x,y);if(!ava&&e.bub)drawMark(g,e,x,y-36+Math.sin(TT*3)*2.5);return}if(Q3L[e.look]){drawQE3(g,e,x,y);if(!ava&&(e.mark||e.say))drawMark(g,e,x,y-(e.look==='schneemann'?52:40)+(e.mark==='z'?0:Math.sin(TT*3)*2.5));return}const L=G.L,Q=L.q&&(L.q.muehle||L.q.befreiung),F=Q?Q.f:{};g.save();
@@ -7185,6 +7195,37 @@ function danceTune(){const b=.26,at=DANCE.at,N=(f,i,d,ty,v)=>tone(f,d||b*.9,ty||
   [392,523,659,523,392,523,659,784,659,523].forEach((f,i)=>N(f,i));tone(420,.3,'sine',.04,980,at+DANCE.hula);
   const w=(DANCE.hula+DANCE.turn)/b;for(let i=0;i<7;i++){N(i%2?196:131,w+i,.16,'triangle',.08);if(i%2===0)tone(330,.12,'sine',.035,220,at+(w+i)*b+.1)}
   const p=(DANCE.hula+DANCE.turn+DANCE.wig+DANCE.back)/b;tone(980,.3,'sine',.04,420,at+(p-2)*b);[523,659,784,1047].forEach((f,i)=>N(f,p+i,.18));[523,659,784,1047].forEach(f=>tone(f,.7,'triangle',.045,0,at+(p+4)*b))}
+/* ---------- Aufgabenbuch: Bilder statt „(2 von 5)“ (Sebastian 26.12.) ----------
+   Zeilen mit „(n von m)“ zeigen m kleine Bilder der Sachen, die man sammeln muss: gefundene bunt, fehlende grau.
+   Die Bilder sind die echten Figuren von der Karte (drawQE). Welche Figuren zu welcher Aufgabe gehören, steht in QPIC (Aussehen = look).
+   Für das Vorlesen bleibt „2 von 5“ als unsichtbarer Text in der Zeile. */
+const QPIC={muehle:'schaufel',kraeuter:'pilz',schneemann:['kohle','moehre','knopf'],nuesse:['riesenpilz','steinturm','hohlstamm'],pilze:'pilzE',
+  tauben:'taube',bruecke:'brett',kueken:'kueken',leuchtturm:'schwarm',floss:'schilf',muehle10:'fluegel',waesche:'wsch',kristall:'kristall11',
+  schafe12:'lamm12',kaefig:'kaefig12',fahnen:'fahne12',wasser13:'quelle13',laternen14:'laterne14',eier14:'ei14',edelstein15:'kristall15',
+  floss15:'holz15',echo15:'echo15',kuchen16:'zutat16',geroell16:'geroell16'};
+/* Gehört diese Figur schon zu den gefundenen? Viele Aufgaben merken sich das in Q.f[e.id], andere an der Figur selbst. */
+function qpDone(Q,e,id){const F=(Q&&Q.f)||{};if(id==='geroell16'){const i=String(e.id).replace(/\D/g,'');return(F['ge'+i]||0)>=3}return!!F[e.id]||!!(e.ok||e.dug||e.open||e.an||e.lit)}
+function qpEnts(L,id,m){const want=QPIC[id];if(!want||!L.qe)return null;const looks=Array.isArray(want)?want:[want];
+  let es=L.qe.filter(e=>looks.includes(e.look));if(!es.length)return null;
+  if(Array.isArray(want))es.sort((a,b)=>looks.indexOf(a.look)-looks.indexOf(b.look)||String(a.id).localeCompare(String(b.id)));
+  else es.sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
+  if(es.length>m)es=es.slice(0,m);while(es.length<m)es.push(es[es.length%Math.max(1,es.length)]||es[0]);return es}
+let QPD=[];
+function qLine(id,l){const L=G.L,m=/\s*\((\d+) von (\d+)( frei)?\)\s*$/.exec(l.t);
+  const row=t=>`<div class="ql ${l.ok?'ok':''}"><i>${l.ok?'✓':'○'}</i><span>${t}</span></div>`;
+  if(!m)return row(esc(l.t));const n=+m[1],of=+m[2],es=qpEnts(L,id,of);if(!es)return row(esc(l.t));
+  const Q=L.q[id],dn=es.map(e=>qpDone(Q,e,id));let k=dn.filter(Boolean).length;for(let i=0;i<dn.length&&k<n;i++)if(!dn[i]){dn[i]=true;k++}
+  if(k>n){for(let i=dn.length-1;i>=0&&k>n;i--)if(dn[i]){dn[i]=false;k--}}
+  const pics=es.map((e,i)=>{QPD.push([e,dn[i]]);return`<canvas class="qpic qp-${e.look}${dn[i]?' on':''}" data-qp="${QPD.length-1}" width="88" height="88" aria-hidden="true"></canvas>`}).join('');
+  return row(`${esc(l.t.slice(0,m.index))}<span class="sr"> (${n} von ${of})</span><span class="qpics">${pics}</span>`)}
+/* Die Figuren sind auf der Karte klein und unterschiedlich groß: erst groß auf eine Hilfsfläche malen, den Rand abschneiden, dann einpassen. */
+const QPTH={schwarm:16};/* Glühwürmchen sind fast nur Leuchten */
+const QPCV=document.createElement('canvas');QPCV.width=QPCV.height=240;
+function qPicsDraw(){const h=QPCV.getContext('2d',{willReadFrequently:true});
+  for(const cv of card.querySelectorAll('canvas.qpic')){const it=QPD[+cv.dataset.qp];if(!it)continue;const e=Object.assign({},it[0],{hide:false,mark:null,bub:false,say:null,mv:null});
+    h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,240,240);h.save();h.translate(120,165);h.scale(2.4,2.4);try{drawQE(h,e,0,0,true)}catch(er){}h.restore();
+    const d=h.getImageData(0,0,240,240).data,th=QPTH[e.look]||100;let x0=240,y0=240,x1=-1,y1=-1;for(let y=0;y<240;y++)for(let x=0;x<240;x++)if(d[(y*240+x)*4+3]>th){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    const g=cv.getContext('2d');g.clearRect(0,0,88,88);if(x1<0)continue;const w=x1-x0+1,hh=y1-y0+1,k=Math.min(70/w,70/hh,3);g.imageSmoothingQuality='high';g.drawImage(QPCV,x0,y0,w,hh,44-w*k/2,44-hh*k/2,w*k,hh*k)}QPD=[]}
 /* ---------- Sicherung als Datei: alle Capys in eine Datei speichern und wieder zurückholen (zweite Sicherung neben der Cloud).
    Im Artifact geht das Herunterladen nur über die Fähigkeit „downloads“, in der Datei direkt über einen normalen Download-Link. ---------- */
 const BKAPP='sir-capy-sicherung';let BKDL=null,BKIN=null;
