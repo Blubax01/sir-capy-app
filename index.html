@@ -987,12 +987,21 @@ function drawTile(g,m,c,r){
   g.strokeStyle=shade(P.top,-.6);g.globalAlpha=.75;g.lineWidth=1.3;g.lineJoin='round';g.beginPath();hexPath(g,x,y,ri);g.stroke();if(d>0){g.beginPath();g.moveTo(x+ri*CO[0][0],y+ri*CO[0][1]+d);g.lineTo(x+ri*CO[1][0],y+ri*CO[1][1]+d);g.lineTo(x+ri*CO[2][0],y+ri*CO[2][1]+d);g.stroke()}g.globalAlpha=1;
   if(P.obj)OBJ[P.obj](g,x,y,n,P);else if(T.d&&DECO[T.d])DECO[T.d](g,x+(n()-.5)*10,y+4+(n()-.5)*6,n);
 }
-const CH=512,BAKE=Math.min(1.5,window.devicePixelRatio||1);let baked=0,frameNo=0;const ALLCH=[];
-function bake(m,cx,cy){const cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(CH*BAKE);const g=cv.getContext('2d');g.setTransform(BAKE,0,0,BAKE,-cx*CH*BAKE,-cy*CH*BAKE);const X0=cx*CH,Y0=cy*CH;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,CH,CH);
-  const r0=Math.max(0,Math.floor((Y0-PAD-R*2-5*EH)/VS)-1),r1=Math.min(m.h-1,Math.ceil((Y0+CH-PAD+R*3.2)/VS)+1),c0=Math.max(0,Math.floor((X0-PAD-HW*1.5)/HW)-1),c1=Math.min(m.w-1,Math.ceil((X0+CH-PAD)/HW)+1);
+const CH=512,BAKE=Math.min(1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[];
+/* Weit herausgezoomt (Sebastian 26.12.: dunkle Rechtecke auf dem Tablet): Es waren mehr Kartenstücke sichtbar, als im Speicher Platz hatten.
+   Jedes Bild wurden Stücke weggeworfen und neu gemalt, dazwischen blieben Löcher. Jetzt: ab Zoom FARZ große Stücke (CHF) in kleinerer Auflösung,
+   der Speicher wächst mit der Zahl sichtbarer Stücke, und was gerade zu sehen ist, wird nie weggeworfen. */
+const CHF=1024,FARZ=.62,LOD0={S:CH,sc:BAKE,p:''},LODF={S:CHF,sc:BAKE*.62,p:'F'};
+function chLod(z){return z<FARZ?LODF:LOD0}
+function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d');g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
+  const r0=Math.max(0,Math.floor((Y0-PAD-R*2-5*EH)/VS)-1),r1=Math.min(m.h-1,Math.ceil((Y0+S-PAD+R*3.2)/VS)+1),c0=Math.max(0,Math.floor((X0-PAD-HW*1.5)/HW)-1),c1=Math.min(m.w-1,Math.ceil((X0+S-PAD)/HW)+1);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)drawTile(g,m,c,r);return cv}
-function getChunk(m,cx,cy,force){const k=cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return ch.cv}if(!force&&baked>=2)return null;baked++;ch={cv:bake(m,cx,cy),u:frameNo};m.cache.set(k,ch);ALLCH.push([m,k]);
-  if(ALLCH.length>26){ALLCH.sort((a,b)=>((a[0].cache.get(a[1])||{u:-1}).u)-((b[0].cache.get(b[1])||{u:-1}).u));while(ALLCH.length>20){const[mm,kk]=ALLCH.shift();mm.cache.delete(kk)}}return ch.cv}
+function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return ch.cv}if(!force&&baked>=2)return null;baked+=L.p?2:1;ch={cv:bake(m,cx,cy,L.S,L.sc),u:frameNo};m.cache.set(k,ch);ALLCH.push([m,k]);
+  const lim=Math.max(26,CHNEED+8);if(ALLCH.length>lim+6){const sn=new Map();ALLCH=ALLCH.filter(([mm,kk])=>{if(!mm.cache.has(kk))return false;let st=sn.get(mm);if(!st)sn.set(mm,st=new Set());if(st.has(kk))return false;st.add(kk);return true});
+    ALLCH.sort((a,b)=>a[0].cache.get(a[1]).u-b[0].cache.get(b[1]).u);while(ALLCH.length>lim){const[mm,kk]=ALLCH[0];if(mm.cache.get(kk).u>=frameNo-1)break;ALLCH.shift();mm.cache.delete(kk)}}return ch.cv}
+/* Fehlt ein Stück noch, wird solange das andere Format gezeigt, wenn es schon gemalt ist */
+function chunkFallback(m,cx,cy,L,ox,oy,z){if(L.p){for(let j=0;j<2;j++)for(let i=0;i<2;i++){const c=m.cache.get((cx*2+i)+','+(cy*2+j));if(c){c.u=frameNo;ctx.drawImage(c.cv,ox+(cx*2+i)*CH*z,oy+(cy*2+j)*CH*z,CH*z+.6,CH*z+.6)}}return}
+  const fx=Math.floor(cx/2),fy=Math.floor(cy/2),c=m.cache.get('F'+fx+','+fy);if(!c)return;c.u=frameNo;const q=CH*LODF.sc;ctx.drawImage(c.cv,(cx-fx*2)*q,(cy-fy*2)*q,q,q,ox+cx*CH*z,oy+cy*CH*z,CH*z+.6,CH*z+.6)}
 function bakeAll(m){const cv=document.createElement('canvas'),s=2;cv.width=Math.ceil(m.pxW*s);cv.height=Math.ceil(m.pxH*s);const g=cv.getContext('2d');g.setTransform(s,0,0,s,0,0);g.fillStyle=m.pal.gap;g.fillRect(0,0,m.pxW,m.pxH);for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)drawTile(g,m,c,r);return{cv,w:m.pxW,h:m.pxH}}
 
 /* ---------- Wegfindung ---------- */
@@ -1350,7 +1359,7 @@ function qTip(){setTimeout(()=>{if(G.P&&!G.P.tipQ&&G.L.q&&Object.keys(G.L.q).len
 function enterWorld(c,r){qTip();treeEnter(null);spMigrate();rbUpd();G.sub=null;G.map=G.L.world;placePlayer(c,r);setLoc(G.L.D.name,'Level '+(G.L.idx+1)+' · '+(G.L.bossDown?'Endgegner besiegt':sealTxt()))}
 function enterSub(mk,pos){const L=G.L;if(!L.subs[mk.id]){L.subs[mk.id]=genSub(L,mk);brkApply(L.subs[mk.id].m,(L.brk||{})[mk.id])}G.sub=L.subs[mk.id];bossTorEnsure();G.sub.left=false;G.map=G.sub.m;const p=pos||G.sub.ent;placePlayer(p.c,p.r);setLoc(mk.n,TYPN[mk.t]+(mk.kind==='mini'?' · Wächter':mk.kind==='boss'?' · Endgegner':''));snd('door');if(mk.t==='turm')towerView(mk);treeEnter(mk);if(icy()&&!G.sub.st.fzh){G.sub.st.fzh=1;setTimeout(()=>toast('Brrr, hier drin ist es eisig kalt! Licht und Feuerschalen wärmen dich.'),700)}save()}
 function leaveSub(){const mk=G.sub.mk;G.L.ms[mk.id].fog=enc(G.sub.m.fog);enterWorld(mk.c,mk.r);snd('door');save()}
-function prebake(){const m=G.map,z=CAM.z,x0=CAM.x-VW/2/z,y0=CAM.y-VH/2/z;for(let cy=Math.floor(y0/CH);cy<=Math.floor((y0+VH/z)/CH);cy++)for(let cx=Math.floor(x0/CH);cx<=Math.floor((x0+VW/z)/CH);cx++)if(cx>=0&&cy>=0&&cx*CH<m.pxW&&cy*CH<m.pxH)getChunk(m,cx,cy,true)}
+function prebake(){const m=G.map,z=CAM.z,L=chLod(z),S=L.S,x0=CAM.x-VW/2/z,y0=CAM.y-VH/2/z,J=[];for(let cy=Math.floor(y0/S);cy<=Math.floor((y0+VH/z)/S);cy++)for(let cx=Math.floor(x0/S);cx<=Math.floor((x0+VW/z)/S);cx++)if(cx>=0&&cy>=0&&cx*S<m.pxW&&cy*S<m.pxH)J.push([cx,cy]);CHNEED=Math.max(CHNEED,J.length);for(const[cx,cy]of J)getChunk(m,cx,cy,true,L)}
 
 /* ---------- Bewegung ---------- */
 const MOVEC={path:.75,shore:1.5,ford:2,wehe:2};
@@ -1687,7 +1696,8 @@ function fogPat(col){let p=fogPats.get(col);if(p)return p;const c=document.creat
 let TT=0;
 function render(){const m=G.map,z=CAM.z;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=m.pal.gap;ctx.fillRect(0,0,VW,VH);
   const ox=VW/2-CAM.x*z,oy=VH/2-CAM.y*z,x0=-ox/z,y0=-oy/z,x1=x0+VW/z,y1=y0+VH/z;
-  for(let cy=Math.floor(y0/CH);cy<=Math.floor(y1/CH);cy++)for(let cx=Math.floor(x0/CH);cx<=Math.floor(x1/CH);cx++){if(cx<0||cy<0||cx*CH>m.pxW+R||cy*CH>m.pxH+R*3)continue;const ch=getChunk(m,cx,cy);if(ch)ctx.drawImage(ch,ox+cx*CH*z,oy+cy*CH*z,CH*z+.6,CH*z+.6)}
+  {const L=chLod(z),S=L.S,J=[];for(let cy=Math.floor(y0/S);cy<=Math.floor(y1/S);cy++)for(let cx=Math.floor(x0/S);cx<=Math.floor(x1/S);cx++){if(cx<0||cy<0||cx*S>m.pxW+R||cy*S>m.pxH+R*3)continue;J.push([cx,cy])}CHNEED=J.length;
+    for(const[cx,cy]of J){const ch=getChunk(m,cx,cy,false,L);if(ch)ctx.drawImage(ch,ox+cx*S*z,oy+cy*S*z,S*z+.6,S*z+.6);else chunkFallback(m,cx,cy,L,ox,oy,z)}}
   ctx.setTransform(DPR*z,0,0,DPR*z,DPR*ox,DPR*oy);
   const r0=Math.max(0,Math.floor((y0-PAD)/VS)-2),r1=Math.min(m.h-1,Math.ceil((y1-PAD)/VS)+2),c0=Math.max(0,Math.floor((x0-PAD)/HW)-1),c1=Math.min(m.w-1,Math.ceil((x1-PAD)/HW)+1);
   ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.2;for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const t=m.t[r*m.w+c];if(t.k!=='water'||!m.fog[r*m.w+c])continue;const ph=hash(c,r,3)*9;if(Math.sin(TT*1.3+ph)<.55)continue;const[x,y]=m.top(c,r);ctx.globalAlpha=(Math.sin(TT*1.3+ph)-.55)*1.8;ctx.beginPath();ctx.arc(x+Math.cos(ph)*9,y+Math.sin(ph)*7,5,Math.PI*1.2,Math.PI*1.8);ctx.stroke()}ctx.globalAlpha=1;
@@ -2069,7 +2079,6 @@ const SLOTN={waffe:'Waffe',ruest:'Rüstung',talis:'Glücksbringer'};
 
 let RSEL=null;
 const SLOTPH={waffe:'<svg viewBox="0 0 32 32"><path d="M25 4l3 3-14 14-3-3zM10 17l5 5-2 2-5-5zM7 22l3 3-3 3-3-3z" fill="none" stroke="rgba(91,61,36,.5)" stroke-width="2" stroke-linejoin="round"/></svg>',ruest:'<svg viewBox="0 0 32 32"><path d="M10 5l6 3 6-3 6 5-3 4v13H7V14l-3-4z" fill="none" stroke="rgba(91,61,36,.5)" stroke-width="2" stroke-linejoin="round"/></svg>',talis:'<svg viewBox="0 0 32 32"><g fill="none" stroke="rgba(91,61,36,.5)" stroke-width="2"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/><path d="M16 25v5"/></g></svg>'};
-const HERBSVG='<svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 6c0 13-8 20-21 20z" fill="#5fa043" stroke="#2c5a1f" stroke-width="2"/><path d="M6 26 20 12" stroke="#2c5a1f" stroke-width="2"/></svg>';
 const SLOTA={waffe:'eine Waffe',ruest:'eine Rüstung',talis:'einen Glücksbringer'};
 function openRuck(){const P=G.P,st=stats();SPKNEXT=true;
   const slot=s=>{const it=P.eq[s];return`<div class="eqSlot${it?' r'+it.rar:' empty'}${RSEL==='eq:'+s?' sel':''}" data-a="rSlot" data-s="${s}" data-drop="${s}"${it?` data-drag="eq:${s}"`:''}><div class="ic">${it?icon(it):SLOTPH[s]}</div><small>${it?shortStat(it):''}</small></div>`};
@@ -2078,7 +2087,7 @@ function openRuck(){const P=G.P,st=stats();SPKNEXT=true;
   let det='';
   if(RSEL&&RSEL.startsWith('eq:')){const s=RSEL.slice(3),it=P.eq[s];if(it)det=itemRow(it,s==='talis'?`<button class="btn s" data-a="unequip" data-s="${s}">Ablegen</button>`:'')+`<p class="note" style="margin-top:0">Das trägt dein Capy gerade als ${SLOTN[s]}.</p>`}
   panel(`<h2>Rucksack</h2>
-  <div class="eqWrap"><div class="eqCol">${slot('ruest')}${slot('talis')}</div><div class="eqMid" data-drop="maus"><canvas id="ruPrev" width="300" height="300"></canvas></div><div class="eqCol">${slot('waffe')}<div class="eqSlot herb${P.kraut?'':' empty'}" data-a="useKraut"${P.kraut?' data-drag="kraut"':''}><div class="ic">${HERBSVG}<i class="tCnt">${P.kraut}</i></div></div></div></div>
+  <div class="eqWrap"><div class="eqCol">${slot('ruest')}${slot('talis')}</div><div class="eqMid" data-drop="maus"><canvas id="ruPrev" width="300" height="300"></canvas></div><div class="eqCol">${slot('waffe')}<div class="eqSlot herb${P.kraut?'':' empty'}" data-a="useKraut"${P.kraut?' data-drag="kraut"':''}><div class="ic">${ico('kraut',36)}<i class="tCnt">${P.kraut}</i></div></div></div></div>
   <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}${petRow()}
   <div id="ruDet">${det}</div>
   <h3>Gepäck</h3><p class="sub rd" style="margin-top:-4px">Zieh einen Gegenstand auf das passende Feld oder auf dein Capy. Am Bild geht es sofort, sonst den Finger kurz festhalten und dann ziehen. Tippen zeigt die Knöpfe.</p>
