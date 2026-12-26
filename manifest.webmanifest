@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Sir Capy",
-  "short_name": "Sir Capy",
-  "description": "Das Abenteuer des kleinen Capy-Ritters",
+  "name": "Capyland",
+  "short_name": "Capyland",
+  "description": "Ein Abenteuer im Capyland",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
