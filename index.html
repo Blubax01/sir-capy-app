@@ -72,7 +72,7 @@ body>.fly{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -1
 .spk.speaking{background:var(--gold);color:#3a2a08}.spk.speaking .w1{animation:wv .9s infinite}.spk.speaking .w2{animation:wv .9s .3s infinite}
 @keyframes wv{0%,100%{opacity:.25}50%{opacity:1}}
 .card .cHead.hs h2{margin-right:100px}
-.card p.speaking,.card h2.speaking,.card h3.speaking,.card .tx.speaking,#kMsg.speaking,#kEndC .speaking{background:rgba(255,226,122,.45);border-radius:8px;box-shadow:0 0 0 4px rgba(255,226,122,.45)}
+.card p.speaking,.card h2.speaking,.card h3.speaking,.card .tx.speaking,.card .speaking:not(.spk),#kMsg.speaking,#kEndC .speaking{background:rgba(255,226,122,.45);border-radius:8px;box-shadow:0 0 0 4px rgba(255,226,122,.45)}
 #toast.speaking{background:#fff1b8}
 .set select{font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid var(--holz);background:#fffaf0;max-width:100%}
 svg.ico{fill:none!important;stroke:#2a1a10!important;stroke-width:2!important;overflow:visible;vertical-align:middle;flex:none}
@@ -232,6 +232,7 @@ svg.ico{fill:none!important;stroke:#2a1a10!important;stroke-width:2!important;ov
 #toast{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 84px);transform:translateX(-50%) translateY(-10px);background:var(--perg);border:2px solid var(--holz);border-radius:12px;padding:8px 16px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--holz2);opacity:0;transition:.25s;pointer-events:none;z-index:40;text-align:center;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:620px){#toast{top:calc(max(10px,env(safe-area-inset-top)) + 150px)}}
+#toast.on{pointer-events:auto;cursor:pointer}
 </style>
 <canvas id="cv"></canvas><div class="vig"></div>
 <div class="hud">
@@ -743,6 +744,10 @@ body.app [data-a=fullscreen]{display:none}
 
 /* Sieg-Fenster auf schmalen Bildschirmen nicht von der Capy-Anzeige verdecken (Sebastian, 19.12.) */
 @media (max-width:700px){body.fight:has(#kEnd.on) .hud{visibility:hidden}}
+
+/* Festzeile antippbar zum Vorlesen */
+.festCap{pointer-events:auto;cursor:pointer}
+.festCap.speaking{box-shadow:0 0 0 4px rgba(255,226,122,.7)}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1811,7 +1816,9 @@ function snd(k){try{SND[k]&&SND[k]()}catch(e){}}
 /* ---------- Fenster ---------- */
 const ov=$('ov'),card=$('card');let onClose=null;
 function panelOpen(){return ov.classList.contains('on')}
-function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ;SPKNEXT=false;card.classList.toggle('spkOn',spk);document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
+function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
+/* Vorlesen in allen Fenstern (Sebastian 26.12.): Antippen geht immer, der Lautsprecher oben erscheint, sobald ein Fenster richtigen Text hat. */
+function panelHasText(html){const b=html.replace(/^\s*<h2[^>]*>[\s\S]*?<\/h2>/,'');return/<p[\s>]|class="[^"]*\bq\b/.test(b)}
 function stopWalkSoft(){if(PL.seg){PL.path=[];PL.act=null}}
 function closePanel(){ttsStop();const cr=card.getBoundingClientRect();ov.classList.remove('on');document.body.classList.remove('pan','ttl');const cb=onClose;onClose=null;PZ=null;if(cb)cb();hud();updCtx();if(QUEUE.k||QUEUE.h||QUEUE.xp||QUEUE.sp)flushFly(cr.left+cr.width/2,cr.top+cr.height/2)}
 card.addEventListener('scroll',()=>{const h=card.querySelector('.cHead');if(h)h.classList.toggle('sc',card.scrollTop>4)},{passive:true});
@@ -1845,10 +1852,12 @@ ACT.speak=(d,b)=>speak(textOf(card),b);
 function ttsAuto(){if(SET.ttsAuto)setTimeout(()=>{const b=card.querySelector('.spk');if(b&&ov.classList.contains('on'))speak(textOf(card),b)},350)}
 /* Antippen von Texten liest sie vor */
 const SPKSEL='p,h2,h3,.q,.item .tx';
-card.addEventListener('click',e=>{if(!card.classList.contains('spkOn'))return;if(card.querySelector('.rd')&&!e.target.closest('.rd'))return;if(e.target.closest('[data-a],button,input,select,a,label,.bagR,.eqSlot'))return;const el=e.target.closest(SPKSEL);if(!el||!card.contains(el))return;speak(textOf(wrapOne(el)),el)});
+card.addEventListener('click',e=>{if(!card.classList.contains('spkOn'))return;if(card.querySelector('.rd')&&!e.target.closest('.rd'))return;if(e.target.closest('[data-a],button,input,select,a,label,.bagR,.eqSlot,canvas'))return;const el=e.target.closest(SPKSEL)||spkBlock(e.target);if(!el||!card.contains(el))return;speak(textOf(wrapOne(el)),el)});
+/* Text außerhalb von Absätzen (Pippos Ansagen, Hinweise, Listen …): das nächste Element mit genug Text */
+function spkBlock(t){for(let el=t;el&&el!==card;el=el.parentElement){const s=(el.innerText||el.textContent||'').trim();if(s.length>=12)return el.closest('.cHead')?null:el}return null}
 function wrapAll(list){const d=document.createElement('div');list.forEach(e=>d.appendChild(e.cloneNode(true)));return d}
 function wrapOne(el){const d=document.createElement('div');d.appendChild(el.cloneNode(true));return d}
-$('kEndC').addEventListener('click',e=>{if($('kEndC').dataset.spk!=='1')return;const sb=e.target.closest('.spk');if(sb){speak(textOf($('kEndC')),sb);return}if(e.target.closest('button'))return;const el=e.target.closest('p,h2');if(el)speak(el.textContent,el)});
+$('kEndC').addEventListener('click',e=>{const sb=e.target.closest('.spk');if(sb){speak(textOf($('kEndC')),sb);return}if(e.target.closest('button'))return;const el=e.target.closest('p,h2');if(el)speak(el.textContent,el)});
 if(ttsOk()&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=()=>{};
 /* Einstellungen in der Werkstatt */
 function ttsSetHtml(){if(!ttsOk())return'<h3>Vorlesen</h3><p class="note">Hier kann leider nicht vorgelesen werden. Das liegt meist daran, dass das Spiel in einer App statt im Browser geöffnet ist. Öffne die Datei direkt in Chrome, dann klappt es.</p>';ttsMig();const vs=ttsVoices(),cur=ttsVoice();
@@ -1933,6 +1942,12 @@ function hexRgb(h){const n=parseInt(h.slice(1),16);return((n>>16)&255)+','+((n>>
 function drawDust(g,P){if(!P||!P.dust)return;const d=P.dust,a=1-d;g.save();g.globalAlpha=a*.8;g.strokeStyle='#e8d8b0';g.lineWidth=1.6*(1-d)+.4;g.beginPath();g.ellipse(25,0,6+d*16,2+d*5,0,0,TAU);g.stroke();
   g.fillStyle='#d8c49a';for(let i=0;i<6;i++){const an=Math.PI+i*Math.PI/5,r=4+d*14;circ(g,25+Math.cos(an)*r,Math.sin(an)*r*.5-d*4,1.3*(1-d)+.3);g.fill()}g.restore()}
 
+
+/* Kampfzeile oben und Festzeile: Antippen liest vor (Sebastian 26.12.) */
+$('kMsg').addEventListener('click',()=>{const m=$('kMsg');setTimeout(()=>{const t=(m.dataset.full&&!m.classList.contains('icoM')?m.textContent:m.textContent).trim();if(t)speak(t,m)},0)});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#festCap');if(c&&c.textContent.trim())speak(c.textContent,c)});
+/* Kurze Meldungen oben (Toast): Antippen liest vor und lässt sie so lange stehen */
+$('toast').addEventListener('click',e=>{const t=$('toast');if(!t.classList.contains('on'))return;e.stopPropagation();const s=t.textContent.trim();if(!s)return;clearTimeout(toastT);speak(s,t);toastT=setTimeout(()=>t.classList.remove('on'),2500+s.length*80)});
 /* ---------- Ausrüstung: Aussehen an der Maus und Symbole ---------- */
 const WTYP={'Zweigbogen':'bogen','Weidenbogen':'langbogen','Haselarmbrust':'armbrust','Schwere Armbrust':'armbrustS','Nähnadel':'nadel','Dornendolch':'dolch','Nadelschwert':'schwert','Hakenspeer':'speer','Eichelhammer':'hammer','Eiszapfenklinge':'eis','Wolfszahnaxt':'axt','Eiszapfen-Speer':'speer','Glutdolch':'dolch'};
 const ATYP={'Blattmantel':'blatt','Lederwams':'leder','Nussschalenpanzer':'nuss','Käferpanzer':'kaefer','Fellmantel':'fell','Schneeschuhe':'schuh','Sonnenfeuer-Mantel':'sonne'};
@@ -2064,7 +2079,7 @@ function openRuck(){const P=G.P,st=stats();SPKNEXT=true;
   <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}${petRow()}
   <div id="ruDet">${det}</div>
   <h3>Gepäck</h3><p class="sub rd" style="margin-top:-4px">Zieh einen Gegenstand auf das passende Feld oder auf dein Capy. Am Bild geht es sofort, sonst den Finger kurz festhalten und dann ziehen. Tippen zeigt die Knöpfe.</p>
-  <div class="bagG" data-drop="bag">${bag.map(tile).join('')}${P.bag.length?'':'<p class="note" style="margin:6px">Noch nichts gefunden. Truhen und Gegner haben Beute.</p>'}
+  <div class="bagG" data-drop="bag">${bag.map(tile).join('')}${P.bag.length?'':'<p class="note rd" style="margin:6px">Noch nichts gefunden. Truhen und Gegner haben Beute.</p>'}
   <div class="item spanR" data-a="rSpan"><div class="ic">${SPANSVG}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK;RUCKBACK=null;if(b)b()});gearPrev();petPrevDraw()}
 function gearPrev(){const c=$('ruPrev');if(!c||c._run)return;c._run=1;const g=c.getContext('2d');(function lp(){if(!c.isConnected)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);drawMouse(g,158,246,4.9,1,performance.now()/1000,false);requestAnimationFrame(lp)})()}
 function shortStat(it){if(it.slot==='waffe'){const b=(it.bon||0)+Math.min(it.stufe||0,2);return chip('schaden','W'+it.die+(b?' +'+b:''))}if(it.slot==='ruest')return chip('schutz',''+(it.s+((it.stufe||0)>=3?1:0)));return itemChips(it).split('</span>')[0]+'</span>'}
