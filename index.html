@@ -1862,7 +1862,7 @@ function ttsVoice(){const vs=ttsVoices();if(!vs.length)return null;const t=SET.t
 /* Tempo 125 % (Sebastian 26.12.: 100 % viel zu langsam, 140 % und 135 % noch gehetzt). Merker 5 setzt ein gespeichertes Tempo noch einmal zurück. */
 const TTSR0=1.25;
 function ttsMig(){if(SET.ttsN===5)return;if(SET.ttsN!==2)delete SET.ttsP;delete SET.ttsR;SET.ttsN=5;try{saveSet()}catch(e){}}
-function ttsClean(t){return t.replace(/×/g,' mal ').replace(/·/g,', ').replace(/(^|[^\p{L}])TP(?![\p{L}])/gu,'$1Trefferpunkte').replace(/(^|[^\p{L}])W(\d+)/gu,'$1Würfel $2').replace(/(^|[^\p{L}])K(?![\p{L}])/gu,'$1Kerne').replace(/(^|[^\p{L}])Sp(?![\p{L}])/gu,'$1Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
+function ttsClean(t){return t.replace(/(\d+)\s*–\s*(\d+)/g,'$1 bis $2').replace(/×/g,' mal ').replace(/·/g,', ').replace(/(^|[^\p{L}])TP(?![\p{L}])/gu,'$1Trefferpunkte').replace(/(^|[^\p{L}])W(\d+)/gu,'$1Würfel $2').replace(/(^|[^\p{L}])K(?![\p{L}])/gu,'$1Kerne').replace(/(^|[^\p{L}])Sp(?![\p{L}])/gu,'$1Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
 function ttsStop(){if(!ttsOk())return;try{speechSynthesis.cancel()}catch(e){}if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}
 function speak(text,el){if(!ttsOk()){toast('Vorlesen geht hier leider nicht. Öffne das Spiel direkt in Chrome, dann klappt es.');return}const was=TTS.el===el&&document.body.classList.contains('tts');ttsStop();if(was||!text)return;
   const u=new SpeechSynthesisUtterance(ttsClean(text));u.lang='de-DE';const v=ttsVoice();if(v)try{u.voice=v}catch(e){}ttsMig();u.rate=SET.ttsR||TTSR0;u.pitch=SET.ttsP||1;u.volume=1;
@@ -1972,6 +1972,8 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 /* Kurze Meldungen oben (Toast): Antippen liest vor und lässt sie so lange stehen */
 $('toast').addEventListener('click',e=>{const t=$('toast');if(!t.classList.contains('on'))return;e.stopPropagation();const s=t.textContent.trim();if(!s)return;clearTimeout(toastT);speak(s,t);toastT=setTimeout(()=>t.classList.remove('on'),2500+s.length*80)});
 /* ---------- Ausrüstung: Aussehen an der Maus und Symbole ---------- */
+/* Schaden als Spanne statt Würfel (Sebastian 26.12.): „1–6“ statt „W6“, mit Bonus „3–8“ statt „W6 +2“ (Wurf 1 bis Würfel, plus Bonus) */
+function dmgTxt(die,bon){bon=bon||0;return(1+bon)+'–'+(die+bon)}
 const WTYP={'Zweigbogen':'bogen','Weidenbogen':'langbogen','Haselarmbrust':'armbrust','Schwere Armbrust':'armbrustS','Nähnadel':'nadel','Dornendolch':'dolch','Nadelschwert':'schwert','Hakenspeer':'speer','Eichelhammer':'hammer','Eiszapfenklinge':'eis','Wolfszahnaxt':'axt','Eiszapfen-Speer':'speer','Glutdolch':'dolch'};
 const ATYP={'Blattmantel':'blatt','Lederwams':'leder','Nussschalenpanzer':'nuss','Käferpanzer':'kaefer','Fellmantel':'fell','Schneeschuhe':'schuh','Sonnenfeuer-Mantel':'sonne'};
 const TTYP={'Glücksklee':'klee','Bernsteinanhänger':'bernstein','Mondstein':'mond','Federamulett':'feder','Eulenfeder':'eule','Grashüpferbein':'bein','Schneeflocke':'flocke'};
@@ -2080,7 +2082,7 @@ function itemStats(it){const a=[];if(it.slot==='waffe'){const ub=(it.bon||0)+upB
 function itemName(it){return esc(it.n)+(it.stufe?' +'+it.stufe:'')}
 function score(it){if(!it)return 0;return it.slot==='waffe'?it.die/2+(it.bon||0)+it.stufe+(it.krit||0)/10+(it.z?2:0)+(it.dur||0)*.6+(it.fern?.5:0):it.slot==='ruest'?it.s*2+(it.tp||0)/2+it.stufe+(it.z?1.5:0):(it.bon||0)*2+(it.tp||0)/2+(it.aus||0)/4+(it.krit||0)/5+(it.kern||0)/10+(it.sicht||0)*1.5+(it.lauf||0)*2}
 function rarGems(r){return r?`<span class="gems">${Array.from({length:r},()=>ico(r>=2?'gemg':'gem',15)).join('')}</span>`:''}
-function itemChips(it){const a=[];if(it.slot==='waffe'){const ub=(it.bon||0)+upB(it.stufe),uk=(it.krit||0)+upK(it.stufe);a.push(chip('schaden','W'+it.die+(ub?' +'+ub:'')));if(uk)a.push(chip('krit','+'+uk+' %'));if(it.fern)a.push(chip('fern','sicher'));if(it.dur)a.push(chip('schutz','−'+it.dur))}
+function itemChips(it){const a=[];if(it.slot==='waffe'){const ub=(it.bon||0)+upB(it.stufe),uk=(it.krit||0)+upK(it.stufe);a.push(chip('schaden',dmgTxt(it.die,ub)));if(uk)a.push(chip('krit','+'+uk+' %'));if(it.fern)a.push(chip('fern','sicher'));if(it.dur)a.push(chip('schutz','−'+it.dur))}
   else if(it.slot==='ruest'){a.push(chip('schutz',''+(it.s+upS(it.stufe))));if(it.tp||it.stufe)a.push(chip('leben','+'+((it.tp||0)+it.stufe*2)));if(it.warm)a.push(`<span class="chip">${lico('fackel',18)}<b>${it.warm>=2?'warm':'½ warm'}</b></span>`);if(it.licht)a.push(chip('sicht','+'+it.licht));if(it.schnee)a.push(`<span class="chip"><b>❄ Schnee</b></span>`)}
   else{if(it.bon)a.push(chip('schaden','+'+it.bon));if(it.tp)a.push(chip('leben','+'+it.tp));if(it.krit)a.push(chip('krit','+'+it.krit+' %'));if(it.sicht)a.push(chip('sicht','+'+it.sicht));if(it.lauf)a.push(chip('lauf','+'+it.lauf));if(it.kern)a.push(chip('kerne','+'+it.kern+' %'))}
   if(it.aus)a.push(chip('aus',(it.aus>0?'+':'')+it.aus+' %'));if(it.z){const Z=ZAUBER[it.z];a.push(`<span class="chip"><i class="zdot" style="background:${Z.col}"></i><b>${Z.n}</b></span>`)}return a.join('')}
@@ -2098,13 +2100,13 @@ function openRuck(){const P=G.P,st=stats();SPKNEXT=true;
   if(RSEL&&RSEL.startsWith('eq:')){const s=RSEL.slice(3),it=P.eq[s];if(it)det=itemRow(it,s==='talis'?`<button class="btn s" data-a="unequip" data-s="${s}">Ablegen</button>`:'')+`<p class="note" style="margin-top:0">Das trägt dein Capy gerade als ${SLOTN[s]}.</p>`}
   panel(`<h2>Rucksack</h2>
   <div class="eqWrap"><div class="eqCol">${slot('ruest')}${slot('talis')}</div><div class="eqMid" data-drop="maus"><canvas id="ruPrev" width="300" height="300"></canvas></div><div class="eqCol">${slot('waffe')}<div class="eqSlot herb${P.kraut?'':' empty'}" data-a="useKraut"${P.kraut?' data-drag="kraut"':''}><div class="ic">${ico('kraut',36)}<i class="tCnt">${P.kraut}</i></div></div></div></div>
-  <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}${petRow()}
+  <p class="eqSt chips cen">${chip('leben',P.tp+'/'+st.tpMax)}${chip('schaden',dmgTxt(st.die,st.bon))}${chip('schutz',st.schutz)}${chip('aus',st.aus+' %')}</p>${spRow()}${petRow()}
   <div id="ruDet">${det}</div>
   <h3>Gepäck</h3><p class="sub rd" style="margin-top:-4px">Zieh einen Gegenstand auf das passende Feld oder auf dein Capy. Am Bild geht es sofort, sonst den Finger kurz festhalten und dann ziehen. Tippen zeigt die Knöpfe.</p>
   <div class="bagG" data-drop="bag">${bag.map(tile).join('')}${P.bag.length?'':'<p class="note rd" style="margin:6px">Noch nichts gefunden. Truhen und Gegner haben Beute.</p>'}
   <div class="item spanR" data-a="rSpan"><div class="ic">${ico('span',36)}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK;RUCKBACK=null;if(b)b()});gearPrev();petPrevDraw()}
 function gearPrev(){const c=$('ruPrev');if(!c||c._run)return;c._run=1;const g=c.getContext('2d');(function lp(){if(!c.isConnected)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);drawMouse(g,158,246,4.9,1,performance.now()/1000,false);requestAnimationFrame(lp)})()}
-function shortStat(it){if(it.slot==='waffe'){const b=(it.bon||0)+Math.min(it.stufe||0,2);return chip('schaden','W'+it.die+(b?' +'+b:''))}if(it.slot==='ruest')return chip('schutz',''+(it.s+((it.stufe||0)>=3?1:0)));return itemChips(it).split('</span>')[0]+'</span>'}
+function shortStat(it){if(it.slot==='waffe'){const b=(it.bon||0)+Math.min(it.stufe||0,2);return chip('schaden',dmgTxt(it.die,b))}if(it.slot==='ruest')return chip('schutz',''+(it.s+((it.stufe||0)>=3?1:0)));return itemChips(it).split('</span>')[0]+'</span>'}
 function popSlot(s){const el=card.querySelector(`.eqSlot[data-s="${s}"]`);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
 function ruDetShow(){requestAnimationFrame(()=>{const e=$('ruDet');if(e&&e.firstElementChild)e.scrollIntoView({block:'nearest',behavior:'smooth'})})}
 ACT.rSel=d=>{RSEL=RSEL===d.u?null:d.u;again(openRuck);requestAnimationFrame(()=>{const e=card.querySelector('.bagR.sel');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})})};
@@ -2151,7 +2153,7 @@ const SKI={klinge:['schaden',()=>chip('schaden','+1')],zaeh:['leben',()=>chip('l
 function skMax(){const P=G.P;return SKILLS.every(x=>P.sk[x.k]>=5)?10:5}
 function openHeld(){const P=G.P,st=stats();const tile=(k,ic,v)=>`<button class="stT" data-a="statTip" data-k="${k}">${ico(ic,28)}<b>${v}</b></button>`;
   panel(`<h2>${esc(P.nm)}</h2><div class="lvRow">${ico('xp',26)}<b>${P.lv}</b><div class="bar xp" style="height:12px;flex:1"><i style="width:${clamp(P.xp/need(P.lv)*100,0,100)}%"></i></div><small>${P.xp}/${need(P.lv)}</small></div>
-  <div class="stats">${tile('tp','leben',P.tp+'/'+st.tpMax)}${tile('sch','schaden','W'+st.die+(st.bon?' +'+st.bon:''))}${tile('schutz','schutz',st.schutz)}${tile('aus','aus',st.aus+' %')}${tile('krit','krit',st.krit+' %')}${tile('lauf','lauf',st.lauf)}${tile('sicht','sicht',st.sicht)}</div>
+  <div class="stats">${tile('tp','leben',P.tp+'/'+st.tpMax)}${tile('sch','schaden',dmgTxt(st.die,st.bon))}${tile('schutz','schutz',st.schutz)}${tile('aus','aus',st.aus+' %')}${tile('krit','krit',st.krit+' %')}${tile('lauf','lauf',st.lauf)}${tile('sicht','sicht',st.sicht)}</div>
   <h3>Fähigkeiten${skMax()>5?'<span class="mstr">★ Meister</span>':''} ${P.sp?`<span class="spFree">${ico('plus',20)} ${P.sp}</span>`:''}</h3>
   ${SKILLS.map(s=>`<div class="sk">${ico(SKI[s.k][0],30)}<div class="tx"><b>${s.n}</b><div class="skL"><div class="pips">${Array.from({length:skMax()},(_,i)=>`<i class="${i<P.sk[s.k]?'on':''}${i>=5?' m':''}${i===5?' gap':''}"></i>`).join('')}</div><span class="chips">${SKI[s.k][1]()}</span></div></div><button class="btn ib ${P.sp?'p':''}" data-a="skill" data-k="${s.k}" ${P.sp&&P.sk[s.k]<skMax()?'':'disabled'} aria-label="${s.n} verbessern">${ico('plus',24)}</button></div>`).join('')}
   <h3>Name</h3><input type="text" maxlength="24" value="${esc(P.nm)}" data-in="name" aria-label="Name des Capys">
