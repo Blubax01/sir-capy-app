@@ -1829,9 +1829,9 @@ function ttsScore(v){const n=v.name;let s=0;if(/^de[-_]DE/i.test(v.lang))s+=3;if
 function ttsVoice(){const vs=ttsVoices();if(!vs.length)return null;const t=SET.ttsV&&vs.find(v=>v.name===SET.ttsV);if(t)return t;
   return vs.slice().sort((a,b)=>ttsScore(b)-ttsScore(a))[0]}
 /* Früher war die Stimme tiefer und langsamer gestellt (verzerrt viele Stimmen). Einmal auf normal zurücksetzen. */
-/* Tempo 140 % (Sebastian 26.12.: auf dem Tablet klang 100 % viel zu langsam). Merker 3 setzt ein gespeichertes Tempo noch einmal zurück. */
-const TTSR0=1.4;
-function ttsMig(){if(SET.ttsN===3)return;if(SET.ttsN!==2)delete SET.ttsP;delete SET.ttsR;SET.ttsN=3;try{saveSet()}catch(e){}}
+/* Tempo 135 % (Sebastian 26.12.: 100 % viel zu langsam, 140 % etwas zu schnell). Merker 4 setzt ein gespeichertes Tempo noch einmal zurück. */
+const TTSR0=1.35;
+function ttsMig(){if(SET.ttsN===4)return;if(SET.ttsN!==2)delete SET.ttsP;delete SET.ttsR;SET.ttsN=4;try{saveSet()}catch(e){}}
 function ttsClean(t){return t.replace(/×/g,' mal ').replace(/·/g,', ').replace(/\bTP\b/g,'Trefferpunkte').replace(/\bW(\d+)/g,'Würfel $1').replace(/\bK\b/g,'Kerne').replace(/\bSp\b/g,'Späne').replace(/[★▲▼›✓]/g,' ').replace(/[„“”"]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\./g,'$1').trim()}
 function ttsStop(){if(!ttsOk())return;try{speechSynthesis.cancel()}catch(e){}if(TTS.el)TTS.el.classList.remove('speaking');TTS.el=null;document.body.classList.remove('tts')}
 function speak(text,el){if(!ttsOk()){toast('Vorlesen geht hier leider nicht. Öffne das Spiel direkt in Chrome, dann klappt es.');return}const was=TTS.el===el&&document.body.classList.contains('tts');ttsStop();if(was||!text)return;
