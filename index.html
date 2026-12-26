@@ -1494,7 +1494,7 @@ const HATSVG={
   krone:`<defs><linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2b830"/><stop offset="1" stop-color="#a86a0e"/></linearGradient></defs><path d="M72 48 L70 22 L86 34 L100 14 L114 34 L130 22 L132 46 Q101 38 72 48Z" fill="url(#hk)" stroke="#3b2412" stroke-width="3.4" stroke-linejoin="round"/><circle cx="70" cy="21" r="3.4" fill="#fff3b0" stroke="#3b2412" stroke-width="1.6"/><circle cx="100" cy="13" r="3.8" fill="#fff3b0" stroke="#3b2412" stroke-width="1.6"/><circle cx="130" cy="21" r="3.4" fill="#fff3b0" stroke="#3b2412" stroke-width="1.6"/><circle cx="86" cy="41" r="3.2" fill="#e0452e"/><circle cx="101" cy="39" r="3.6" fill="#4a90d9"/><circle cx="116" cy="40" r="3.2" fill="#3fa050"/><path d="M80 30 L84 40" stroke="#fff" stroke-width="2" opacity=".6"/>`,
   pelz:`<defs><radialGradient id="hp" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#d8b48a"/><stop offset="1" stop-color="#7a5232"/></radialGradient></defs><path d="M66 50 Q62 20 100 16 Q140 20 138 48 Q100 38 66 50Z" fill="url(#hp)" stroke="#3b2412" stroke-width="3.6" stroke-linejoin="round"/><path d="M64 50 Q100 34 140 48 L140 56 Q100 44 64 58Z" fill="#fff8ee" stroke="#3b2412" stroke-width="3" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${70+i*10} ${52-Math.sin(i/6*Math.PI)*8} q2 -4 4 0" stroke="#c8b8a0" stroke-width="1.5" fill="none"/>`).join('')}<circle cx="100" cy="16" r="7" fill="#fff8ee" stroke="#3b2412" stroke-width="2.6"/>`,
   laubkrone:`<path d="M68 48 Q100 34 134 46" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/>${[[70,46,-40,'#c8492a'],[82,40,-25,'#e8b33a'],[94,36,-10,'#e0892f'],[108,35,10,'#c8492a'],[120,38,25,'#e8b33a'],[132,44,40,'#e0892f'],[101,28,0,'#c8492a']].map(([x,y,a,c])=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y+4} C${x-7} ${y-2} ${x-4} ${y-12} ${x} ${y-14} C${x+4} ${y-12} ${x+7} ${y-2} ${x} ${y+4}Z" fill="${c}" stroke="#3b2412" stroke-width="1.4"/><path d="M${x} ${y+3} L${x} ${y-11}" stroke="#5a2a10" stroke-width="1"/></g>`).join('')}`};
-function capySvg(fu,cl,npc,hat,sty){const[f0,f1,f2,bl,s0,s1]=CAPYFUR[fu]||CAPYFUR.braun,c=CLOAKS[cl]?CLOAKS[cl].c:cl||'#b4402b',OL='#3b2412',[pat,fd]=(sty||'|').split('|');
+function capySvg(fu,cl,npc,hat,sty){const[f0,f1,f2,bl,s0,s1]=CAPYFUR[fu]||CAPYFUR.braun,c=CLOAKS[cl]?CLOAKS[cl].c:cl||'#b4402b',OL='#3b2412',[pat,fd,np]=(sty||'|').split('|');
   const fs=[[58,118,-30,1],[52,136,-10,1],[66,100,-45,1],[80,88,-70,1],[150,140,20,0],[146,158,40,0],[138,104,60,0],[70,66,-50,1],[112,98,10,0]].map(([x,y,a,l])=>{const r=a*Math.PI/180,dx=7*Math.cos(r),dy=7*Math.sin(r);return`<path d="M${(x-dx).toFixed(1)} ${(y-dy).toFixed(1)} q${(dx*.6-dy*.4).toFixed(1)} ${(dy*.6+dx*.4).toFixed(1)} ${(2*dx).toFixed(1)} ${(2*dy).toFixed(1)}" stroke="${l?shade(f0,.25):shade(f2,-.15)}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>`}).join('');
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><defs>
 <radialGradient id="f" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${f0}"/><stop offset=".5" stop-color="${f1}"/><stop offset="1" stop-color="${f2}"/></radialGradient>
@@ -1513,7 +1513,7 @@ ${npc?'':'<path d="M41 174 L159 174" stroke="url(#g)" stroke-width="5" stroke-li
 <path d="M58 112 C66 94 80 86 98 85" stroke="#ffe2b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
 <path d="M150 118 C155 132 155 150 148 166" stroke="#cfe8ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>${fs}
 <ellipse cx="72" cy="177" rx="19" ry="9" fill="url(#s)" stroke="${OL}" stroke-width="3.2"/><ellipse cx="128" cy="177" rx="19" ry="9" fill="url(#s)" stroke="${OL}" stroke-width="3.2"/>
-<ellipse cx="60" cy="128" rx="8" ry="11" fill="url(#s)" stroke="${OL}" stroke-width="3.2" transform="rotate(20 60 128)"/>
+${np?'':`<ellipse cx="60" cy="128" rx="8" ry="11" fill="url(#s)" stroke="${OL}" stroke-width="3.2" transform="rotate(20 60 128)"/>`}
 <circle cx="74" cy="44" r="8" fill="url(#f)" stroke="${OL}" stroke-width="3.2"/><circle cx="74" cy="45" r="3.5" fill="${s0}"/>
 <path d="M64 66 C62 42 82 32 102 32 C126 32 140 44 141 62 C142 84 126 96 102 96 C80 96 66 86 64 66Z" fill="url(#f)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
 <path d="M70 58 C72 44 86 37 100 36" stroke="#ffe2b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".65"/>
@@ -1558,6 +1558,7 @@ function drawCapy(g,x,y,s,f,t,walk,look,AP){const LK=look||(G.P||{}),EQ=look?(lo
   g.save();g.translate(x,y);g.scale(s*f,s);
   const sg=g.createRadialGradient(0,1,1,0,1,13);sg.addColorStop(0,'rgba(20,10,4,.42)');sg.addColorStop(1,'rgba(20,10,4,0)');g.fillStyle=sg;ell(g,0,1,14,4.2);g.fill();
   g.translate(0,walk?-Math.abs(Math.sin(t*14))*2:Math.sin(t*2)*.4);drawAura(g,EQ,t);
+  if(AP&&AP.dance){drawCapyDance(g,LK,EQ,t,AP.dance);g.restore();return}
   const bk=EQ.ruest&&ATYP[EQ.ruest.n]==='blatt';if(bk){g.save();g.translate(-6.5,-2);g.scale(1.3,1.3);g.rotate(-.12);drawArmor(g,EQ.ruest,t);g.restore()}
   if(im.ok){const sq=walk?1:1+Math.sin(t*2)*.008;g.save();g.translate(0,0);g.scale(1/sq,sq);g.drawImage(im,-20,-36.4,40,40);g.restore()}
   else{g.fillStyle=S[1];ell(g,0,-10,11,9.6);g.fill();circ(g,1,-24,6.6);g.fill()}
@@ -1884,15 +1885,15 @@ function drawShot(g,AP,ty,it,x0,y0,x1,y1,s){if(!AP||AP.sp==null)return;const u=A
   if(it&&it.z==='glut'){for(let i=0;i<3;i++){g.fillStyle=i%2?'#ffd36a':'#ff7a2a';circ(g,-len*.4-i*4,Math.sin(TT*20+i)*1.5,1-i*.2);g.fill()}}g.restore()}
 
 /* Sieg- und Niederlage-Animation am Kampfende */
-function finStart(k){if(!K||K.fin)return false;K.fin={k,t:0,parts:Array.from({length:46},(_,i)=>({x:Math.random(),d:.6+Math.random()*.9,v:.5+Math.random()*.6,r:Math.random()*TAU,w:(Math.random()-.5)*8,c:['#f2c230','#e0452e','#6fa040','#4a90d9','#ffffff','#d96a9a'][i%6],leaf:i%3===0}))};K.busy=true;K.tele=false;K.offen=false;K.def=false;updK();return true}
+function finStart(k){if(!K||K.fin)return false;const dn=k==='win'&&!!(K.F&&K.F.boss);if(dn&&G.P)dancePreload(G.P);K.fin={k,t:0,dance:dn,parts:Array.from({length:46},(_,i)=>({x:Math.random(),d:.6+Math.random()*.9,v:.5+Math.random()*.6,r:Math.random()*TAU,w:(Math.random()-.5)*8,c:['#f2c230','#e0452e','#6fa040','#4a90d9','#ffffff','#d96a9a'][i%6],leaf:i%3===0}))};K.busy=true;K.tele=false;K.offen=false;K.def=false;updK();return true}
 const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),eIn=u=>u*u,eOut=u=>1-(1-u)*(1-u);
 function finPre(g,W,H,s,fs,sz,MXv,FX,base,dt){const F=K.fin;if(!F)return null;F.t+=Math.min(dt||1/60,.05);const t=F.t,o={mx:0,my:0,ma:0,fa:0,fy:0,falpha:1,AP:null};
   if(F.k==='win'){o.fa=eIn(seg(t,.15,.6))*1.45;o.fy=seg(t,.15,.6)*4*fs;o.falpha=1-seg(t,.75,1.25);if(t<.15)o.fsh=Math.sin(t*90)*4;
-    const h=t>.35?Math.abs(Math.sin((t-.35)*6.5)):0;o.my=-h*11*s;o.AP={ang:-.5-.15*h,prev:-.5,wx:0,wy:-2,bx:0,by:0,tr:0,p:1};
+    const h=t>.35?Math.abs(Math.sin((t-.35)*6.5)):0;o.my=-h*11*s;o.AP={ang:-.5-.15*h,prev:-.5,wx:0,wy:-2,bx:0,by:0,tr:0,p:1};if(F.dance&&t>=DANCE.at){o.my=0;danceAt(o,t-DANCE.at,s)}
     const gl=seg(t,.3,.8);if(gl>0){g.save();g.translate(MXv,base-16*s);g.rotate(t*.35);const L=80*s*gl,rg2=g.createRadialGradient(0,0,4*s,0,0,L);rg2.addColorStop(0,`rgba(255,236,160,${.34*gl})`);rg2.addColorStop(.5,`rgba(255,236,160,${.14*gl})`);rg2.addColorStop(1,'rgba(255,236,160,0)');g.fillStyle=rg2;g.filter=`blur(${Math.max(2,3*s)}px)`;g.beginPath();for(let i=0;i<12;i++){const a=i*TAU/12,w=i%2?.07:.11;g.moveTo(0,0);g.lineTo(Math.cos(a-w)*L,Math.sin(a-w)*L);g.lineTo(Math.cos(a+w)*L,Math.sin(a+w)*L);g.closePath()}g.fill();g.filter='none';g.restore()}const rg=g.createRadialGradient(MXv,base-14*s,4,MXv,base-14*s,46*s);rg.addColorStop(0,`rgba(255,220,110,${.45*gl})`);rg.addColorStop(1,'rgba(255,220,110,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)}
   else{o.ma=t<.6?Math.sin(t*14)*.12:-eIn(seg(t,.6,1.05))*1.5;o.my=t>.6?seg(t,.6,1.05)*2*s:0;const b=t>.9?Math.abs(Math.sin((t-.9)*7)):0;o.fy=-b*9*fs}
   return o}
-function finPost(g,W,H,s,fs,sz,MXv,FX,base,o){const F=K.fin;if(!F)return;const t=F.t;
+function finPost(g,W,H,s,fs,sz,MXv,FX,base,o){const F=K.fin;if(!F)return;const t=F.t;if(F.dance&&F.k==='win')danceFx(g,W,H,s,MXv,base,t);
   if(F.k==='win'){if(t>.55&&t<1.6){const u=seg(t,.55,1.4);for(let i=0;i<7;i++){const a=i*TAU/7+.3,r=(8+u*26)*fs,x=FX+Math.cos(a)*r,y=base-8*fs*sz+Math.sin(a)*r*.5-u*10*fs;g.globalAlpha=(1-u)*.85;g.fillStyle='#e9dcc0';g.beginPath();g.arc(x,y,(5-u*2.5)*fs,0,TAU);g.fill()}g.globalAlpha=1}
     if(t>.6){for(let i=0;i<5;i++){const u=seg(t,.6+i*.08,1.6+i*.08);if(!u||u>=1)continue;g.globalAlpha=Math.sin(u*Math.PI);starP(g,FX+(i-2)*9*fs,base-14*fs*sz-u*40*fs,3.2*fs,'#ffe27a')}g.globalAlpha=1}
     if(t>.32){if(!F.cn){F.cn=Array.from({length:60},(_,i)=>{const L=i%2===0,a=(L?-1:-1)*(Math.PI*(L?.30:.70))+(Math.random()-.5)*.35,v=(1.5+Math.random()*.7)*H;return{L,vx:Math.cos(a)*v*(L?1:1),vy:Math.sin(a)*v,r:Math.random()*TAU,w:(Math.random()-.5)*14,c:['#f2c230','#e0452e','#6fa040','#4a90d9','#ffffff','#d96a9a'][i%6],st:i%4===0}})}
@@ -3385,8 +3386,10 @@ function kSuperBg(g,W,H,a,cx,cy){if(a<=0)return;g.save();g.fillStyle=`rgba(20,10
 function kImpact(big){if(!K)return;K.stop=big?.13:.06;K.qk=big?.42:.2;K.qkA=big?13:5}
 function atkLeft(){if(!K||!K.atk)return 0;const D=ATKD[WB(K.atk.ty)]*(K.atk.big?1.15:1);return Math.max(0,(D-K.atk.t)*1000+300)}
 function kPopFade(){ovK.querySelectorAll('.kpop').forEach(d=>{try{d.animate([{opacity:getComputedStyle(d).opacity},{opacity:0}],{duration:260,fill:'forwards'}).finished.then(()=>d.remove(),()=>d.remove())}catch(e){d.remove()}})}
-function victory(){if(finStart('win')){snd('win');setTimeout(victoryDlg,2300)}}
-function victoryDlg(){if(!K)return;kPopFade();const F=K.F,L=G.L,P=G.P,e=K.e;K.end='win';const xp=Math.round(F.xp*SET.xp/100),k=gainKerne(F.k[0]+Math.floor(Math.random()*(F.k[1]-F.k[0]+1))*(L.idx+1)),out=[k+' Kerne'];if(e.dieb&&!G.sub){const lo=magLoot(e);if(lo){addK(lo*2);out.push(lo*2+' Kerne');delete L.q.elst[e.id]}elsterFeder(out)}
+function victory(){if(finStart('win')){snd('win');const F=K.fin;if(F.dance&&SET.snd!==false)try{danceTune()}catch(e){}F.dlgT=setTimeout(victoryDlg,F.dance?(DANCE.at+danceLen()+.6)*1000:2300)}}
+/* Tippen während des Siegestanzes: gleich zum Sieg-Fenster */
+ovK.addEventListener('pointerdown',()=>{const F=K&&K.fin;if(!F||!F.dance||F.k!=='win'||F.skip||K.end||F.t<1)return;F.skip=1;clearTimeout(F.dlgT);victoryDlg()});
+function victoryDlg(){if(!K||K.end==='win')return;kPopFade();const F=K.F,L=G.L,P=G.P,e=K.e;K.end='win';const xp=Math.round(F.xp*SET.xp/100),k=gainKerne(F.k[0]+Math.floor(Math.random()*(F.k[1]-F.k[0]+1))*(L.idx+1)),out=[k+' Kerne'];if(e.dieb&&!G.sub){const lo=magLoot(e);if(lo){addK(lo*2);out.push(lo*2+' Kerne');delete L.q.elst[e.id]}elsterFeder(out)}
   const rm=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1)};if(G.sub){G.sub.st.dead.push(e.id);rm(G.sub.ents,e)}else{L.dead.add(e.id);rm(L.foes,e)}if(e.q)qFoeDown(e);qKill(e);
   let extra='';
   if(F.boss===1&&G.sub&&G.sub.mk.gate){L.siegel=Math.min(NEED(),L.siegel+1);G.sub.st.done=true;const op=gateCheck();extra=`<p><b>${esc(nm(F))} ist besiegt!</b> ${op?'Draußen rasselt die Kette, und das Tor öffnet sich!':'Jetzt musst du noch '+gateTask(G.sub.mk)+', dann geht das Tor auf.'}</p>`}
@@ -7029,6 +7032,123 @@ function bossTorGuess(){const S=G.sub,mk=S.mk,m=S.m;if(mk.kind!=='boss'||(TREEK[
 function bossTorEnsure(){const L=G.L;if(!G.sub||!L.bossDown||G.sub.ents.some(x=>x.typ==='bosstor'))return;const id=G.sub.mk.id;let st=L.ms[id];
   if((!st||!st.tor)&&st&&st.done){const p=bossTorGuess();if(p)st.tor=p}if(!st||!st.tor)return;G.sub.ents.push({id:'bosstor',typ:'bosstor',c:st.tor[0],r:st.tor[1]})}
 function drawBossTor(g,x,y,t){drawMarker(g,{id:'bosstor',t:'portal',kind:'portal',n:''},x,y,t)}
+/* ---------- Siegestanz (Sebastian, 26.12.) ----------
+   Nach einem Sieg gegen einen Wächter oder Endgegner: Hula von vorne mit erhobenen Pfoten (Waffe und Schild bleiben in den Pfoten),
+   über die Seitenansicht umdrehen, von hinten sanfter Hüftschwung mit Musiknoten, zurückdrehen, Schlusspose mit erhobener Waffe.
+   Das Capy wird nicht zerschnitten, sondern weich gebogen (dcBent: viele dünne Streifen). Von hinten trägt es einen langen Umhang, ohne Po.
+   Zeiten in DANCE, Ablauf in danceAt(), Zeichnen in drawCapyDance() (aufgerufen aus drawCapy bei AP.dance). */
+const DANCE={at:1.3,hula:2.6,turn:.5,wig:1.8,back:.5,pose:1.2,hulaA:3.2,hulaF:1.4,wigA:3,wigF:2};
+function danceLen(){const D=DANCE;return D.hula+D.turn+D.wig+D.back+D.pose}
+/* Rückenansicht: langer Umhang bis zu den Füßen, Helm oder Hut von hinten */
+function dcHelmBack(c,OL,hat,fd){if(hat&&HATSVG[hat])return HATSVG[hat];
+  return`<path d="M70 50 Q70 22 100 20 Q130 22 130 50 Q100 42 70 50Z" fill="url(#m)" stroke="${OL}" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M78 36 Q84 27 96 25" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M71 48 Q100 40 129 48" stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round"/>${dcFeather(c,OL,fd,'M100 22 Q95 6 82 2 Q92 10 94 22Z')}`}
+function dcFeather(c,OL,fd,d){const F=fd&&FDC[fd];return`${F?`<defs><linearGradient id="fd" x1="0" y1="1" x2="1" y2="0">${F.map((x,i,A)=>`<stop offset="${i/(A.length-1)}" stop-color="${x}"/>`).join('')}</linearGradient></defs>`:''}<path d="${d}" fill="${F?'url(#fd)':'url(#p)'}" stroke="${F?OL:shade(c,-.6)}" stroke-width="2.2" stroke-linejoin="round"/>`}
+function dcDefs(f0,f1,f2,bl,s0,s1,c){return`<defs><radialGradient id="f" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${f0}"/><stop offset=".5" stop-color="${f1}"/><stop offset="1" stop-color="${f2}"/></radialGradient>
+<radialGradient id="b" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="${bl}" stop-opacity=".9"/><stop offset="1" stop-color="${bl}" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${s0}"/><stop offset="1" stop-color="${s1}"/></radialGradient>
+<radialGradient id="bl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a6a" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a6a" stop-opacity="0"/></radialGradient>
+<linearGradient id="c" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${shade(c,.22)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.4)}"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".45" stop-color="#bcc4cf"/><stop offset="1" stop-color="#6f7a88"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2b830"/><stop offset="1" stop-color="#a86a0e"/></linearGradient>
+<linearGradient id="p" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${shade(c,-.35)}"/><stop offset="1" stop-color="${shade(c,.35)}"/></linearGradient></defs>`}
+function capyBackSvg(fu,cl,hat,fd){const[f0,f1,f2,bl,s0,s1]=CAPYFUR[fu]||CAPYFUR.braun,c=CLOAKS[cl]?CLOAKS[cl].c:cl||'#b4402b',OL='#3b2412';
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">${dcDefs(f0,f1,f2,bl,s0,s1,c)}
+<path d="M100 80 C62 80 44 108 43 136 C42 162 54 178 72 178 L128 178 C146 178 158 162 157 136 C156 108 138 80 100 80Z" fill="url(#f)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="74" cy="177" rx="17" ry="7" fill="url(#s)" stroke="${OL}" stroke-width="3"/><ellipse cx="126" cy="177" rx="17" ry="7" fill="url(#s)" stroke="${OL}" stroke-width="3"/>
+<path d="M68 90 Q40 124 44 172 Q100 182 156 172 Q160 124 132 90 Z" fill="url(#c)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M78 104 Q66 136 68 170 M100 102 L100 176 M122 104 Q134 136 132 170" stroke="${shade(c,-.5)}" stroke-width="2.8" fill="none" opacity=".45" stroke-linecap="round"/>
+<path d="M60 112 C58 128 58 146 62 162" stroke="${shade(c,.35)}" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+<path d="M47 169 Q100 179 153 169" stroke="url(#g)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M70 94 Q100 104 130 94" stroke="url(#g)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="126" rx="8" ry="11" fill="url(#s)" stroke="${OL}" stroke-width="3.2" transform="rotate(-20 44 126)"/><ellipse cx="156" cy="126" rx="8" ry="11" fill="url(#s)" stroke="${OL}" stroke-width="3.2" transform="rotate(20 156 126)"/>
+<circle cx="72" cy="44" r="8" fill="url(#f)" stroke="${OL}" stroke-width="3.2"/><circle cx="128" cy="44" r="8" fill="url(#f)" stroke="${OL}" stroke-width="3.2"/>
+<path d="M64 64 C62 42 80 32 100 32 C120 32 138 42 136 64 C135 86 120 96 100 96 C80 96 65 86 64 64Z" fill="url(#f)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M74 58 C76 46 86 40 96 39" stroke="#ffe2b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
+${dcHelmBack(c,OL,hat,fd)}</svg>`}
+/* Seitenansicht (Profil nach rechts), fürs Umdrehen */
+function capySideSvg(fu,cl,hat,fd){const[f0,f1,f2,bl,s0,s1]=CAPYFUR[fu]||CAPYFUR.braun,c=CLOAKS[cl]?CLOAKS[cl].c:cl||'#b4402b',OL='#3b2412';
+  const helm=hat&&HATSVG[hat]?`<g transform="translate(16 2)">${HATSVG[hat]}</g>`:`<path d="M88 50 Q88 22 116 20 Q142 22 144 48 Q116 40 88 50Z" fill="url(#m)" stroke="${OL}" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M96 36 Q102 27 114 25" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M89 48 Q116 40 143 46" stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="104" cy="44" r="1.6" fill="#7a4a10"/><circle cx="116" cy="42.5" r="1.6" fill="#7a4a10"/><circle cx="128" cy="43" r="1.6" fill="#7a4a10"/>${dcFeather(c,OL,fd,'M114 22 Q106 6 92 2 Q104 10 108 22Z')}`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">${dcDefs(f0,f1,f2,bl,s0,s1,c)}
+<path d="M92 88 Q46 108 40 176 L120 176 Q116 126 112 92 Z" fill="url(#c)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 120 Q52 148 54 172 M86 110 Q80 140 82 172" stroke="${shade(c,-.5)}" stroke-width="2.8" fill="none" opacity=".5" stroke-linecap="round"/>
+<path d="M43 172 L118 172" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="74" cy="176" rx="15" ry="7.5" fill="url(#s)" stroke="${OL}" stroke-width="3"/>
+<path d="M102 82 C70 84 56 110 56 138 C56 164 72 178 98 178 L120 178 C142 178 152 160 150 136 C148 108 134 82 102 82Z" fill="url(#f)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M98 118 C80 120 74 140 76 156 C78 170 90 174 106 174 C124 174 136 166 136 150 C136 132 120 116 98 118Z" fill="url(#b)"/>
+<path d="M70 112 C76 96 88 88 104 87" stroke="#ffe2b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
+<ellipse cx="128" cy="177" rx="17" ry="8" fill="url(#s)" stroke="${OL}" stroke-width="3.2"/>
+<circle cx="102" cy="44" r="8" fill="url(#f)" stroke="${OL}" stroke-width="3.2"/><circle cx="102" cy="45" r="3.5" fill="${s0}"/>
+<path d="M84 66 C82 44 98 34 116 34 C134 34 146 42 156 52 C166 60 170 70 168 80 C166 92 154 96 140 96 L112 96 C94 96 86 84 84 66Z" fill="url(#f)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M92 58 C94 46 104 40 116 39" stroke="#ffe2b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".65"/>
+<path d="M146 60 C156 60 166 66 168 76 C169 86 160 92 150 92 C142 92 138 86 138 78 C138 68 140 62 146 60Z" fill="url(#s)" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="160" cy="70" rx="3" ry="2.2" fill="#140a04"/><path d="M148 86 Q156 90 164 86" stroke="#140a04" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="128" cy="60" rx="4.6" ry="5.2" fill="#140a04"/><circle cx="126.6" cy="58" r="1.9" fill="#fff"/><circle cx="129.4" cy="62.2" r=".9" fill="#fff" opacity=".8"/>
+<ellipse cx="124" cy="76" rx="8" ry="4.5" fill="url(#bl)"/>
+${helm}</svg>`}
+function capyViewImg(v,LK){const fu=LK.fur||'braun',cl=LK.cloak||'rot',hat=LK.hat||'',fd=LK.fd||'',k=v+'|'+fu+'|'+cl+'|'+hat+'|'+fd;
+  return CAPYIMG[k]||(CAPYIMG[k]=capySvgImg(v==='B'?capyBackSvg(fu,cl,hat,fd):capySideSvg(fu,cl,hat,fd)))}
+function capyFrontNP(LK){const fu=LK.fur||'braun',cl=LK.cloak||'rot';return capyImg(fu,cl,LK.npc,LK.hat,(LK.npc?'':'|'+(LK.fd||''))+'|np')}
+function dancePreload(LK){try{capyViewImg('B',LK);capyViewImg('S',LK);capyFrontNP(LK)}catch(e){}}
+
+/* ---------- Biegen: Füße fest, Hüfte schwingt am meisten, Kopf leicht dagegen ---------- */
+const dcSS=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)},dcBell=(v,c,w)=>Math.exp(-(((v-c)/w)**2)),dcFoot=v=>1-dcSS(.84,.98,v);
+function dcHula(s,A){return v=>dcFoot(v)*(A*s*dcBell(v,.66,.22)-.32*A*s*dcSS(.62,.12,v))}
+function dcWig(s,A){return v=>dcFoot(v)*(A*s*dcBell(v,.72,.18)-.25*A*s*dcSS(.6,.15,v))}
+function dcBent(g,src,off){const N=80,sh=400/N;for(let i=0;i<N;i++){const sy=i*sh,v=(sy+sh/2)/400,x=off?off(v):0;g.drawImage(src,0,sy,400,sh+1.2,-20+x,-36.4+sy/10,40,(sh+1.2)/10)}}
+const DCC={};function dcCanvas(){if(!DCC.c){DCC.c=document.createElement('canvas');DCC.c.width=DCC.c.height=400;DCC.g=DCC.c.getContext('2d')}return DCC}
+/* Vorderansicht ohne die eigene Pfote, mit Rüstung, Halstuch und Talisman, auf eine Hilfsfläche gemalt (dann gebogen) */
+function dcFront(LK,EQ,t){const D=dcCanvas(),c=D.g,cl=LK.cloak||'rot',im=capyFrontNP(LK);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,400,400);c.setTransform(10,0,0,10,200,364);
+  const bk=EQ.ruest&&ATYP[EQ.ruest.n]==='blatt';if(bk){c.save();c.translate(-6.5,-2);c.scale(1.3,1.3);c.rotate(-.12);drawArmor(c,EQ.ruest,t);c.restore()}
+  if(im.ok)c.drawImage(im,-20,-36.4,40,40);
+  if(EQ.ruest&&!bk){if(EQ.ruest.stufe>=4){c.save();c.shadowColor='rgba(255,214,80,.9)';c.shadowBlur=(EQ.ruest.stufe>=5?8:5)+Math.sin(t*3)*2}drawCapyArmor(c,EQ.ruest,t);if(EQ.ruest.stufe>=4)c.restore()}
+  if(LK.pat&&!LK.npc){const si=scarfImg(LK.pat,cl);if(si.ok)c.drawImage(si,-20,-36.4,40,40)}
+  if(EQ.talis){c.save();c.translate(-3.2,-3.6);drawTalis(c,EQ.talis,t);c.restore()}
+  return D.c}
+function dcPawGrad(g,x,y,S){const hg=g.createRadialGradient(x-.6,y-.8,.2,x,y,2.6);hg.addColorStop(0,S[4]);hg.addColorStop(1,S[5]);return hg}
+function dcHand(g,x,y,S){g.fillStyle=dcPawGrad(g,x,y,S);circ(g,x,y,2.1);g.fill();g.strokeStyle='#3b2412';g.lineWidth=.6;g.stroke()}
+function dcPaw(g,x,y,S,r){g.fillStyle=dcPawGrad(g,x,y,S);g.beginPath();g.ellipse(x,y,1.7,2.3,r,0,TAU);g.fill();g.strokeStyle='#3b2412';g.lineWidth=.65;g.stroke()}
+function dcWeapon(g,EQ,t,x,y,ang,mir){if(!EQ.waffe)return;g.save();g.translate(x,y);if(mir)g.scale(-1,1);g.lineCap='round';g.rotate(.525+ang);
+  if(EQ.waffe.stufe>=4){g.shadowColor='rgba(255,214,80,.95)';g.shadowBlur=(EQ.waffe.stufe>=5?9:5)+Math.sin(t*3)*2}drawWeapon(g,EQ.waffe,t);g.restore()}
+const dcLerp=(a,b,u)=>a+(b-a)*u;
+/* Eine Ansicht zeichnen: 0 vorne, 1 Seite, 2 hinten */
+function dcView(g,k,LK,EQ,t,D,off,S){const shield=LK===G.P?G.P.schild:LK.schild;
+  if(k===0){dcBent(g,dcFront(LK,EQ,t),off);const p=D.paw||0,sw=D.sw||0,vy=dcLerp(.645,.43,p),ox=off(vy);
+    const lx=dcLerp(-8,-12.5,p)+sw*1.8*p+ox,ly=dcLerp(-10.8,-19,p)-3*Math.max(0,-sw)*p,rx=dcLerp(8,12,p)+sw*1.8*p+ox,ry=dcLerp(-10.6,-19.5,p)-3*Math.max(0,sw)*p;
+    if(shield){const sh=CAPYIMG['sh|'];if(sh&&sh.ok)g.drawImage(sh,lx-7.2,ly-5.2,10,13)}
+    dcPaw(g,lx,ly,S,.35-p*.9);dcWeapon(g,EQ,t,rx,ry,dcLerp(0,-.85,p)+sw*.15*p+(D.wa||0));dcHand(g,rx,ry,S);return}
+  if(k===1){const im=capyViewImg('S',LK);if(im.ok)dcBent(g,im,off);dcWeapon(g,EQ,t,6.4+off(.64),-10.8,-.25);dcHand(g,6.4+off(.64),-10.8,S);return}
+  const im=capyViewImg('B',LK);if(im.ok)dcBent(g,im,off);const bx=-11.2+off(.64);dcWeapon(g,EQ,t,bx,-11.2,-.2,true);dcHand(g,bx,-11.2,S)}
+/* Drehen wie im Trickfilm: 0° vorne, 90° Seite, 180° hinten, 270° andere Seite; an den Übergängen kurz überblenden */
+function dcViews(a){const q=Math.PI/2,x=((a%(4*q))+4*q)%(4*q),k=Math.round(x/q)%4,d=x-Math.round(x/q)*q,band=.16,out=[[k,1]];
+  if(Math.abs(d)>q/2-band){const n=(k+(d>0?1:3))%4,w=(Math.abs(d)-(q/2-band))/(2*band);out[0][1]=1-w*.5;out.push([n,w*.5])}return{list:out,w:.9+.1*Math.abs(Math.cos(2*x))}}
+function drawCapyDance(g,LK,EQ,t,D){const S=CAPYFUR[LK.fur||'braun']||CAPYFUR.braun,off=D.off||(()=>0);
+  if(D.ang!=null){const V=dcViews(D.ang);g.save();g.scale(V.w,1);for(const[k,al]of V.list){g.save();g.globalAlpha*=al;if(k===3)g.scale(-1,1);dcView(g,k===3?1:k,LK,EQ,t,D,off,S);g.restore()}g.restore();
+    if(D.wu>0&&D.wu<1){g.save();g.globalAlpha=Math.sin(D.wu*Math.PI)*.7;g.strokeStyle='#ffffff';g.lineWidth=1;g.lineCap='round';for(const sd of[-1,1])for(let i=0;i<3;i++){const r=16+i*2.5,a0=(sd>0?-.9:Math.PI-.3)+D.wu*.6*sd;g.beginPath();g.arc(0,-15,r,Math.min(a0,a0+.9),Math.max(a0,a0+.9));g.stroke()}g.restore()}return}
+  dcView(g,D.back?2:0,LK,EQ,t,D,off,S)}
+
+/* ---------- Ablauf: d = Sekunden seit Tanzbeginn ---------- */
+function danceAt(o,d,s){const T=DANCE,e=(a,b)=>dcSS(0,1,Math.min((d-a)*2.5,(b-d)*2.5));let a=0;const h0=a,h1=a+=T.hula,t1=a+=T.turn,w1=a+=T.wig,b1=a+=T.back;const D={};o.AP={dance:D};
+  if(d<h1){const k=d-h0,sn=Math.sin(k*T.hulaF*TAU)*e(h0,h1);D.off=dcHula(sn,T.hulaA);D.sw=Math.sin(k*T.hulaF*TAU);D.paw=dcSS(0,.45,k)*dcSS(0,.45,h1-d)}
+  else if(d<t1){const u=dcSS(0,1,(d-h1)/T.turn);D.ang=u*Math.PI;D.wu=u;o.my=-Math.sin(u*Math.PI)*4*s}
+  else if(d<w1){D.back=1;const sn=Math.sin((d-t1)*T.wigF*TAU)*e(t1,w1);D.off=dcWig(sn,T.wigA)}
+  else if(d<b1){const u=dcSS(0,1,(d-w1)/T.back);D.ang=Math.PI+u*Math.PI;D.wu=u;o.my=-Math.sin(u*Math.PI)*4*s}
+  else{const k=d-b1;D.paw=dcSS(0,.3,k);D.wa=-.25*D.paw;o.my=-Math.abs(Math.sin(k*5))*2*s*Math.max(0,1-k)}}
+/* Musiknoten beim Hüftschwung, Sternenkranz zur Schlusspose */
+function danceFx(g,W,H,s,MX,base,t){const d=t-DANCE.at,T=DANCE;if(d<0)return;const w0=T.hula+T.turn,p0=w0+T.wig+T.back;
+  for(let i=0;i<7;i++){const t0=w0+i*.25,u=(d-t0)/1.3;if(u<0||u>1)continue;const x=MX+(i%2?1:-1)*(10+i*1.6)*s+Math.sin(u*6+i)*2*s,y=base-18*s-u*22*s;g.globalAlpha=Math.sin(u*Math.PI);
+    g.fillStyle=['#ffe27a','#ff9ad0','#9fd8ff'][i%3];g.strokeStyle='rgba(59,36,18,.85)';g.lineWidth=Math.max(1.4,s*.6);g.font=`900 ${Math.round(9*s)}px "Alegreya Sans",sans-serif`;g.textAlign='center';const ch=i%3===1?'♫':'♪';g.strokeText(ch,x,y);g.fillText(ch,x,y)}
+  g.globalAlpha=1;g.textAlign='start';
+  if(d>p0&&d<p0+1){const u=d-p0;for(let i=0;i<10;i++){const a=i/10*TAU,r=(17+u*10)*s;g.globalAlpha=1-u;starP(g,MX+Math.cos(a)*r,base-15*s+Math.sin(a)*r*.75,1.7*s,i%2?'#ffe27a':'#fff6c8')}g.globalAlpha=1}}
+/* Kleine Melodie: Hula sanft, Hüftschwung mit Bass, Fanfare zur Pose */
+function danceTune(){const b=.26,at=DANCE.at,N=(f,i,d,ty,v)=>tone(f,d||b*.9,ty||'triangle',v||.06,0,at+i*b);
+  [392,523,659,523,392,523,659,784,659,523].forEach((f,i)=>N(f,i));tone(420,.3,'sine',.04,980,at+DANCE.hula);
+  const w=(DANCE.hula+DANCE.turn)/b;for(let i=0;i<7;i++){N(i%2?196:131,w+i,.16,'triangle',.08);if(i%2===0)tone(330,.12,'sine',.035,220,at+(w+i)*b+.1)}
+  const p=(DANCE.hula+DANCE.turn+DANCE.wig+DANCE.back)/b;tone(980,.3,'sine',.04,420,at+(p-2)*b);[523,659,784,1047].forEach((f,i)=>N(f,p+i,.18));[523,659,784,1047].forEach(f=>tone(f,.7,'triangle',.045,0,at+(p+4)*b))}
 /* ---------- Sicherung als Datei: alle Capys in eine Datei speichern und wieder zurückholen (zweite Sicherung neben der Cloud).
    Im Artifact geht das Herunterladen nur über die Fähigkeit „downloads“, in der Datei direkt über einen normalen Download-Link. ---------- */
 const BKAPP='sir-capy-sicherung';let BKDL=null,BKIN=null;
