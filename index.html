@@ -72,6 +72,8 @@ body>.fly{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -1
 .spk.speaking{background:var(--gold);color:#3a2a08}.spk.speaking .w1{animation:wv .9s infinite}.spk.speaking .w2{animation:wv .9s .3s infinite}
 @keyframes wv{0%,100%{opacity:.25}50%{opacity:1}}
 .card .cHead.hs h2{margin-right:100px}
+/* Fenster ohne ×: Lautsprecher in die Ecke (Sebastian 26.12.) */
+.cHead.nx .spk{right:10px}.card .cHead.hs.nx h2{margin-right:50px}
 .card p.speaking,.card h2.speaking,.card h3.speaking,.card .tx.speaking,.card .speaking:not(.spk),#kMsg.speaking,#kEndC .speaking{background:rgba(255,226,122,.45);border-radius:8px;box-shadow:0 0 0 4px rgba(255,226,122,.45)}
 #toast.speaking{background:#fff1b8}
 .set select{font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid var(--holz);background:#fffaf0;max-width:100%}
@@ -761,6 +763,20 @@ body.app [data-a=fullscreen]{display:none}
 .qmk.q1::before{content:'!'}.qmk.q2::before{content:'?'}
 .qmk.qd{width:1.9em;height:1.25em;border-radius:.65em;background:#fff;border-color:#8a7a5a;color:#6a5a3a;font-size:14px;letter-spacing:1px}.qmk.qd::before{content:'…';transform:translateY(-.22em)}
 .qpic.qp-schwarm{background:#2e3b2a;border-color:#56683f}.qpic.qp-schwarm.on{background:#24331f;border-color:#d8b44a}
+
+/* Capy löschen (Sebastian 26.12.) */
+.card.delDlg{text-align:center}.delDlg .cHead h2{color:#a8281a}.delDlg p{font-size:18px}
+.delAv{position:relative;width:150px;height:150px;margin:0 auto 4px}.delAv canvas{position:absolute;inset:0;filter:grayscale(.6) brightness(.95);opacity:.85}.delAv svg{position:absolute;inset:0}
+.delRow{display:flex;justify-content:center;margin-top:14px}
+.btn.keep{background:linear-gradient(#7fcf5a,#3f9a33);color:#fff;border-color:#2c6a22;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #2c6a22;font-size:19px;min-height:58px;padding:10px 26px;display:inline-flex;align-items:center;gap:8px;min-width:220px;justify-content:center}
+.delDlg .btn svg.bi{width:26px;height:26px}
+.btn.delHold{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-width:220px;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn.delHold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,230,150,.55);box-shadow:3px 0 0 #fff3b0;pointer-events:none}
+.btn.delHold>svg,.btn.delHold>span:not(.fill){position:relative;pointer-events:none}
+.btn.delHold.on{transform:translateY(2px);box-shadow:0 1px 0 var(--rot2)}
+.btn.delHold.nudge{animation:delNudge .4s}
+@keyframes delNudge{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.delDlg .delHint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:15px;color:#7a2a1a;font-weight:800}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1839,7 +1855,7 @@ function snd(k){try{SND[k]&&SND[k]()}catch(e){}}
 /* ---------- Fenster ---------- */
 const ov=$('ov'),card=$('card');let onClose=null;
 function panelOpen(){return ov.classList.contains('on')}
-function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
+function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');card.classList.remove('delDlg');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+(xb?'':' nx')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
 /* Vorlesen in allen Fenstern (Sebastian 26.12.): Antippen geht immer, der Lautsprecher oben erscheint, sobald ein Fenster richtigen Text hat. */
 function panelHasText(html){const b=html.replace(/^\s*<h2[^>]*>[\s\S]*?<\/h2>/,'');return/<p[\s>]|class="[^"]*\bq\b/.test(b)}
 function stopWalkSoft(){if(PL.seg){PL.path=[];PL.act=null}}
@@ -7283,7 +7299,20 @@ function titleCard(){migrateOld();const slots=slotsGet().sort((a,b)=>b.t-a.t);
   const rd=()=>{for(const cv2 of card.querySelectorAll('.sAva')){const g2=cv2.getContext('2d');g2.clearRect(0,0,cv2.width,cv2.height);drawMouse(g2,37,118,3.1,1,0,false,null,slots[+cv2.dataset.si])}};rd();CAPYCB.clear();CAPYCB.add(rd)}
 ACT.play=d=>{const s=loadSave(d.id);if(!s){toast('Dieser Spielstand ist leider kaputt.');return}ov.classList.remove('on');document.body.classList.remove('pan','ttl');SLOT=d.id;SAVEREV=revNow(d.id);STALE=false;s.P.fur=s.P.fur||'braun';s.P.cloak=s.P.cloak||'rot';G.P=s.P;OFFERS=[];G.L=makeLevel(s.idx,s.lv);reveal0();
   if(s.at!=='world'){const mk=G.L.markers.find(m=>m.id===s.at)||treeMkId(s.at);if(mk){enterSub(mk,{c:s.c,r:s.r});return}}enterWorld(s.c,s.r);toast('Willkommen zurück, '+G.P.nm+'!')};
-ACT.delSlot=d=>{const x=slotsGet().find(y=>y.id===d.id);if(!x)return;panel(`<h2>${esc(x.nm)} löschen?</h2><p>Der Spielstand dieses Capys ist danach weg. Das lässt sich nicht rückgängig machen.</p><div class="row"><button class="btn p" data-a="delYes" data-id="${esc(d.id)}">Ja, löschen</button><button class="btn" data-a="toTitle">Nein, behalten</button></div>`,false,null,true)};
+/* Capy löschen (Sebastian 26.12.): durchgestrichenes Capy, grüner Behalten-Knopf, Löschen nur nach 3 Sekunden Festhalten. */
+const DELHOLD=3000,DELHEART='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20Z" fill="#fff" stroke="#2c6a22" stroke-width="1.6"/></svg>',DELTRASH='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+ACT.delSlot=d=>{const x=slotsGet().find(y=>y.id===d.id);if(!x)return;
+  panel(`<h2>${esc(x.nm)} löschen?</h2><div class="delAv"><canvas width="150" height="150"></canvas><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#d63a26" stroke-width="10"/><path d="M28 122 L122 28" stroke="#d63a26" stroke-width="10" stroke-linecap="round"/></svg></div><p>Dann ist ${esc(x.nm)} <b>für immer weg</b>, mit allem, was es gesammelt hat. Das kann man nicht zurückholen.</p><div class="delRow"><button class="btn keep" data-a="toTitle">${DELHEART} Behalten</button></div><div class="delRow"><button class="btn p delHold" data-id="${esc(x.id)}"><span class="fill"></span>${DELTRASH}<span>Gedrückt halten</span></button></div><p class="delHint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Zum Löschen 3 Sekunden festhalten</p>`,false,null,true);
+  card.classList.add('delDlg');
+  const rd=()=>{const cv=card.querySelector('.delAv canvas');if(!cv)return;const g=cv.getContext('2d'),w=cv.width;g.clearRect(0,0,w,w);drawMouse(g,w*.47,w*.86,w/44,1,0,false,null,x)};rd();CAPYCB.clear();CAPYCB.add(rd);
+  delHoldArm(card.querySelector('.delHold'),()=>ACT.delYes({id:x.id}))};
+function delHoldArm(b,done){if(!b)return;const f=b.querySelector('.fill');let t0=0,raf=0;
+  const stop=()=>{if(!t0)return;t0=0;cancelAnimationFrame(raf);f.style.transition='width .25s';f.style.width='0';b.classList.remove('on')};
+  const step=()=>{if(!t0)return;const k=Math.min(1,(performance.now()-t0)/DELHOLD);f.style.width=(k*100)+'%';if(k>=1){t0=0;b.classList.remove('on');snd('bad');done();return}raf=requestAnimationFrame(step)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}t0=performance.now();f.style.transition='none';b.classList.add('on');snd('click');step()});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,stop);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!t0){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}})}
 ACT.delYes=d=>{slotsPut(slotsGet().filter(y=>y.id!==d.id));if(CLOUD.db){CLOUD.q.delete(d.id);delete CLOUD.have[d.id];cloudCol().doc(d.id).delete().catch(()=>{})}try{localStorage.removeItem(SAVEK(d.id));localStorage.removeItem(REVK(d.id))}catch(e){}if(SLOT===d.id)SLOT=null;titleCard()};
 ACT.fullscreen=(d,el)=>{const de=document.documentElement,on=!!(document.fullscreenElement||document.webkitFullscreenElement);try{if(on){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(!rq||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))throw 0;const pr=rq.call(de,{navigationUI:'hide'});if(pr&&pr.catch)pr.catch(()=>toast(FSNO))}}catch(e){toast(FSNO)}};
 const FSNO='Vollbild geht hier leider nicht. Öffne das Spiel direkt in Chrome, dann klappt es.';
