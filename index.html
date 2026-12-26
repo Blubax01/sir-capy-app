@@ -1436,7 +1436,11 @@ function enemyPhase(after){restTick();lightTick();frostTick();dkTick();moorTick(
       if(f.alert&&PL.imm<=0){const p=astar(m,f.c,f.r,PL.c,PL.r,(c,r)=>blockT(c,r)?Infinity:1,true,700);if(p&&p.length>1)path=p.slice(0,-1).slice(0,foeLauf(F))}
       else if(Math.random()<.5){const nb=nbs(f.c,f.r).filter(([a,b])=>!blockT(a,b)&&hd(a,b,f.hc,f.hr)<=3&&!(a===PL.c&&b===PL.r));if(nb.length)path=[pick(nb)]}}
     const end=path.length?path[path.length-1]:[f.c,f.r];resv.add(key(end[0],end[1]));if(path.length)moves.push({f,path})}
-  EP={moves,step:0,t:1,after,n:moves.reduce((a,x)=>Math.max(a,x.path.length),0)};if(!EP.n)finishEP()}
+  /* Flüssig laufen (Sebastian 26.12.): Gegner, die man gerade nicht sieht, ziehen sofort ohne Bild. Nur wenn sich ein sichtbarer Gegner bewegt, wartet das Capy. */
+  const shown=[];for(const mv of moves){if([[mv.f.c,mv.f.r],...mv.path].some(([c,r])=>foeShown(c,r))){shown.push(mv);continue}const f=mv.f,e=mv.path[mv.path.length-1],a=m.top(f.c,f.r),b=m.top(e[0],e[1]);if(b[0]!==a[0])f.face=b[0]>a[0]?1:-1;f.c=e[0];f.r=e[1]}
+  EP={moves:shown,step:0,t:1,after,n:shown.reduce((a,x)=>Math.max(a,x.path.length),0)};if(!EP.n)finishEP()}
+/* Sieht man dieses Feld gerade? Aufgedeckt, beleuchtet und auf dem Bildschirm (mit Rand, weil die Kamera mitläuft). */
+function foeShown(c,r){const m=G.map;if(!m.fog[r*m.w+c]||!litAt(c,r))return false;const z=CAM.z||1,p=m.top(c,r),mg=160/z+60,hw=VW/2/z,hh=VH/2/z;return Math.abs(p[0]-CAM.x)<=hw+mg&&Math.abs(p[1]-CAM.y)<=hh+mg}
 function updateEP(dt){if(!EP)return;EP.t+=dt;if(EP.t<.2)return;EP.t=0;if(EP.step>=EP.n){finishEP();return}
   for(const mv of EP.moves){const p=mv.path[EP.step];if(p){const f=mv.f;if(f.mv){f.c=f.mv.tc;f.r=f.mv.tr}stepFoe(f,p[0],p[1],.19)}}EP.step++}
 function finishEP(){const e=EP;EP=null;if(!e)return;for(const mv of e.moves){const f=mv.f;if(f.mv){f.c=f.mv.tc;f.r=f.mv.tr;f.mv=null}}
