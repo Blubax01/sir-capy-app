@@ -3356,7 +3356,7 @@ function intentText(){const F=K.F,p=K.next,b=F.bon||0;if(!p||K.frozen)return nul
     else r={atk:1,t:(m.pierce?(F.moves==='salamander'?'Funken':'Säure'):m.wing?'Flügelschlag':m.hold?'Umschlingen':(m.multi?'2× ':'')+'Angriff')+' · '+lo+'–'+hi+(m.pierce?' durch Rüstung':'')+(m.gift?' · Gift':'')}}
   if(r.atk&&F.wut&&K.hp<K.max/2)r.t+=' · wütend 2×';return r}
 function foeTurn(){if(!K||K.end)return;if(K.hp<=0){K.busy=true;updK();setTimeout(victory,250);return}const F=K.F,P=G.P;K.turn++;if(K.buf>0)K.buf--;if(K.held>0)K.held--;let msg='',warn=false,calm=false;if(K.storm>0){K.storm--;calm=!K.storm}
-  if(K.frozen){K.frozen=false;K.wasFrz=K.turn;msg=nm(F)+(K.dizzy?' ist ganz schwindelig und kann nichts tun.':K.rootH?' wird von der Wurzel festgehalten und kann sich nicht bewegen.':K.hornT?' zerrt an seinem Horn, aber es steckt im Boden fest.':' ist eingefroren und kann nichts tun.');K.dizzy=0;K.rootH=0}
+  if(K.frozen){const more=(K.frzN||0)>1;K.frzN=more?K.frzN-1:0;K.frozen=more;K.wasFrz=K.turn;msg=more?nm(F)+' ist eingefroren und kann nichts tun. Jetzt bist du dran, schlag zu!':nm(F)+(K.dizzy?' ist ganz schwindelig und kann nichts tun.':K.rootH?' wird von der Wurzel festgehalten und kann sich nicht bewegen.':K.hornT?' zerrt an seinem Horn, aber es steckt im Boden fest.':' ist eingefroren und kann nichts tun.');if(!more&&K.frzS){K.frzS=0;msg+=' Jetzt schmilzt das Eis.'}K.dizzy=0;K.rootH=0}
   else if(F.frisst&&!K.fed&&K.hp<K.max*.3){K.fed=true;const h=Math.round(K.max*.25);K.hp+=h;kPop('foe','+'+h,'#8fe07a');msg=nm(F)+(F.frissT||' schnappt sich eine Fliege und frisst sie.')+' +'+h+' TP!'}
   else if(K.next&&K.next.blase){K.dick=1;K.tele=true;K.teleN=false;warn=true;kE('warn','Deckung!','#3f7fb0');snd('alarm');msg=nm(F)+' bläst sich zu einer dicken Eiskugel auf! Jetzt prallen Schläge ab. Gleich rollt sie los – geh in Deckung!'}
   else if(K.next&&K.next.eisnetz){const kl=!!F.klebnetz,nz=kl?'Netz':'Eisnetz';if(P.lit&&MELT[P.lit.k]){kE('schutz',kl?'':'zisch!','#3f7fb0');msg=nm(F)+' schießt ein '+nz+' nach dir – doch deine '+LIGHT[P.lit.k].nm+(kl?' brennt es sofort weg!':' schmilzt es sofort!')}else{K.stuck=1;warn=true;kE('warn',kl?'Netz':'Eisnetz',kl?'#8a6a44':'#3f7fb0');snd('bad');msg=nm(F)+' spinnt dich in ein '+(kl?'klebriges Netz':'Eisnetz')+' ein! Diesmal kannst du nicht zuschlagen. Geh in Deckung!'}}
@@ -4326,7 +4326,7 @@ function bergDraw(g,fx,base,fsz,mx,my,s){if(!K)return;const now=performance.now(
 function bergFinale(){SPKNEXT=true;panel(`<h2>Die Glocke läutet!</h2><p>Von ganz oben hörst du die Frühlingsglocke läuten. Unten im Tal schmilzt der Schnee.</p><p>Doch der Frühling kommt nicht richtig an. Im Süden türmt sich eine <b>schwarze Gewitterwand</b> auf, Blitze zucken, und alle Blumen bleiben grau. Raureif ist zu seinem Vetter geflohen, dem <b>Blitzdrachen Zackenschweif</b>.</p><p>Neben dem Glockenturm schimmert ein Tor. Es führt ins <b>Regenmoor</b>.</p><div class="row"><button class="btn p" data-a="close">Los geht's!</button></div>`);ttsAuto()}
 /* ---------- Zauber (17.12., Idee von Sebastian) ----------
    Nur die großen Endgegner (die Drachen) lassen eine Zauberschriftrolle fallen: Glutzahn den Feuerball, Raureif den Frostzauber.
-   Der Frostzauber (Sebastian, 17.12.) macht weniger Schaden, friert den Gegner aber ein: Er muss eine Runde aussetzen (K.frozen).
+   Der Frostzauber (Sebastian, 17.12.) macht weniger Schaden, friert den Gegner aber ein (K.frozen): Er setzt zwei Züge aus (SPFRZ), also auch den nach deinem nächsten Schlag.
    Die Frühlingssonne ist fertig, wird aber noch von keinem Endgegner vergeben (für ein späteres Level).
    Weitere Zauber für neue Level sind schon vorgesehen (SPELLS_SPAETER), werden aber noch nicht vergeben.
    Gelernte Zauber: P.spells, ausgewählt: P.spell (im Rucksack wählbar). Abklingzeit P.spCd in Kampfrunden (SPCD), sie zählt über Kämpfe hinweg.
@@ -4337,7 +4337,7 @@ function bergFinale(){SPKNEXT=true;panel(`<h2>Die Glocke läutet!</h2><p>Von gan
 const SPELLS={
   feuer:{n:'Feuerball',boss:'glutzahn',col:'#ff7a2a',d:'Ein riesiger Feuerball. Macht viel Schaden, geht durch jeden Schutz, schmilzt Eis und wirkt gegen Frost-Gegner besonders gut.',
     svg:'<path d="M14 6.5C10 6 6 4.5 1.5 4.5c2 2 4 3.4 5 5.3C4.5 10.5 2.6 11.2.8 12.4c2.4.6 4.4 1.6 6 3.2-1.4 1.4-3 3.2-4.3 5.6 4-1.6 8-2.4 11.5-1.8z" fill="#ff9a3a" stroke="#a83a10" stroke-width="1" stroke-linejoin="round"/><circle cx="15.5" cy="13" r="6.8" fill="#ff7a2a" stroke="#7a2a08" stroke-width="1.3"/><circle cx="16.4" cy="12.4" r="3.8" fill="#ffd447"/><circle cx="17.4" cy="11.2" r="1.5" fill="#fff6c8"/>'},
-  frost:{n:'Frostzauber',boss:'raureif',col:'#7fd0ff',d:'Ein eisiger Wirbel. Macht nur wenig Schaden, aber der Gegner friert ein und muss eine Runde aussetzen.',
+  frost:{n:'Frostzauber',boss:'raureif',col:'#7fd0ff',d:'Ein eisiger Wirbel. Macht nur wenig Schaden, aber der Gegner friert ein: Er kann nicht angreifen, und du darfst danach noch einmal in Ruhe zuschlagen.',
     svg:'<circle cx="12" cy="12" r="10.5" fill="#d8f1ff" stroke="#3f7fb0" stroke-width="1.3"/><g stroke="#2f6fa8" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 4v16M5.1 8l13.8 8M5.1 16l13.8-8"/><path d="M9.8 5.6 12 7.6l2.2-2M9.8 18.4l2.2-2 2.2 2M5.4 10.6l2.9-.6-.9-2.9M18.6 13.4l-2.9.6.9 2.9M5.4 13.4l2.9.6-.9 2.9M18.6 10.6l-2.9-.6.9-2.9" stroke-width="1.4"/></g><circle cx="12" cy="12" r="1.9" fill="#fff" stroke="#2f6fa8" stroke-width="1"/>'},
   sonne:{n:'Frühlingssonne',boss:null,col:'#ffd447',d:'Ein warmer Sonnenstrahl vom Himmel. Macht viel Schaden, geht durch jeden Schutz, schmilzt Eis und wirkt gegen Frost-Gegner besonders gut.',
     svg:'<g stroke="#e8a020" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.6" fill="#ffd447" stroke="#b07a10" stroke-width="1.3"/><circle cx="12" cy="12" r="3.2" fill="#ffe98a"/>'}};
@@ -4368,6 +4368,8 @@ const SPBTN=(()=>{const b=document.createElement('button');b.className='kb zaube
 function spUpd(){const P=G.P,b=SPBTN;spInit();const on=!!(K&&P.spell&&P.spells.length);b.style.display=on?'':'none';if(!on)return;
   if(b.dataset.s!==P.spell){b.dataset.s=P.spell;b.innerHTML=spIcon(P.spell,40)}const f=1-Math.min(1,P.spCd/SPCD);b.style.setProperty('--f',f);b.classList.toggle('full',P.spCd<=0);
   b.disabled=!!(K.busy||K.end||P.spCd>0||K.stuck||K.lift||K.fin)}
+/* Frostzauber (Kinder, 26.12.): Der Gegner setzt nicht nur den Zug direkt nach dem Zauber aus, sondern auch den nach deinem nächsten Schlag. Vorher taute er sofort wieder auf und schlug nach deinem nächsten Angriff zurück. */
+const SPFRZ=2;
 function spTurn(){const P=G.P;if(P.spCd>0){P.spCd--;if(!P.spCd)return' Dein Zauber ist wieder bereit!'}return''}
 
 /* Geschicklichkeitstest: Zauberfunken fangen */
@@ -4385,7 +4387,7 @@ function spCast(hits){const P=G.P,T=SPT;SPT=null;if(T)T.o.remove();if(!K||K.end)
   const fr=k==='frost';let n=Math.round((dice(2,st.die)+st.bon)*(fr?.3+.2*hits:.5+.35*hits));const eff=F.frost&&(k==='feuer'||k==='sonne');if(eff)n=Math.round(n*1.5);n=Math.max(1,n);
   P.spCd=SPCD;K.spFx={k,t0:performance.now(),hits};snd(hits>=4?'crit':'hit');[523,659,784,1046].slice(0,1+Math.min(3,hits)).forEach((f,i)=>tone(f,.25,'triangle',.05,0,i*.08));
   setTimeout(()=>{if(!K||K.end)return;K.hp-=n;K.foeFlash=1;K.shake=.5;K.qk=.5;K.qkA=14;kPop('foe','−'+n,'#ffd447','perf');let msg=(hits>=5?'Alle Funken gefangen! ':hits>=3?'Gut gezielt! ':'')+S.n+'! '+n+' Schaden.';
-    if(fr){K.frozen=true;K.frzT=TT;msg+=' '+nm(F)+' ist eingefroren und muss eine Runde aussetzen!'}
+    if(fr){K.frozen=true;K.frzN=SPFRZ;K.frzS=1;K.frzT=TT;msg+=' '+nm(F)+' ist eingefroren!'}
     if(eff)msg+=' '+(k==='feuer'?'Feuer':'Die Sonne')+' wirkt besonders gut gegen Eis!';if(K.eis>0&&(k==='feuer'||k==='sonne')&&!F.stein){K.eis--;msg+=' Ein Stück Eispanzer schmilzt.'}
     kE('krit','−'+n,'#b4402b');kMsg(msg);updK();if(K.hp<=0){setTimeout(victory,600);return}foeTurnSoon(1300)},k==='sonne'?650:fr?600:560)}
 
