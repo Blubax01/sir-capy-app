@@ -1926,7 +1926,9 @@ ACT.speak=(d,b)=>speak(textOf(card),b);
 function ttsAuto(){if(SET.ttsAuto)setTimeout(()=>{const b=card.querySelector('.spk');if(b&&ov.classList.contains('on'))speak(textOf(card),b)},350)}
 /* Antippen von Texten liest sie vor */
 const SPKSEL='p,h2,h3,.q,.item .tx';
-card.addEventListener('click',e=>{if(!card.classList.contains('spkOn'))return;const zs=e.target.closest('[data-say]');if(zs&&card.contains(zs)){speak(zs.dataset.say,zs);return}if(card.querySelector('.rd')&&!e.target.closest('.rd'))return;if(e.target.closest('[data-a],button,input,select,a,label,.bagR,.eqSlot,canvas'))return;const el=e.target.closest(SPKSEL)||spkBlock(e.target);if(!el||!card.contains(el))return;speak(textOf(wrapOne(el)),el)});
+/* Zeichen an Gegenständen: Erklärung vorlesen, nicht die Zeile auswählen (läuft vor dem Klick der Knöpfe) */
+card.addEventListener('click',e=>{const zs=e.target.closest('[data-say]');if(!zs||!card.contains(zs))return;e.stopPropagation();speak(zs.dataset.say,zs)},true);
+card.addEventListener('click',e=>{if(!card.classList.contains('spkOn'))return;if(card.querySelector('.rd')&&!e.target.closest('.rd'))return;if(e.target.closest('[data-a],button,input,select,a,label,.bagR,.eqSlot,canvas'))return;const el=e.target.closest(SPKSEL)||spkBlock(e.target);if(!el||!card.contains(el))return;speak(textOf(wrapOne(el)),el)});
 /* Text außerhalb von Absätzen (Pippos Ansagen, Hinweise, Listen …): das nächste Element mit genug Text */
 function spkBlock(t){for(let el=t;el&&el!==card;el=el.parentElement){const s=(el.innerText||el.textContent||'').trim();if(s.length>=12)return el.closest('.cHead')?null:el}return null}
 function wrapAll(list){const d=document.createElement('div');list.forEach(e=>d.appendChild(e.cloneNode(true)));return d}
@@ -2054,9 +2056,11 @@ function zStufe(k,v){const a=Math.abs(v),t=ZST[k]||[1,2];return a<=t[0]?1:a<=t[1
 function zPfeile(n,neg){return`<span class="arw ${neg?'dn':'up'}">${(neg?'▼':'▲').repeat(n)}</span>`}
 function zSay(t){return` data-say="${esc(t)}"`}
 /* Prozent-Wert als Pfeile */
-const ZTX={aus:['Feder: Gegner verfehlen dich öfter.','Feder: Gegner treffen dich öfter, weil du nicht so flink bist.'],krit:['Knall: öfter ein Volltreffer mit doppeltem Schaden.','Knall: seltener ein Volltreffer.'],kerne:['Kern: mehr Kerne nach jedem Kampf.','Kern: weniger Kerne.']};
+const ZTX={aus:[w=>'Feder: Gegner verfehlen dich '+w+'öfter.',w=>'Feder: Gegner treffen dich '+w+'öfter, weil du nicht so flink bist.'],
+  krit:[w=>'Knall: '+w+'öfter ein Volltreffer mit doppeltem Schaden.',w=>'Knall: '+w+'seltener ein Volltreffer.'],
+  kerne:[w=>'Kern: '+w+'mehr Kerne nach jedem Kampf.',w=>'Kern: '+w+'weniger Kerne.']};
 const ZSTW=['','ein bisschen ','viel ','sehr viel '];
-function pchip(k,v){if(!v)return'';const neg=v<0,n=zStufe(k,v),t=ZTX[k][neg?1:0];return`<span class="chip zc"${zSay(t.replace(': ',': '+(neg?'':ZSTW[n])))}>${ico(k,17)}${zPfeile(n,neg)}</span>`}
+function pchip(k,v){if(!v)return'';const neg=v<0,n=zStufe(k,v);return`<span class="chip zc"${zSay(ZTX[k][neg?1:0](ZSTW[n]))}>${ico(k,17)}${zPfeile(n,neg)}</span>`}
 /* Zahl-Wert mit Erklärung */
 function nchip(k,t,say){return`<span class="chip zc"${zSay(say)}>${ico(k,17)}<b>${t}</b></span>`}
 function ichip(svg,say,cls){return`<span class="chip zc only${cls?' '+cls:''}"${zSay(say)}>${svg}</span>`}
