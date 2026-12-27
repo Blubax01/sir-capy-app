@@ -257,6 +257,7 @@ svg.ico{fill:none!important;stroke:#2a1a10!important;stroke-width:2!important;ov
       <canvas id="mini" class="pc" width="300" height="208"></canvas>
       <button class="goal pc" id="goal" aria-label="Ziele auf dieser Karte"></button>
       <button class="rb qbL" id="bQuestL" aria-label="Aufgabenbuch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5v14c3.8-.6 7 0 9.5 1.5 2.5-1.5 5.7-2.1 9.5-1.5v-14" fill="#8a5a2e" stroke="#2a1a10" stroke-width="1.3"/><path d="M12 6.5C10 5 7 4.5 3.8 5v13c3.2-.4 6.2.1 8.2 1.5 2-1.4 5-1.9 8.2-1.5V5C17 4.5 14 5 12 6.5z" fill="#fffaf0" stroke="#2a1a10" stroke-width="1.2"/><path d="M12 6.5v13" stroke="#2a1a10" stroke-width="1.1"/><path d="M5.8 8.5c1.7-.1 3.2.1 4.4.6M5.8 11.5c1.7-.1 3.2.1 4.4.6M13.8 9.1c1.2-.5 2.7-.7 4.4-.6M13.8 12.1c1.2-.5 2.7-.7 4.4-.6" stroke="#b9a37a" stroke-width="1"/></svg><i class="dot" id="dQuestL"></i></button>
+      <button class="rb qbL krautL" id="bKrautL" aria-label="Heilkraut essen"><i class="lcnt" id="kCntL">0</i></button>
       <button class="rb qbL lightL" id="bLightL" aria-label="Licht anzünden"></button>
       <button class="rb qbL fireL" id="bWaitL" aria-label="Rasten"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 18.3l16.2-4.4.9 2.7-16.2 4.4z" fill="#8a5a2e" stroke="#2a1a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.4 18.3L4.2 13.9l-.9 2.7 16.2 4.4z" fill="#a8743e" stroke="#2a1a10" stroke-width="1.2" stroke-linejoin="round"/><g class="flm"><path d="M12 2.4c1.1 2.7 4.8 4.7 4.8 8.8 0 2.9-2.1 4.8-4.8 4.8s-4.8-1.9-4.8-4.8c0-2.1 1-3.3 2.1-4.3.2 1.4.9 2.3 1.8 2.7-.5-2.7.3-4.8.9-7.2z" fill="#f08a24" stroke="#2a1a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6c.6 1.6 2.5 2.7 2.5 4.7 0 1.5-1.1 2.5-2.5 2.5s-2.5-1-2.5-2.5c0-1.7 1.7-2.7 2.5-4.7z" fill="#ffd447"/></g></svg></button>
 
@@ -834,6 +835,15 @@ body.app [data-a=fullscreen]{display:none}
 .lvBadge{position:absolute;right:-7px;bottom:-5px;min-width:34px;height:34px;padding:0 4px;box-sizing:border-box;border-radius:17px;background:radial-gradient(circle at 35% 30%,#ffe88a,#d89a18);border:3px solid #6b3e06;display:grid;place-items:center;font:900 18px/1 "Alegreya Sans",sans-serif;font-style:normal;color:#4a2a06;box-shadow:0 2px 3px rgba(0,0,0,.4);pointer-events:none}
 @media(max-width:620px){.lvBadge{min-width:28px;height:28px;border-radius:14px;font-size:15px;border-width:2.5px;right:-6px;bottom:-4px}}
 
+/* Heilkraut als eigener Knopf unter dem Lagerfeuer (Sebastian 27.12.); oben in der Anzeige nur noch Kerne und Eisenspäne */
+#rHs{display:none!important}
+.res{flex-wrap:nowrap}
+.krautL{overflow:visible;border-color:#3f7a2a!important;background:radial-gradient(circle at 50% 40%,#f2ffe0,#a9d98a)!important}
+.krautL svg.ico{width:34px;height:34px}
+.krautL .lcnt{position:absolute;right:-4px;bottom:-4px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#2c5a1f;color:#fff;font:800 13px/19px "Alegreya Sans",sans-serif;font-style:normal;border:1.5px solid #fff;text-align:center}
+.krautL.need{animation:krautGlow 1.3s ease-in-out infinite}
+@keyframes krautGlow{50%{box-shadow:0 3px 0 #2c5a1f,0 0 0 6px rgba(120,200,80,.55),0 6px 12px rgba(0,0,0,.35)}}
+.krautL.empty{filter:grayscale(1);opacity:.7}
 /* Charakterbogen und Rucksack auf dem Handy: die Capy-Anzeige oben links ausblenden, damit das Fenster mehr Platz hat (Sebastian 27.12.); auf dem Tablet bleibt sie */
 @media(max-width:700px),(max-height:500px){body.invOpen .hud{display:none!important}}
 </style>
@@ -1851,7 +1861,7 @@ $('mini').addEventListener('click',()=>{snd('click');openMap()});
 
 /* ---------- Anzeigen ---------- */
 function hud(){qBadge();restDraw();{const was=document.body.classList.contains('insub');lightDraw();if(was!==document.body.classList.contains('insub'))requestAnimationFrame(bookPos)}const P=G.P,st=stats();$('hNm').textContent=P.nm;$('hLv').innerHTML=ico('xp',17)+P.lv;$('hTp').style.width=clamp(P.tp/st.tpMax*100,0,100)+'%';$('hTpT').textContent=P.tp+' / '+st.tpMax;
-  $('hXp').style.width=clamp((P.xp-PEND.xp)/need(P.lv)*100,0,100)+'%';$('hXpT').textContent=(P.xp-PEND.xp)+' / '+need(P.lv);$('hLvB').textContent=P.lv;$('rK').textContent=P.kerne-PEND.k;$('rH').textContent=P.kraut-PEND.h;{const fi=document.body.classList.contains('fight'),nd=!fi&&P.kraut>0&&P.tp<st.tpMax*.6;$('rHs').classList.toggle('need',nd);$('rHs').setAttribute('aria-label','Heilkraut essen');if(nd&&!P.tipH&&!document.body.classList.contains('ttl')){P.tipH=1;0}}$('rSp').textContent=P.span-PEND.sp;$('dHeld').classList.toggle('on',P.sp>0);
+  $('hXp').style.width=clamp((P.xp-PEND.xp)/need(P.lv)*100,0,100)+'%';$('hXpT').textContent=(P.xp-PEND.xp)+' / '+need(P.lv);$('hLvB').textContent=P.lv;$('rK').textContent=P.kerne-PEND.k;$('rH').textContent=P.kraut-PEND.h;{const fi=document.body.classList.contains('fight'),nd=!fi&&P.kraut>0&&P.tp<st.tpMax*.6;$('rHs').classList.toggle('need',nd);{const kb=$('bKrautL'),n=P.kraut-PEND.h;if(kb){$('kCntL').textContent=n;kb.classList.toggle('need',nd);kb.classList.toggle('empty',n<=0)}}$('rHs').setAttribute('aria-label','Heilkraut essen');if(nd&&!P.tipH&&!document.body.classList.contains('ttl')){P.tipH=1;0}}$('rSp').textContent=P.span-PEND.sp;$('dHeld').classList.toggle('on',P.sp>0);
   goalUpd();drawAva()}
 /* Kleine Erklärung zu Kernen und Eisenspänen */
 const TIPS={rKs:['Kerne','Kerne sind das Geld der Capys. Du bekommst sie von besiegten Gegnern und aus Truhen. Im Dorf kaufst du damit beim Krämer Heilkräuter und neue Sachen. Auch die Schmiede will Kerne.'],
@@ -1884,7 +1894,7 @@ function goalAva(cv,kind,done){const g=cv.getContext('2d'),F=Object.assign({},FO
 const LOCKG='<svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.2" fill="#e0ac24" stroke="#2a1a10" stroke-width="1.5"/><circle cx="12" cy="15" r="1.6" fill="#2a1a10"/><path d="M12 15.5v2.5" stroke="#2a1a10" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const LOCKSVG='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#6e5639" stroke="#33241a" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#33241a" stroke-width="2.2"/></svg>';
 function goalPos(){const el=$('goal'),w=$('who');if(el&&w)el.style.top=Math.round(w.getBoundingClientRect().bottom+12)+'px';requestAnimationFrame(bookPos)}
-function bookPos(){const el=$('goal'),b=$('bQuestL');if(!el||!b)return;const r=el.getBoundingClientRect(),bw=b.offsetWidth||52;b.style.left=Math.round(r.left+(r.width-bw)/2)+'px';b.style.top=Math.round(r.bottom+14)+'px';const f=$('bWaitL');if(f){f.style.left=b.style.left;f.style.top=Math.round(r.bottom+14+bw+12)+'px'}const li=$('bLightL'),ins=document.body.classList.contains('insub');if(li){li.style.left=b.style.left;li.style.top=Math.round(r.bottom+14+2*(bw+12))+'px'}const z=$('bZen');if(z){z.style.left=b.style.left;z.style.top=Math.round(r.bottom+14+(ins?3:2)*(bw+12))+'px'}}addEventListener('resize',()=>setTimeout(goalPos,50));
+function bookPos(){const el=$('goal'),b=$('bQuestL');if(!el||!b)return;const r=el.getBoundingClientRect(),bw=b.offsetWidth||52;b.style.left=Math.round(r.left+(r.width-bw)/2)+'px';b.style.top=Math.round(r.bottom+14)+'px';const f=$('bWaitL');if(f){f.style.left=b.style.left;f.style.top=Math.round(r.bottom+14+bw+12)+'px'}const kr=$('bKrautL');if(kr){kr.style.left=b.style.left;kr.style.top=Math.round(r.bottom+14+2*(bw+12))+'px'}const li=$('bLightL'),ins=document.body.classList.contains('insub');if(li){li.style.left=b.style.left;li.style.top=Math.round(r.bottom+14+3*(bw+12))+'px'}const z=$('bZen');if(z){z.style.left=b.style.left;z.style.top=Math.round(r.bottom+14+(ins?4:3)*(bw+12))+'px'}}addEventListener('resize',()=>setTimeout(goalPos,50));
 function goalUpd(){const el=$('goal');if(!el||!G.L)return;goalPos();const I=goalInfo(),L=G.L,key=L.idx+'|'+I.minis.map(I.ok).join()+'|'+L.bossDown+'|'+L.siegel;if(key===GOALK)return;const first=!GOALK||GOALK.split('|')[0]!==String(L.idx);GOALK=key;
   const open=I.n>=I.N&&!L.bossDown;
   el.innerHTML=`<span class="gT">${esc(I.t)}</span><span class="gR">${I.minis.map((m,i)=>`<i class="gB ${I.ok(m)?'done':'todo'}"><canvas width="64" height="64" data-k="${m.boss}"></canvas></i>`).join('')}<b class="gA">›</b><i class="gB boss ${L.bossDown?'done':open?'open':'lock'}">${!open&&!L.bossDown?'<em class="gL">'+LOCKG+'</em>':`<canvas width="72" height="72" data-k="${L.D.boss.f}"></canvas>`}</i></span>`;
@@ -1911,7 +1921,7 @@ function fly(kind,x0,y0,target,i,onArrive){const r=target.getBoundingClientRect(
 function flyBurst(kind,amount,x0,y0,target,key){const n=Math.max(1,Math.min(kind==='xp'?8:6,Math.ceil(amount/(kind==='k'?4:kind==='xp'?6:1))));let left=amount;
   for(let i=0;i<n;i++){const part=i===n-1?left:Math.floor(amount/n);left-=part;fly(kind,x0,y0,target,i,()=>{PEND[key]=Math.max(0,PEND[key]-part);hud();bump(target)})}}
 function flushFly(x0,y0){const q={...QUEUE};QUEUE.k=QUEUE.h=QUEUE.xp=QUEUE.sp=0;if(q.sp)flyBurst('sp',q.sp,x0,y0,$('rSps'),'sp');
-  if(q.k)flyBurst('k',q.k,x0,y0,$('rKs'),'k');if(q.h)flyBurst('h',q.h,x0,y0,$('rHs'),'h');if(q.xp)flyBurst('xp',q.xp,x0,y0,$('hXp').parentNode,'xp');
+  if(q.k)flyBurst('k',q.k,x0,y0,$('rKs'),'k');if(q.h)flyBurst('h',q.h,x0,y0,$('bKrautL'),'h');if(q.xp)flyBurst('xp',q.xp,x0,y0,$('hXp').parentNode,'xp');
   setTimeout(()=>{if(PEND.k||PEND.h||PEND.xp||PEND.sp){PEND.k=PEND.h=PEND.xp=PEND.sp=0;hud()}},3500)}
 function drawAva(){const c=$('ava'),g=c.getContext('2d'),k=c.width/108;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,108,108);drawMouse(g,44,134,3.6,1,0,false)}
 function setLoc(n,s,quiet){$('locN').textContent=n;$('locS').textContent=s;if(VW<=620&&!quiet&&!panelOpen())toast(n)}
@@ -2307,8 +2317,11 @@ ACT.drop=(d,el)=>{const r=el&&el.getBoundingClientRect(),it=G.P.bag.splice(+d.i,
     if(k===it.slot||k==='maus'){snd('click');ACT.equip({i})}else if(k==='waffe'||k==='ruest'||k==='talis'){snd('miss');toast('Das passt hier nicht. '+it.n+' gehört in das Feld „'+SLOTN[it.slot]+'“.')}})})();
 
 function eatHerb(){const P=G.P,mx=stats().tpMax;if(!P.kraut){toast('Keine Heilkräuter mehr. Es gibt welche in Truhen und beim Krämer.');return false}if(P.tp>=mx){toast('Du bist schon ganz gesund.');return false}
-  P.kraut--;const h=Math.min(healAmt(),mx-P.tp);P.tp+=h;snd('heal');save();hud();bump($('rHs'));bump($('hTp').parentNode);toast('Mmh, Heilkraut! +'+h+' TP');return true}
+  P.kraut--;const h=Math.min(healAmt(),mx-P.tp);P.tp+=h;snd('heal');save();hud();bump($('bKrautL'));bump($('hTp').parentNode);toast('Mmh, Heilkraut! +'+h+' TP');return true}
 ACT.useKraut=()=>{if(eatHerb())again(invAgain)};
+/* Heilkraut-Knopf bei Lagerfeuer und Licht (Sebastian 27.12.), vorher oben in der Capy-Anzeige */
+$('bKrautL').innerHTML=ico('kraut',32)+$('bKrautL').innerHTML;
+$('bKrautL').addEventListener('click',e=>{e.stopPropagation();if(document.body.classList.contains('fight')||panelOpen())return;snd('click');eatHerb()});
 $('rHs').addEventListener('click',e=>{e.stopPropagation();if(document.body.classList.contains('fight'))return;const ruck=ov.classList.contains('on')&&card.querySelector('[data-a=useKraut]');if(eatHerb()&&ruck)again(invAgain)});
 
 const STATT={tp:'Leben: so viel hält dein Capy aus.',sch:'Schaden: so fest schlägt dein Capy zu.',schutz:'Schutz: so viel Schaden fängt die Rüstung ab.',aus:'Ausweichen: so oft prallen Angriffe ab.',krit:'Volltreffer: so oft trifft das Capy doppelt.',lauf:'Laufweite: so viele Felder pro Zug.',sicht:'Sicht: so weit sieht das Capy im Nebel.'};
