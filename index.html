@@ -833,6 +833,9 @@ body.app [data-a=fullscreen]{display:none}
 .who .bar.xp{height:16px}
 .lvBadge{position:absolute;right:-7px;bottom:-5px;min-width:34px;height:34px;padding:0 4px;box-sizing:border-box;border-radius:17px;background:radial-gradient(circle at 35% 30%,#ffe88a,#d89a18);border:3px solid #6b3e06;display:grid;place-items:center;font:900 18px/1 "Alegreya Sans",sans-serif;font-style:normal;color:#4a2a06;box-shadow:0 2px 3px rgba(0,0,0,.4);pointer-events:none}
 @media(max-width:620px){.lvBadge{min-width:28px;height:28px;border-radius:14px;font-size:15px;border-width:2.5px;right:-6px;bottom:-4px}}
+
+/* Charakterbogen und Rucksack auf dem Handy: die Capy-Anzeige oben links ausblenden, damit das Fenster mehr Platz hat (Sebastian 27.12.); auf dem Tablet bleibt sie */
+@media(max-width:700px),(max-height:500px){body.invOpen .hud{display:none!important}}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1926,11 +1929,11 @@ function snd(k){try{SND[k]&&SND[k]()}catch(e){}}
 /* ---------- Fenster ---------- */
 const ov=$('ov'),card=$('card');let onClose=null;
 function panelOpen(){return ov.classList.contains('on')}
-function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');card.classList.remove('delDlg');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+(xb?'':' nx')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
+function panel(html,closable=true,cb,noHud){ttsStop();document.body.classList.remove('invOpen');const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');card.classList.remove('delDlg');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+(xb?'':' nx')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
 /* Vorlesen in allen Fenstern (Sebastian 26.12.): Antippen geht immer, der Lautsprecher oben erscheint, sobald ein Fenster richtigen Text hat. */
 function panelHasText(html){const b=html.replace(/^\s*<h2[^>]*>[\s\S]*?<\/h2>/,'');return/<p[\s>]|class="[^"]*\bq\b/.test(b)}
 function stopWalkSoft(){if(PL.seg){PL.path=[];PL.act=null}}
-function closePanel(){ttsStop();hideTip();const cr=card.getBoundingClientRect();ov.classList.remove('on');document.body.classList.remove('pan','ttl');const cb=onClose;onClose=null;PZ=null;if(cb)cb();hud();updCtx();if(QUEUE.k||QUEUE.h||QUEUE.xp||QUEUE.sp)flushFly(cr.left+cr.width/2,cr.top+cr.height/2)}
+function closePanel(){ttsStop();hideTip();document.body.classList.remove('invOpen');const cr=card.getBoundingClientRect();ov.classList.remove('on');document.body.classList.remove('pan','ttl');const cb=onClose;onClose=null;PZ=null;if(cb)cb();hud();updCtx();if(QUEUE.k||QUEUE.h||QUEUE.xp||QUEUE.sp)flushFly(cr.left+cr.width/2,cr.top+cr.height/2)}
 card.addEventListener('scroll',()=>{const h=card.querySelector('.cHead');if(h)h.classList.toggle('sc',card.scrollTop>4)},{passive:true});
 ov.addEventListener('click',e=>{if(e.target===ov&&ov.dataset.c)closePanel()});
 card.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f){snd('click');f(b.dataset,b)}});
@@ -2254,7 +2257,7 @@ function openHeld(){const P=G.P,st=stats();INVV='held';SPKNEXT=true;
   <div id="ruDet">${eqDet()}</div>${spRow()}
   <h3>Fähigkeiten${skMax()>5?'<span class="mstr">★ Meister</span>':''} ${P.sp?`<span class="spFree">${ico('plus',20)} ${P.sp}</span>`:''}</h3>
   ${SKILLS.map(s=>`<div class="sk">${ico(SKI[s.k][0],30)}<div class="tx"><b>${s.n}</b><div class="skL"><div class="pips">${Array.from({length:skMax()},(_,i)=>`<i class="${i<P.sk[s.k]?'on':''}${i>=5?' m':''}${i===5?' gap':''}"></i>`).join('')}</div><span class="chips">${SKI[s.k][1]()}</span></div></div><button class="btn ib ${P.sp?'p':''}" data-a="skill" data-k="${s.k}" ${P.sp&&P.sk[s.k]<skMax()?'':'disabled'} aria-label="${s.n} verbessern">${ico('plus',24)}</button></div>`).join('')}
-  <div class="row heldEnd"><button class="btn ib" data-a="saveNow">${ico('speichern',22)} Speichern</button><button class="btn ib" data-a="toTitle">${ico('back',22)} Zum Startbildschirm</button></div>`,true,()=>{RSEL=null});gearPrev();petPrevDraw()}
+  <div class="row heldEnd"><button class="btn ib" data-a="saveNow">${ico('speichern',22)} Speichern</button><button class="btn ib" data-a="toTitle">${ico('back',22)} Zum Startbildschirm</button></div>`,true,()=>{RSEL=null});document.body.classList.add('invOpen');gearPrev();petPrevDraw()}
 ACT.toBag=()=>{RSEL=null;RUCKFROM=true;ov.classList.remove('on');onClose=null;openRuck()};
 ACT.heldPet=()=>{if(!wardP().pet.length){toast('Begleiter gibt es beim Krämer im Dorf.');return}ACT.toBag()};
 function openRuck(){const P=G.P;INVV='ruck';SPKNEXT=true;
@@ -2265,7 +2268,7 @@ function openRuck(){const P=G.P;INVV='ruck';SPKNEXT=true;
   <div id="ruDet">${eqDet()}</div>${petRow()}
   <h3>Gepäck</h3><p class="sub rd" style="margin-top:-4px">Tippe auf einen Gegenstand, dann auf „Anlegen“. Du kannst ihn auch nach oben auf das passende Feld ziehen.</p>
   <div class="bagG" data-drop="bag">${bag.map(tile).join('')}${P.bag.length?'':'<p class="note rd" style="margin:6px">Noch nichts gefunden. Truhen und Gegner haben Beute.</p>'}
-  <div class="item spanR" data-a="rSpan"><div class="ic">${ico('span',36)}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK,h=RUCKFROM;RUCKBACK=null;RUCKFROM=false;if(b)b();else if(h)setTimeout(()=>{if(!ov.classList.contains('on')&&!K)openHeld()},0)});petPrevDraw()}
+  <div class="item spanR" data-a="rSpan"><div class="ic">${ico('span',36)}</div><div class="tx"><b>Eisenspäne × ${P.span}</b><small>Zum Aufwerten im Dorf oder beim Händler</small></div></div></div>`,true,()=>{for(const it of P.bag)delete it.neu;RSEL=null;const b=RUCKBACK,h=RUCKFROM;RUCKBACK=null;RUCKFROM=false;if(b)b();else if(h)setTimeout(()=>{if(!ov.classList.contains('on')&&!K)openHeld()},0)});document.body.classList.add('invOpen');petPrevDraw()}
 function gearPrev(){const c=$('ruPrev');if(!c||c._run)return;c._run=1;const g=c.getContext('2d');(function lp(){if(!c.isConnected)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);drawMouse(g,158,246,4.9,1,performance.now()/1000,false);requestAnimationFrame(lp)})()}
 function shortStat(it){if(it.slot==='waffe'){const b=(it.bon||0)+Math.min(it.stufe||0,2);return chip('schaden',dmgTxt(it.die,b))}if(it.slot==='ruest')return chip('schutz',''+(it.s+((it.stufe||0)>=3?1:0)));return itemChips(it).split('</span>')[0]+'</span>'}
 function popSlot(s){const el=card.querySelector(`.eqSlot[data-s="${s}"]`);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
