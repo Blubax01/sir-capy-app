@@ -139,6 +139,9 @@ svg.ico{fill:none!important;stroke:#2a1a10!important;stroke-width:2!important;ov
 .endBtn .btn.p{min-width:200px;min-height:56px;font-size:19px;justify-content:center}
 .endBtn .btn.sq{min-width:56px;min-height:56px;padding:0}
 .hdHi{display:flex;align-items:center;gap:10px;margin:0 0 8px}.hdHi canvas{flex:none;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fdf6e6,#e3cfa2);border:2px solid var(--perg2)}.hdHi p{margin:0;font-style:italic}
+
+/* Blase über dem Symbol, wenn unten kein Platz ist */
+#tipB.up::before{top:auto;bottom:-8px;border-bottom:0;border-top:8px solid var(--holz)}#tipB.up::after{top:auto;bottom:-5px;border-bottom:0;border-top:6px solid var(--perg)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -1829,12 +1832,21 @@ const TIPS={rKs:['Kerne','Kerne sind das Geld der Capys. Du bekommst sie von bes
 let TIPT=null;
 function hideTip(){const t=$('tipB');if(t){t.classList.remove('on');if(TTS.el===t)ttsStop()}clearTimeout(TIPT)}
 function showTip(id){const el=$(id);let t=$('tipB');if(!t){t=document.createElement('div');t.id='tipB';document.body.appendChild(t)}
-  if(t.classList.contains('on')&&t.dataset.for===id){hideTip();return}const[h,x]=TIPS[id];t.dataset.for=id;t.innerHTML=`<b>${h}<i class="tspk">${SPKSVG}</i></b>${x}`;t.classList.add('on');
+  if(t.classList.contains('on')&&t.dataset.for===id){hideTip();return}const[h,x]=TIPS[id];t.dataset.for=id;t.dataset.say='';t.classList.remove('up');t.innerHTML=`<b>${h}<i class="tspk">${SPKSVG}</i></b>${x}`;t.classList.add('on');
   const r=el.getBoundingClientRect(),w=Math.min(280,innerWidth-20),left=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10);t.style.width=w+'px';t.style.left=left+'px';t.style.top=Math.round(r.bottom+10)+'px';t.style.setProperty('--ax',Math.round(r.left+r.width/2-left)+'px');
   clearTimeout(TIPT);TIPT=setTimeout(hideTip,7000)}
 for(const id of Object.keys(TIPS)){const el=$(id);el.classList.add('tipQ');el.addEventListener('click',e=>{e.stopPropagation();snd('click');showTip(id)})}
-addEventListener('pointerdown',e=>{if(!e.target.closest('.tipQ,#tipB'))hideTip()},true);
-document.addEventListener('click',e=>{const t=e.target.closest('#tipB');if(!t)return;clearTimeout(TIPT);TIPT=setTimeout(hideTip,12000);const T=TIPS[t.dataset.for];speak(T?T.join('. '):t.textContent,t)});
+/* Blase direkt am angetippten Symbol, liest gleichzeitig vor (Sebastian 27.12.: überall gleich, im Rucksack und im Charakterfenster) */
+function sayTip(el,text){let t=$('tipB');if(!t){t=document.createElement('div');t.id='tipB';document.body.appendChild(t)}
+  if(t.classList.contains('on')&&t.dataset.say===text){hideTip();return}
+  const i=text.indexOf(': '),h=i>0?text.slice(0,i):'',x=i>0?text.slice(i+2):text;t.dataset.for='';t.dataset.say=text;
+  t.innerHTML=(h?`<b>${esc(h)}${ttsOk()?`<i class="tspk">${SPKSVG}</i>`:''}</b>`:'')+esc(x.charAt(0).toUpperCase()+x.slice(1));t.classList.remove('up');t.classList.add('on');
+  const r=el.getBoundingClientRect(),w=Math.min(280,innerWidth-20),left=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10);t.style.width=w+'px';t.style.left=left+'px';t.style.setProperty('--ax',Math.round(r.left+r.width/2-left)+'px');
+  const bh=t.offsetHeight;let top=r.bottom+10;if(top+bh>innerHeight-10&&r.top-10-bh>10){top=r.top-10-bh;t.classList.add('up')}t.style.top=Math.round(top)+'px';
+  clearTimeout(TIPT);TIPT=setTimeout(hideTip,Math.max(5000,2500+text.length*80));if(ttsOk()){ttsStop();speak(text,t)}}
+addEventListener('pointerdown',e=>{if(!e.target.closest('.tipQ,#tipB,[data-say],.stT'))hideTip()},true);
+addEventListener('scroll',e=>{const t=$('tipB');if(t&&t.classList.contains('on')&&!t.dataset.for)hideTip()},true);
+document.addEventListener('click',e=>{const t=e.target.closest('#tipB');if(!t)return;clearTimeout(TIPT);TIPT=setTimeout(hideTip,12000);const T=TIPS[t.dataset.for];speak(T?T.join('. '):(t.dataset.say||t.textContent),t)});
 for(const [id,n] of [['hTp','leben'],['hXp','xp'],['kMeHp','leben']]){const b=$(id).parentNode,w=document.createElement('div');w.className='barW';b.parentNode.insertBefore(w,b);w.insertAdjacentHTML('beforeend',ico(n,16));w.appendChild(b)}
 $('kMsg').addEventListener('click',()=>{const m=$('kMsg');if(m.classList.contains('icoM')){m.textContent=m.dataset.full||'';m.classList.remove('icoM')}});
 /* Ziele der Karte: Wächter und Endgegner, unter der Minikarte */
@@ -1894,7 +1906,7 @@ function panel(html,closable=true,cb,noHud){ttsStop();const spk=SPKNEXT||!!PZ||p
 /* Vorlesen in allen Fenstern (Sebastian 26.12.): Antippen geht immer, der Lautsprecher oben erscheint, sobald ein Fenster richtigen Text hat. */
 function panelHasText(html){const b=html.replace(/^\s*<h2[^>]*>[\s\S]*?<\/h2>/,'');return/<p[\s>]|class="[^"]*\bq\b/.test(b)}
 function stopWalkSoft(){if(PL.seg){PL.path=[];PL.act=null}}
-function closePanel(){ttsStop();const cr=card.getBoundingClientRect();ov.classList.remove('on');document.body.classList.remove('pan','ttl');const cb=onClose;onClose=null;PZ=null;if(cb)cb();hud();updCtx();if(QUEUE.k||QUEUE.h||QUEUE.xp||QUEUE.sp)flushFly(cr.left+cr.width/2,cr.top+cr.height/2)}
+function closePanel(){ttsStop();hideTip();const cr=card.getBoundingClientRect();ov.classList.remove('on');document.body.classList.remove('pan','ttl');const cb=onClose;onClose=null;PZ=null;if(cb)cb();hud();updCtx();if(QUEUE.k||QUEUE.h||QUEUE.xp||QUEUE.sp)flushFly(cr.left+cr.width/2,cr.top+cr.height/2)}
 card.addEventListener('scroll',()=>{const h=card.querySelector('.cHead');if(h)h.classList.toggle('sc',card.scrollTop>4)},{passive:true});
 ov.addEventListener('click',e=>{if(e.target===ov&&ov.dataset.c)closePanel()});
 card.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f){snd('click');f(b.dataset,b)}});
@@ -1927,7 +1939,7 @@ function ttsAuto(){if(SET.ttsAuto)setTimeout(()=>{const b=card.querySelector('.s
 /* Antippen von Texten liest sie vor */
 const SPKSEL='p,h2,h3,.q,.item .tx';
 /* Zeichen an Gegenständen: Erklärung vorlesen, nicht die Zeile auswählen (läuft vor dem Klick der Knöpfe) */
-card.addEventListener('click',e=>{const zs=e.target.closest('[data-say]');if(!zs||!card.contains(zs))return;e.stopPropagation();speak(zs.dataset.say,zs)},true);
+card.addEventListener('click',e=>{const zs=e.target.closest('[data-say]');if(!zs||!card.contains(zs))return;e.stopPropagation();snd('click');sayTip(zs,zs.dataset.say)},true);
 card.addEventListener('click',e=>{if(!card.classList.contains('spkOn'))return;if(card.querySelector('.rd')&&!e.target.closest('.rd'))return;if(e.target.closest('[data-a],button,input,select,a,label,.bagR,.eqSlot,canvas'))return;const el=e.target.closest(SPKSEL)||spkBlock(e.target);if(!el||!card.contains(el))return;speak(textOf(wrapOne(el)),el)});
 /* Text außerhalb von Absätzen (Pippos Ansagen, Hinweise, Listen …): das nächste Element mit genug Text */
 function spkBlock(t){for(let el=t;el&&el!==card;el=el.parentElement){const s=(el.innerText||el.textContent||'').trim();if(s.length>=12)return el.closest('.cHead')?null:el}return null}
@@ -2262,14 +2274,14 @@ const SKI={klinge:['schaden',()=>nchip('schaden','+1','Schaden: jeder Punkt hier
 function skMax(){const P=G.P;return SKILLS.every(x=>P.sk[x.k]>=5)?10:5}
 function openHeld(){const P=G.P,st=stats();const tile=(k,ic,v)=>`<button class="stT" data-a="statTip" data-k="${k}">${ico(ic,28)}<b>${v}</b></button>`;
   panel(`<h2>${esc(P.nm)}</h2><div class="lvRow">${ico('xp',26)}<b>${P.lv}</b><div class="bar xp" style="height:12px;flex:1"><i style="width:${clamp(P.xp/need(P.lv)*100,0,100)}%"></i></div><small>${P.xp}/${need(P.lv)}</small></div>
-  <div class="stats">${tile('tp','leben',P.tp+'/'+st.tpMax)}${tile('sch','schaden',dmgTxt(st.die,st.bon))}${tile('schutz','schutz',st.schutz)}${tile('aus','aus',st.aus+' %')}${tile('krit','krit',st.krit+' %')}${tile('lauf','lauf',st.lauf)}${tile('sicht','sicht',st.sicht)}</div>
+  <div class="stats">${tile('tp','leben',P.tp+'/'+st.tpMax)}${tile('sch','schaden',dmgTxt(st.die,st.bon))}${tile('schutz','schutz',st.schutz)}${tile('aus','aus',st.aus+' %')}${tile('krit','krit',st.krit+' %')}${tile('sicht','sicht',st.sicht)}</div>
   <h3>Fähigkeiten${skMax()>5?'<span class="mstr">★ Meister</span>':''} ${P.sp?`<span class="spFree">${ico('plus',20)} ${P.sp}</span>`:''}</h3>
   ${SKILLS.map(s=>`<div class="sk">${ico(SKI[s.k][0],30)}<div class="tx"><b>${s.n}</b><div class="skL"><div class="pips">${Array.from({length:skMax()},(_,i)=>`<i class="${i<P.sk[s.k]?'on':''}${i>=5?' m':''}${i===5?' gap':''}"></i>`).join('')}</div><span class="chips">${SKI[s.k][1]()}</span></div></div><button class="btn ib ${P.sp?'p':''}" data-a="skill" data-k="${s.k}" ${P.sp&&P.sk[s.k]<skMax()?'':'disabled'} aria-label="${s.n} verbessern">${ico('plus',24)}</button></div>`).join('')}
   <h3>Name</h3><input type="text" maxlength="24" value="${esc(P.nm)}" data-in="name" aria-label="Name des Capys">
   <div class="row heldEnd"><button class="btn ib" data-a="saveNow">${ico('speichern',22)} Speichern</button><button class="btn ib" data-a="toTitle">${ico('back',22)} Zum Startbildschirm</button></div>`)}
 ACT.saveNow=()=>{save();try{if(CLOUD.db&&CLOUD.q.size){clearTimeout(CLOUD.tm);CLOUD.tm=0;cloudFlush()}}catch(e){}snd('coin');toast('Gespeichert ✓')};
 /* Antippen zeigt die Erklärung und liest sie vor (Sebastian 27.12.); ohne Vorlesen nur die Zeile oben */
-ACT.statTip=(d,b)=>{const t=STATT[d.k];toast(t);if(ttsOk()){speak(t,b);clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),2500+t.length*80)}};
+ACT.statTip=(d,b)=>sayTip(b,STATT[d.k]);
 ACT.skill=d=>{const P=G.P;if(!P.sp||P.sk[d.k]>=skMax())return;const was=skMax();P.sp--;P.sk[d.k]++;if(d.k==='zaeh')P.tp+=3;fixTp();snd('lvl');save();
   if(was===5&&skMax()===10){snd('win');panel(`<h2>Meisterschaft!</h2><div style="text-align:center;font-size:44px;color:#e0a020;line-height:1">★</div><p>Alle vier Fähigkeiten sind auf Stufe 5. Du bist jetzt ein <b>Meister-Capy</b>!</p><p>Ab sofort können deine Fähigkeiten bis <b>Stufe 10</b> wachsen. Die neuen Stufen leuchten golden.</p><div class="row"><button class="btn p" data-a="meisterOk">Juhu!</button></div>`);SPKNEXT=true;ttsAuto();return}
   again(openHeld)};
