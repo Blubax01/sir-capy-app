@@ -772,15 +772,17 @@ body.app [data-a=fullscreen]{display:none}
 .card.delDlg{text-align:center}.delDlg .cHead h2{color:#a8281a}.delDlg p{font-size:18px}
 .delAv{position:relative;width:150px;height:150px;margin:0 auto 4px}.delAv canvas{position:absolute;inset:0;filter:grayscale(.6) brightness(.95);opacity:.85}.delAv svg{position:absolute;inset:0}
 .delRow{display:flex;justify-content:center;margin-top:14px}
-.btn.keep{background:linear-gradient(#7fcf5a,#3f9a33);color:#fff;border-color:#2c6a22;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #2c6a22;font-size:19px;min-height:58px;padding:10px 26px;display:inline-flex;align-items:center;gap:8px;min-width:220px;justify-content:center}
+/* Löschen-Fenster (Sebastian 28.12.): Rot heißt im Spiel „weiter, alles gut“, deshalb ist Behalten der rote Hauptknopf und Löschen grau wie Stein */
+.btn.keep{background:linear-gradient(#e0533a,#b8321f);color:#fff;border-color:#7a1e12;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #7a1e12;font-size:19px;min-height:58px;padding:10px 26px;display:inline-flex;align-items:center;gap:8px;min-width:220px;justify-content:center}
 .delDlg .btn svg.bi{width:26px;height:26px}
 .btn.delHold{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-width:220px;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.btn.delHold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,230,150,.55);box-shadow:3px 0 0 #fff3b0;pointer-events:none}
+.btn.p.delHold{background:linear-gradient(#c9c4ba,#9a958b);color:#3a342c;border-color:#5a564e;box-shadow:0 3px 0 #5a564e}
+.btn.delHold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(60,55,50,.35);box-shadow:3px 0 0 #6a655c;pointer-events:none}
 .btn.delHold>svg,.btn.delHold>span:not(.fill){position:relative;pointer-events:none}
-.btn.delHold.on{transform:translateY(2px);box-shadow:0 1px 0 var(--rot2)}
+.btn.delHold.on{transform:translateY(2px);box-shadow:0 1px 0 #5a564e}
 .btn.delHold.nudge{animation:delNudge .4s}
 @keyframes delNudge{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-.delDlg .delHint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:15px;color:#7a2a1a;font-weight:800}
+.delDlg .delHint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:15px;color:#6a655c;font-weight:800}
 
 /* Fundstücke auf dem Kampfplatz (Branch fundstuecke) */
 .fsB{position:absolute;z-index:38;padding:0;border:0;background:none;cursor:pointer;touch-action:none;filter:drop-shadow(0 3px 3px rgba(40,20,0,.45))}
@@ -7549,7 +7551,7 @@ function titleCard(){migrateOld();const slots=slotsGet().sort((a,b)=>b.t-a.t);
 ACT.play=d=>{const s=loadSave(d.id);if(!s){toast('Dieser Spielstand ist leider kaputt.');return}ov.classList.remove('on');document.body.classList.remove('pan','ttl');SLOT=d.id;SAVEREV=revNow(d.id);STALE=false;s.P.fur=s.P.fur||'braun';s.P.cloak=s.P.cloak||'rot';G.P=s.P;OFFERS=[];G.L=makeLevel(s.idx,s.lv);reveal0();
   if(s.at!=='world'){const mk=G.L.markers.find(m=>m.id===s.at)||treeMkId(s.at);if(mk){enterSub(mk,{c:s.c,r:s.r});return}}enterWorld(s.c,s.r);toast('Willkommen zurück, '+G.P.nm+'!')};
 /* Capy löschen (Sebastian 26.12.): durchgestrichenes Capy, grüner Behalten-Knopf, Löschen nur nach 3 Sekunden Festhalten. */
-const DELHOLD=3000,DELHEART='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20Z" fill="#fff" stroke="#2c6a22" stroke-width="1.6"/></svg>',DELTRASH='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+const DELHOLD=3000,DELHEART='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20Z" fill="#fff" stroke="#7a1e12" stroke-width="1.6"/></svg>',DELTRASH='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
 ACT.delSlot=d=>{const x=slotsGet().find(y=>y.id===d.id);if(!x)return;
   panel(`<h2>${esc(x.nm)} löschen?</h2><div class="delAv"><canvas width="150" height="150"></canvas><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#d63a26" stroke-width="10"/><path d="M28 122 L122 28" stroke="#d63a26" stroke-width="10" stroke-linecap="round"/></svg></div><p>Dann ist ${esc(x.nm)} <b>für immer weg</b>, mit allem, was es gesammelt hat. Das kann man nicht zurückholen.</p><div class="delRow"><button class="btn keep" data-a="toTitle">${DELHEART} Behalten</button></div><div class="delRow"><button class="btn p delHold" data-id="${esc(x.id)}"><span class="fill"></span>${DELTRASH}<span>Gedrückt halten</span></button></div><p class="delHint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Zum Löschen 3 Sekunden festhalten</p>`,false,null,true);
   card.classList.add('delDlg');
