@@ -1732,7 +1732,7 @@ function drawFoe(g,F,x,y,s,f,t,flash,tint){if(!(flash>.02)&&!tint)return drawFoe
   g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(FOFF,0,0,bw,bh,bx,by,bw,bh);g.restore()}
 function drawFoe0(g,F,x,y,s,f,t){g.save();g.translate(x,y);const sz=s*(F.size||1);g.scale(sz*f,sz);g.fillStyle='rgba(0,0,0,.3)';ell(g,0,1,13,3.8);g.fill();g.lineCap='round';g.lineJoin='round';const dk=shade(F.col,-.5);
   switch(F.look){
-  case'echse':drawEchse(g,F,t,dk);break;case'drache':drawDrache(g,F,t,dk);break;case'hornisse':drawHornisse(g,F,t,dk);break;case'fledermaus':drawFledermaus(g,F,t,dk);break;case'hecht':drawHecht(g,F,t,dk);break;case'libelle':drawLibelle(g,F,t,dk);break;case'schaf':drawSchaf(g,F,t,dk);break;case'schnecke':drawSchnecke(g,F,t,dk);break;case'hirsch':drawHirsch(g,F,t,dk);break;case'nashorn':drawNashorn(g,F,t,dk);break;case'dachs':drawDachs(g,F,t,dk);break;case'engerling':drawEngerling(g,F,t,dk);break;case'olm':drawOlm(g,F,t,dk);break;case'skorpion':drawSkorpion(g,F,t,dk);break;case'wurm':drawWurm(g,F,t,dk);break;
+  case'echse':drawEchse(g,F,t,dk);break;case'drache':drawDrache(g,F,t,dk);break;case'hornisse':drawHornisse(g,F,t,dk);break;case'fledermaus':drawFledermaus(g,F,t,dk);break;case'hecht':drawHecht(g,F,t,dk);break;case'libelle':drawLibelle(g,F,t,dk);break;case'heuschrecke':drawHeuschrecke(g,F,t,dk);break;case'schaf':drawSchaf(g,F,t,dk);break;case'schnecke':drawSchnecke(g,F,t,dk);break;case'hirsch':drawHirsch(g,F,t,dk);break;case'nashorn':drawNashorn(g,F,t,dk);break;case'dachs':drawDachs(g,F,t,dk);break;case'engerling':drawEngerling(g,F,t,dk);break;case'olm':drawOlm(g,F,t,dk);break;case'skorpion':drawSkorpion(g,F,t,dk);break;case'wurm':drawWurm(g,F,t,dk);break;
   case'kaefer':{legs(g,3,-7,6,-5,6,dk,t);const gr=g.createRadialGradient(-3,-11,1,0,-7,12);gr.addColorStop(0,F.c2);gr.addColorStop(1,F.col);g.fillStyle=gr;ell(g,-1,-7,11,7);g.fill();g.strokeStyle=dk;g.lineWidth=1;g.beginPath();g.moveTo(-12,-7);g.lineTo(9,-7);g.stroke();g.fillStyle=dk;circ(g,10,-6.5,4);g.fill();g.strokeStyle=dk;g.beginPath();g.moveTo(12,-9);g.quadraticCurveTo(16,-15,19,-14);g.moveTo(13,-8);g.quadraticCurveTo(18,-11,20,-9);g.stroke();g.fillStyle='rgba(255,255,255,.35)';ell(g,-4,-10.5,4,1.6,-.2);g.fill();g.fillStyle='#fff';circ(g,12,-7.5,1);g.fill();break}
   case'ameise':{legs(g,3,-4,4,-6,7,dk,t,12);g.fillStyle=F.col;ell(g,-9,-8,6.5,5);g.fill();circ(g,-1.5,-8,2.2);g.fill();ell(g,3,-9,3.6,2.8);g.fill();circ(g,9,-11,4.4);g.fill();g.strokeStyle=dk;g.lineWidth=1.2;g.beginPath();g.moveTo(11,-14);g.quadraticCurveTo(14,-20,18,-19);g.moveTo(12.5,-9);g.lineTo(15.5,-7.5);g.stroke();g.fillStyle='#fff';circ(g,11,-12,1);g.fill();g.fillStyle='rgba(255,255,255,.3)';ell(g,-10,-10,3,1.4);g.fill();break}
   case'spinne':{g.strokeStyle=dk;g.lineWidth=1.6;for(let i=0;i<4;i++)for(const sd of[-1,1]){const fx=sd*(6+i*4.5)+2,w=Math.sin(t*9+i+sd)*1.4;g.beginPath();g.moveTo(2,-8);g.quadraticCurveTo(fx*.7,-18-i,fx+w,0);g.stroke()}
@@ -5073,6 +5073,49 @@ function wetterFight(g,fx,base,fs){if(!K)return;const F=K.F;
   if(K.wb>0){g.save();g.lineCap='round';for(let i=0;i<5;i++){const y=base-(6+i*9)*fs,rx=(26-i*2.5)*fs,a0=TT*9+i;g.strokeStyle=`rgba(220,235,245,${.75-i*.08})`;g.lineWidth=(3.2-i*.3)*fs;g.beginPath();g.ellipse(fx,y,rx,rx*.28,0,a0,a0+4.2);g.stroke()}
     for(let i=0;i<6;i++){const a=TT*7+i*1.05,r=30*fs;g.fillStyle=['#8ab84a','#a8c860','#c8b058'][i%3];g.beginPath();g.ellipse(fx+Math.cos(a)*r,base-22*fs+Math.sin(a)*r*.3,3*fs,1.5*fs,a,0,TAU);g.fill()}g.restore()}
   if(K.frozen&&K.dizzy){const y=base-40*fs*(F.size||1);for(let i=0;i<4;i++){const a=TT*4+i*TAU/4;starP(g,fx+Math.cos(a)*14*fs,y+Math.sin(a)*4*fs,3.2*fs,'#ffe27a')}}}
+
+/* ---------- Eigene Zeichnung für die Heuschrecke (Sebastian 28.12.: sah aus wie eine grüne Ameise) ----------
+   Seitenansicht, Kopf nach rechts: lange Sprungbeine mit Knick nach oben, langer Körper mit Flügeln darüber,
+   großer schräger Kopf mit großem Auge, lange Fühler nach hinten. Regeln, Laufweite und Treffer bleiben wie bei der Ameise. */
+FOES.heuschrecke.look='heuschrecke';LOOKL.heuschrecke=LOOKL.ameise;FAUS.heuschrecke=FAUS.ameise;AVAS.heuschrecke=2.5;
+function hsLeg(g,hx,hy,kx,ky,fx,fy,col,dk,w){
+  const gr=g.createLinearGradient(hx,hy,kx,ky);gr.addColorStop(0,col);gr.addColorStop(1,shade(col,-.15));
+  g.fillStyle=gr;g.strokeStyle=dk;g.lineWidth=.7;const a=Math.atan2(ky-hy,kx-hx),nx=-Math.sin(a),ny=Math.cos(a);
+  g.beginPath();g.moveTo(hx+nx*w,hy+ny*w);g.quadraticCurveTo((hx+kx)/2+nx*w*1.3,(hy+ky)/2+ny*w*1.3,kx+nx*w*.35,ky+ny*w*.35);
+  g.lineTo(kx-nx*w*.35,ky-ny*w*.35);g.quadraticCurveTo((hx+kx)/2-nx*w*.9,(hy+ky)/2-ny*w*.9,hx-nx*w,hy-ny*w);g.closePath();g.fill();g.stroke();
+  g.strokeStyle=shade(col,-.35);g.lineWidth=.45;for(let i=1;i<5;i++){const u=.15+i*.16,x=hx+(kx-hx)*u,y=hy+(ky-hy)*u;g.beginPath();g.moveTo(x+nx*w*.8,y+ny*w*.8);g.lineTo(x+(kx-hx)*.07,y+(ky-hy)*.07);g.lineTo(x-nx*w*.6,y-ny*w*.6);g.stroke()}
+  g.strokeStyle=dk;g.lineWidth=1.1;g.beginPath();g.moveTo(kx,ky);g.lineTo(fx,fy);g.lineTo(fx+2.4,fy+.2);g.stroke();
+  g.lineWidth=.5;for(let i=1;i<4;i++){const u=i/4,x=kx+(fx-kx)*u,y=ky+(fy-ky)*u;g.beginPath();g.moveTo(x,y);g.lineTo(x-1.1,y-.4);g.stroke()}}
+function drawHeuschrecke(g,F,t,dk){const hop=Math.pow(Math.max(0,Math.sin(t*1.9)),12)*2.2,ant=Math.sin(t*2.6)*.8;
+  /* hinteres Sprungbein (dunkler) */
+  hsLeg(g,1.5,-7.5-hop,-6.5,-17.5-hop*.4,-11,0,shade(F.col,-.25),dk,2.2);
+  /* hintere kleine Beine */
+  g.strokeStyle=dk;g.lineWidth=1;g.beginPath();g.moveTo(5.5,-6-hop);g.lineTo(7.5,-3);g.lineTo(9.5,0);g.moveTo(3,-6-hop);g.lineTo(2.5,-3);g.lineTo(.5,0);g.stroke();
+  g.save();g.translate(0,-hop);
+  /* Hinterleib */
+  const bg=g.createLinearGradient(0,-11,0,-4);bg.addColorStop(0,F.c2);bg.addColorStop(1,F.col);g.fillStyle=bg;g.strokeStyle=dk;g.lineWidth=.8;
+  g.beginPath();g.moveTo(2,-10.5);g.quadraticCurveTo(-8,-11.5,-15.5,-9.2);g.quadraticCurveTo(-17,-8,-15.5,-6.8);g.quadraticCurveTo(-7,-4.2,2,-5);g.closePath();g.fill();g.stroke();
+  g.strokeStyle=shade(F.col,-.3);g.lineWidth=.5;for(let x=-13;x<1;x+=2.6){g.beginPath();g.moveTo(x,-5.4+(x<-8?-.6:0));g.lineTo(x+.4,-7.6);g.stroke()}
+  /* Flügel über dem Rücken */
+  const wg=g.createLinearGradient(0,-13,0,-8);wg.addColorStop(0,shade(F.c2,.15));wg.addColorStop(1,shade(F.col,.1));g.fillStyle=wg;g.strokeStyle=dk;g.lineWidth=.7;
+  g.beginPath();g.moveTo(3,-11.2);g.quadraticCurveTo(-7,-13.6,-18.5,-11.2);g.quadraticCurveTo(-17.5,-9.6,-15,-9.4);g.quadraticCurveTo(-6,-9.2,3,-9.4);g.closePath();g.fill();g.stroke();
+  g.strokeStyle=shade(F.col,-.2);g.lineWidth=.4;g.beginPath();g.moveTo(2,-10.3);g.quadraticCurveTo(-7,-11.6,-17,-10.6);g.stroke();for(let x=-14;x<0;x+=3){g.beginPath();g.moveTo(x,-10.9-(x<-8?.2:0));g.lineTo(x-1.4,-12.2);g.stroke()}
+  /* Brustschild */
+  const tg=g.createLinearGradient(0,-14,0,-5);tg.addColorStop(0,F.c2);tg.addColorStop(1,F.col);g.fillStyle=tg;g.strokeStyle=dk;g.lineWidth=.8;
+  g.beginPath();g.moveTo(1.5,-12.6);g.quadraticCurveTo(5,-14.2,8,-12.4);g.lineTo(8.2,-6.6);g.quadraticCurveTo(5,-4.8,1.4,-5.8);g.closePath();g.fill();g.stroke();
+  g.strokeStyle=shade(F.col,-.3);g.lineWidth=.45;g.beginPath();g.moveTo(2,-9.4);g.quadraticCurveTo(5,-10.4,8,-9.2);g.stroke();
+  /* Kopf, schräg nach unten */
+  g.save();g.translate(10.6,-10.2);g.rotate(.32);const hg=g.createRadialGradient(-1,-2.5,.5,0,0,5.4);hg.addColorStop(0,F.c2);hg.addColorStop(1,F.col);g.fillStyle=hg;g.strokeStyle=dk;g.lineWidth=.8;
+  g.beginPath();g.ellipse(0,0,3.6,5,0,0,TAU);g.fill();g.stroke();
+  g.fillStyle=shade(F.col,-.35);g.beginPath();g.ellipse(.6,4.6,1.6,1.1,0,0,TAU);g.fill();
+  g.fillStyle='#2a2414';g.beginPath();g.ellipse(.8,-1.6,1.9,2.4,.2,0,TAU);g.fill();g.fillStyle='#fff';circ(g,1.4,-2.5,.7);g.fill();g.restore();
+  /* Fühler */
+  g.strokeStyle=dk;g.lineWidth=.7;g.beginPath();g.moveTo(10.2,-14.6);g.quadraticCurveTo(5,-23+ant,-6,-21.5+ant);g.moveTo(11.4,-14.2);g.quadraticCurveTo(8,-24-ant,-2,-24-ant*.6);g.stroke();
+  g.fillStyle='rgba(255,255,255,.35)';ell(g,-6,-11.8,4,.9,-.04);g.fill();g.restore();
+  /* vorderes Sprungbein */
+  hsLeg(g,0,-7.2-hop,-8.6,-17-hop*.4,-13.4,0,F.col,dk,2.5);
+  /* Vorderbeine vorne */
+  g.strokeStyle=dk;g.lineWidth=1.1;g.beginPath();g.moveTo(6.5,-6.2-hop);g.lineTo(8.4,-3.2);g.lineTo(11,0);g.moveTo(4,-5.8-hop);g.lineTo(3.4,-2.8);g.lineTo(1.6,0);g.stroke()}
 /* ---------- Wetterhöhen (Level 10), Schritt 3: Nebenaufgaben, Ausrüstung, Pippos „Drachen steigen lassen“ (18.12.) ----------
    Nebenaufgaben (QDEF[9]):
    - muehle10: Müllerin Mehlstaub, ihre Windmühle hat keine Flügel mehr. Drei Flügel liegen verweht auf der Karte. Danach dreht sie sich
