@@ -7842,6 +7842,11 @@ function zwCrystal(g,x,y,s,col,t){g.save();g.translate(x,y);g.scale(s,s);const g
 
 /* Hintergrund je Land, gibt die Bodenlinie zurück */
 function zwBg(g,w,h,t,b){const cx=w/2,gy=370;
+  if(b==='fest'){vSky(g,w,h,'#7cc4f0','#fdf0d2',gy);vSun(g,w*.18,80,34,t);zwRainbow(g,cx,gy-10,Math.min(w*.46,200),null,t,.8);vHill(g,w,h,gy-30,20,1.4,'#a6d070',1.1);vHill(g,w,h,gy+10,14,2.7,'#7cb64c',1.6);
+    festTree(g,cx,gy+30,2.6,t,0);const ty=gy-150;[[-20,gy-40,cx-34,ty],[cx+34,ty,w+20,gy-40]].forEach(([x0,y0,x1,y1],k)=>{g.strokeStyle='#7a5a3a';g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+x1)/2,Math.max(y0,y1)+30,x1,y1);g.stroke();
+      for(let i=1;i<8;i++){const u=i/8,mx=(x0+x1)/2,my=Math.max(y0,y1)+30,x=(1-u)*(1-u)*x0+2*u*(1-u)*mx+u*u*x1,y=(1-u)*(1-u)*y0+2*u*(1-u)*my+u*u*y1;g.fillStyle=RBF[(i+k*3)%RBF.length][1];g.beginPath();g.moveTo(x-8,y);g.lineTo(x+8,y);g.lineTo(x,y+16+2*Math.sin(t*3+i));g.closePath();g.fill()}});
+    vClover(g,w,gy+30,h,24,7);vFlowers(g,w,gy+30,h-6,22,['#fff','#f4a6c6','#ffe066','#c8a6f0','#9ad0ff'],5);
+    for(let i=0;i<14;i++){const v=(t*.2+hash(i,4,9))%1;g.fillStyle=['#f8b8d0','#fff','#ffd0e0'][i%3];g.save();g.translate(hash(i,5,9)*w+Math.sin(t+i)*14,v*h);g.rotate(t+i);ell(g,0,0,5,3);g.fill();g.restore()}return gy+20}
   if(b==='sommer'){vSky(g,w,h,'#7cc4f0','#fdf0d2',gy);vSun(g,w*.14+20,90,40,t);for(let i=0;i<3;i++)vCloud(g,((w*(.35+i*.3)+t*(10+i*4))%(w+220))-110,60+i*34,.9+i*.15,'rgba(255,255,255,.92)');vHill(g,w,h,gy-40,26,1.2,'#a6d070',1.1);vHill(g,w,h,gy+10,18,3.1,'#7cb64c',1.7);vClover(g,w,gy+30,h,30,11);vFlowers(g,w,gy+30,h-6,18,['#fff','#f4a6c6','#ffe066','#c8a6f0'],3);return gy+20}
   if(b==='burgland'){vSky(g,w,h,'#9cc8e8','#f2e6cc',gy);vCloud(g,(w*.3+t*8)%(w+200)-100,70,1,'rgba(255,255,255,.9)');
     g.fillStyle='#6a6470';g.fillRect(0,gy-150,w,120);g.strokeStyle='#3a3440';g.lineWidth=2.5;g.strokeRect(-4,gy-150,w+8,120);g.fillStyle='#6a6470';for(let x=0;x<w;x+=34){g.fillRect(x,gy-170,20,22);g.strokeRect(x,gy-170,20,22)}
@@ -7921,7 +7926,7 @@ function zwTreeAt(g,x,y,s,st,t){g.save();g.translate(x,y);g.scale(s,s);drawFBaum
 /* Seiten-Bausteine */
 const zSieg=(li,m,item,ex)=>(g,w,h,t)=>{ZWCS=w<700?.72:1;const b=zwBiome(li),gy=zwBg(g,w,h,t,b),sp=Math.min(1,w/900),cx=w/2;if(ex&&ex.pre)ex.pre(g,w,h,t,gy);
   zwFoe(g,zwFk(li),w<700?w*.72:cx+180*sp+20,gy+70,t,m);zwHero(g,w<700?w*.24:cx-170*sp-20,gy+80,t,1);if(item)zwItem(g,item,cx-(w>700?10:0),gy-80,t,m==='friend'?1:1.6);if(ex&&ex.post)ex.post(g,w,h,t,gy)};
-const zTor=(li,ex)=>(g,w,h,t)=>{ZWCS=w<700?.72:1;const b=zwBiome(li),gy=zwBg(g,w,h,t,b),sp=Math.min(1,w/900),cx=w/2;if(ex&&ex.pre)ex.pre(g,w,h,t,gy);const px=w<700?w*.7:cx+170*sp+10;g.save();g.translate(px,gy+70);g.scale(ZWCS,ZWCS);zwPortal(g,0,0,t,zwBiome(li+1));g.restore();
+const zTor=(li,ex)=>(g,w,h,t)=>{ZWCS=w<700?.72:1;const b=zwBiome(li),gy=zwBg(g,w,h,t,b),sp=Math.min(1,w/900),cx=w/2;if(ex&&ex.pre)ex.pre(g,w,h,t,gy);const px=w<700?w*.7:cx+170*sp+10;g.save();g.translate(px,gy+70);g.scale(ZWCS,ZWCS);zwPortal(g,0,0,t,li>=15?'fest':zwBiome(li+1));g.restore();
   const ar=vE(clamp(t/1.8,0,1)),hx=-60+((w<700?w*.24:cx-150*sp-20)+60)*ar;zwHero(g,hx,gy+82,t,0,t<1.8);if(ex&&ex.post)ex.post(g,w,h,t,gy)};
 function zwPages(li,list){return list.map(([t,d,m])=>({t,d,m:m||'froh'}))}
 
@@ -7963,11 +7968,9 @@ const ZWS=[
     ['Oben im Wald bekommt der Frühlingsbaum viele grüne Blätter! Ein glühender Gang führt ganz tief hinab.',zwTreePage(14,3),'froh']]),
   ()=>zwPages(15,[['Du hast Grollfels besiegt! Der Erddrache gähnt: „Ich war nur so müde. Es tut mir leid.“',zSieg(15,'friend'),'held'],
     ['Das Samenherz leuchtet hell, und oben im Wald blüht der Frühlingsbaum in allen Farben. Der Frühling ist da!',zwBloomPage,'ende'],
-    ['Grollfels bringt den großen Steintisch. Jetzt kann das Frühlingsfest beginnen!',zTor(15,{post:zwTable}),'ende']])];
+    ['Grollfels hat eine Überraschung fürs Fest versprochen. Durch das Tor geht es hinauf zum blühenden Frühlingsbaum. Gleich beginnt das Frühlingsfest!',zTor(15),'ende']])];
 
 /* Sonderseiten */
-function zwTable(g,w,h,t,gy){const x=w/2+(w>700?10:-10),y=gy+92;g.fillStyle='rgba(0,0,0,.25)';ell(g,x,y+4,70,10);g.fill();g.fillStyle='#8a8478';g.strokeStyle='#4a463e';g.lineWidth=2;g.fillRect(x-44,y-34,16,34);g.strokeRect(x-44,y-34,16,34);g.fillRect(x+28,y-34,16,34);g.strokeRect(x+28,y-34,16,34);
-  g.fillStyle='#a8a296';g.beginPath();g.ellipse(x,y-38,64,14,0,0,TAU);g.fill();g.stroke();g.fillStyle='#f4e0c0';g.fillRect(x-22,y-66,44,24);g.strokeStyle=VOL;g.strokeRect(x-22,y-66,44,24);g.fillStyle='#f8b8d0';g.fillRect(x-22,y-66,44,7);g.fillStyle='#e8453c';circ(g,x,y-70,5);g.fill();for(let i=-1;i<=1;i++){g.fillStyle='#fff';g.fillRect(x+i*12-1.5,y-80,3,10);g.fillStyle=`rgba(255,${190+40*Math.sin(t*8+i)|0},60,1)`;ell(g,x+i*12,y-83,2.5,4);g.fill()}}
 function zwRbBadge(cols){return(g,w,h,t)=>{zwRainbow(g,w*.5,170,140,cols,t,.85)}}
 function zwBellPage(g,w,h,t){const melt=clamp(t/5,0,1),gy=370,cx=w/2;vSky(g,w,h,melt>.5?'#8cc8f0':'#a8c0d8','#f2f4f0',gy);vSun(g,w*.82,90,36*melt+8,t);
   g.fillStyle='#b8c4d4';g.beginPath();g.moveTo(-10,gy);g.lineTo(w*.2,gy-150);g.lineTo(w*.4,gy-90);g.lineTo(w*.62,gy-170);g.lineTo(w+10,gy);g.fill();
