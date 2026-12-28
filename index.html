@@ -4529,7 +4529,7 @@ function spIcon(k,s){const S=SPELLS[k];return S?`<svg class="ico" viewBox="0 0 2
 function spInit(){const P=G.P;if(!P)return;P.spells=P.spells||[];if(P.spCd==null)P.spCd=0;if(P.spell&&!P.spells.includes(P.spell))P.spell=P.spells[0]||null}
 function spLearn(k){const P=G.P;spInit();if(P.spells.includes(k))return false;P.spells.push(k);P.spell=k;return true}
 /* Capys, die schon weiter sind, bekommen die Schriftrollen der besiegten Drachen nachträglich */
-function spMigrate(){const P=G.P,L=G.L;if(!P||!L)return;spInit();if(L.idx>3||P.glocke)spLearn('feuer');if(!P.spV){P.spV=1;if(P.spells.includes('sonne')){P.spells=[...new Set(P.spells.map(k=>k==='sonne'?'frost':k))];if(P.spell==='sonne')P.spell='frost'}}if(P.glocke&&P.glocke.rung)spLearn('frost');if(L.idx>11)spLearn('blitz');if((P.fb||0)>=4)spLearn('stein')}
+function spMigrate(){const P=G.P,L=G.L;if(!P||!L)return;spInit();if(L.idx>3||P.glocke)spLearn('feuer');if(!P.spV){P.spV=1;if(P.spells.includes('sonne')){P.spells=[...new Set(P.spells.map(k=>k==='sonne'?'frost':k))];if(P.spell==='sonne')P.spell='frost'}}if(P.glocke&&P.glocke.rung)spLearn('frost');if(L.idx>11)spLearn('blitz');}
 function spBossDrop(F){const k=Object.keys(SPELLS).find(x=>SPELLS[x].boss===F.kind);if(!k)return'';const neu=spLearn(k),S=SPELLS[k];
   return`<div class="spNew"><div class="spScroll">${spIcon(k,52)}</div><div><b>${neu?'Neuer Zauber':'Zauber'}: ${esc(S.n)}!</b><small>${neu?'Die Schriftrolle leuchtet. Im Kampf gibt es jetzt den Zauberknopf über „Angreifen“.':'Den Zauber kennst du schon.'}</small></div></div>`}
 
@@ -6950,7 +6950,8 @@ function drawStoneCrust(g,x,y,w,h,n){n=Math.ceil(n/2);g.save();for(let i=0;i<n;i
   if(i%2===0){g.fillStyle='#6aa83a';g.beginPath();g.ellipse(px-z*.1,py-z*.45,z*.35,z*.14,-.2,0,TAU);g.fill()}g.strokeStyle='rgba(40,30,20,.5)';g.lineWidth=1;g.beginPath();g.moveTo(px-z*.2,py-z*.3);g.lineTo(px,py+z*.1);g.stroke()}g.restore()}
 
 /* ---------- Zauber Steinschlag ---------- */
-SPELLS.stein={n:'Steinschlag',boss:'grollfels',col:'#b0a490',d:'Felsbrocken fallen vom Himmel. Danach ist der Panzer des Gegners für den ganzen Kampf gebrochen.',
+/* Grollfels lässt ihn nicht mehr fallen (Sebastian 28.12.: danach ist das Spiel vorbei), aufgehoben für spätere Länder */
+SPELLS.stein={n:'Steinschlag',col:'#b0a490',d:'Felsbrocken fallen vom Himmel. Danach ist der Panzer des Gegners für den ganzen Kampf gebrochen.',
   svg:'<path d="M3.5 21.5 6 14l5-2.5 4.5 2 3 6.5-3 2z" fill="#a89a84" stroke="#4a4030" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 9.5 11 4.5l4-1.8 3.5 2.4-.8 4.4-4.2 1.6z" fill="#c8bca6" stroke="#4a4030" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 1.5l-1.4 1.6M19.5 7.5l2-.6M6 9l-2-1" stroke="#7a6a50" stroke-width="1.3" stroke-linecap="round"/><path d="M7 15.5l3 3" stroke="#fff6dc" stroke-width="1" stroke-linecap="round"/>'};
 {const i=SPELLS_SPAETER.indexOf('stein');if(i>=0)SPELLS_SPAETER.splice(i,1)}
 function spSteinCast(hits){const P=G.P,F=K.F,st=stats(),n=Math.max(1,Math.round((dice(2,st.die)+st.bon)*(.45+.3*hits)));
