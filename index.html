@@ -321,7 +321,7 @@ svg.ico{fill:none!important;stroke:#2a1a10!important;stroke-width:2!important;ov
 .stats span{font-size:14px;font-weight:700;color:var(--ink2)}
 .sk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--perg2)}
 .sk .tx{flex:1}.sk .tx b{font-size:18px}.sk .tx small{display:block;color:var(--ink2);font-weight:600;font-size:14px}
-.pips{display:flex;gap:4px}.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--holz);background:transparent}.pips i.on{background:var(--gold)}.pips i.m{border-color:#d9a21a;box-shadow:0 0 4px rgba(255,190,40,.6)}.pips i.m.on{background:radial-gradient(circle at 35% 35%,#fff3b0,#f2a628)}.pips i.gap{margin-left:6px}.mstr{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px;border-radius:10px;background:linear-gradient(#fff1b8,#f2c94c);color:#7a4a00;font-size:13px;font-weight:700;border:1.5px solid #c89a1a}
+.pips{display:flex;gap:4px}.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--holz);background:transparent}.pips i.on{background:var(--gold)}.pips i.m{border-color:#d9a21a;box-shadow:0 0 4px rgba(255,190,40,.6)}.pips i.m.on{background:radial-gradient(circle at 35% 35%,#fff3b0,#f2a628)}.pips i.gap{margin-left:6px}.pips i.g{border-color:#9a4fd0;box-shadow:0 0 5px rgba(170,90,230,.65)}.pips i.g.on{background:radial-gradient(circle at 35% 35%,#f2dcff,#a45ad8)}.pips i.z{border-color:#7a52c8;box-shadow:0 0 5px rgba(120,90,230,.6)}.pips i.z.on{background:radial-gradient(circle at 35% 35%,#e6dcff,#6f4ad0)}.mstr.gm{background:linear-gradient(#f3e2ff,#c79af0);color:#4a1a7a;border-color:#8a4ac8}.sk.skz{background:linear-gradient(90deg,rgba(150,110,230,.10),transparent)}.mstr{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px;border-radius:10px;background:linear-gradient(#fff1b8,#f2c94c);color:#7a4a00;font-size:13px;font-weight:700;border:1.5px solid #c89a1a}
 input[type=text],textarea{font:16px "Alegreya Sans",system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--holz);background:#fffaf0;color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical;user-select:text;-webkit-user-select:text}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--perg2)}
@@ -1178,7 +1178,7 @@ const RUEST=[{n:'Blattmantel',s:1,aus:4,lv:0},{n:'Lederwams',s:1,tp:2,lv:0},{n:'
 const TALIS=[{n:'Glücksklee',kern:15,aus:3},{n:'Bernsteinanhänger',tp:4},{n:'Mondstein',bon:1},{n:'Federamulett',aus:8},{n:'Eulenfeder',sicht:1,krit:5},{n:'Grashüpferbein',lauf:1}];
 const ZAUBER={glut:{n:'Glut',d:'+2 Schaden',col:'#ff7a2a'},frost:{n:'Frost',d:'Gegner erstarrt manchmal',col:'#7fd3ff'},stern:{n:'Sternenlicht',d:'+1 TP je Treffer',col:'#ffe27a'},dornen:{n:'Dornen',d:'2 Schaden zurück',col:'#7bc96a'},schimmer:{n:'Schutzschimmer',d:'+8 % Ausweichen',col:'#b9a8ff'}};
 const RAR=['Gewöhnlich','Episch','Legendär','Sagenhaft'];
-const SKILLS=[{k:'klinge',n:'Klingenkunst',d:'+1 Schaden je Stufe'},{k:'zaeh',n:'Zähigkeit',d:'+3 TP je Stufe'},{k:'flink',n:'Flinkheit',d:'+6 % Ausweichen (ab Stufe 6: +2 %) und +2 % Volltreffer je Stufe, +1 Laufweite auf Stufe 2, 4 und 8'},{k:'spuer',n:'Spürsinn',d:'+1 Sicht auf Stufe 1, 3, 5 und 8, +15 % Kerne je Stufe (ab Stufe 6: +10 %)'}];
+const SKILLS=[{k:'klinge',n:'Klingenkunst',d:'+1 Schaden je Stufe'},{k:'zaeh',n:'Zähigkeit',d:'+3 TP je Stufe (ab Stufe 11: +4)'},{k:'flink',n:'Flinkheit',d:'+6 % Ausweichen (ab Stufe 6: +2 %) und +2 % Volltreffer je Stufe, +1 Laufweite auf Stufe 2, 4 und 8'},{k:'spuer',n:'Spürsinn',d:'+1 Sicht auf Stufe 1, 3, 5 und 8, +15 % Kerne je Stufe (ab Stufe 6: +10 %)'}];
 const RAETSEL=[
   {q:'Was hat Zähne, kann aber nicht beißen?',a:['Ein Kamm','Ein Wiesel','Ein Capy','Ein Krokodil']},
   {q:'Je mehr man davon wegnimmt, desto größer wird es. Was ist das?',a:['Ein Loch','Ein Käse','Ein Kürbis','Ein Berg']},
@@ -1424,8 +1424,8 @@ function newPlayer(nm,fur,cloak){const w=makeItem('waffe',0,0,0);Object.assign(w
 /* Aufwerten bis Stufe 5 (Sebastian, 16.12.): Waffe +1 Schaden auf 1, 2, 4, 5; Volltreffer +10 % ab 3, +5 % ab 5. Rüstung +2 Leben je Stufe, Schutz +1 ab 3 und ab 5. */
 const UPMAX=5;function upB(s){return Math.min(s,2)+(s>=4?1:0)+(s>=5?1:0)}function upK(s){return(s>=3?10:0)+(s>=5?5:0)}function upS(s){return(s>=3?1:0)+(s>=5?1:0)}
 function stats(){const P=G.P,w=P.eq.waffe,a=P.eq.ruest,t=P.eq.talis,pb=petB(),it=[w,a,t,pb].filter(Boolean),sum=k=>it.reduce((s,i)=>s+(i[k]||0),0);
-  return{die:w?w.die:4,bon:P.sk.klinge+sum('bon')+(w?upB(w.stufe):0)+(w&&w.z==='glut'?2:0),schutz:(a?a.s+upS(a.stufe):0)+(pb.schutz||0),tpMax:10+(P.lv-1)*2+P.sk.zaeh*3+(a?a.stufe*2:0)+sum('tp'),
-    aus:clamp(5+Math.min(P.sk.flink,5)*6+Math.max(0,P.sk.flink-5)*2+sum('aus')+(a&&a.z==='schimmer'?8:0),0,60),krit:5+P.sk.flink*2+sum('krit')+(w?upK(w.stufe):0),kern:Math.min(P.sk.spuer,5)*15+Math.max(0,P.sk.spuer-5)*10+sum('kern'),sicht:SET.sicht+Math.floor((Math.min(P.sk.spuer,5)+1)/2)+(P.sk.spuer>=8?1:0)+sum('sicht'),lauf:SET.lauf+Math.floor(Math.min(P.sk.flink,5)/2)+(P.sk.flink>=8?1:0)+sum('lauf'),warm:Math.max(a&&a.warm||0,pb.warm||0),licht:a&&a.licht||0,schnee:!!(a&&a.schnee)}}
+  return{die:w?w.die:4,bon:P.sk.klinge+sum('bon')+(w?upB(w.stufe):0)+(w&&w.z==='glut'?2:0),schutz:(a?a.s+upS(a.stufe):0)+(pb.schutz||0),tpMax:10+(P.lv-1)*2+P.sk.zaeh*3+Math.max(0,P.sk.zaeh-10)+(a?a.stufe*2:0)+sum('tp'),
+    aus:clamp(5+Math.min(P.sk.flink,5)*6+Math.max(0,Math.min(P.sk.flink,10)-5)*2+Math.max(0,P.sk.flink-10)+sum('aus')+(a&&a.z==='schimmer'?8:0),0,60),krit:5+P.sk.flink*2+sum('krit')+(w?upK(w.stufe):0),kern:Math.min(P.sk.spuer,5)*15+Math.max(0,Math.min(P.sk.spuer,10)-5)*10+Math.max(0,P.sk.spuer-10)*8+sum('kern'),sicht:SET.sicht+Math.floor((Math.min(P.sk.spuer,5)+1)/2)+(P.sk.spuer>=8?1:0)+(P.sk.spuer>=12?1:0)+sum('sicht'),lauf:SET.lauf+Math.floor(Math.min(P.sk.flink,5)/2)+(P.sk.flink>=8?1:0)+sum('lauf'),warm:Math.max(a&&a.warm||0,pb.warm||0),licht:a&&a.licht||0,schnee:!!(a&&a.schnee)}}
 function fixTp(){G.P.tp=clamp(G.P.tp,0,stats().tpMax)}
 
 function makeLevel(idx,sv){const D=LEVELS[idx%LEVELS.length],L={idx,D,seed:sv?sv.seed:((SET.seed+idx*7919)>>>0),size:sv?sv.size:SET.size,dens:sv?sv.dens:SET.dens};(D.ring?genRing:D.castle?genCastle:D.lair||D.berg?genLair:D.maze?genMaze:genWorld)(L);if(D.moor){moorGen(L);moorReachFoes(L)}if(D.wetter)wetterGen(L);if(D.donner)donnerGen(L);if(D.pilz)pilzGen(L);if(D.wurzel)wurzelGen(L);if(D.kristall)kristallGen(L);dkCarve(L);
@@ -2293,8 +2293,8 @@ function openHeld(){const P=G.P,st=stats();INVV='held';SPKNEXT=true;
   <div class="eqWrap eqHeld"><div class="eqCol">${eqSlotH('ruest')}${eqSlotH('talis')}${pet}</div><div class="eqMid" data-drop="maus"><canvas id="ruPrev" width="300" height="300"></canvas></div><div class="eqCol">${eqSlotH('waffe')}<div class="eqSlot herb${P.kraut?'':' empty'}" data-a="useKraut"${P.kraut?' data-drag="kraut"':''}><div class="ic">${ico('kraut',36)}<i class="tCnt">${P.kraut}</i></div></div>${bag}</div></div>
   <p class="eqSt chips cen">${chipS('leben',P.tp+'/'+st.tpMax,'tp')}${chipS('schaden',dmgTxt(st.die,st.bon),'sch')}${chipS('schutz',st.schutz,'schutz')}${chipS('aus',st.aus+' %','aus')}${chipS('krit',st.krit+' %','krit')}${chipS('sicht',st.sicht,'sicht')}</p>
   <div id="ruDet">${eqDet()}</div>${spRow()}
-  <h3>Fähigkeiten${skMax()>5?'<span class="mstr">★ Meister</span>':''} ${P.sp?`<span class="spFree">${ico('plus',20)} ${P.sp}</span>`:''}</h3>
-  ${SKILLS.map(s=>`<div class="sk">${ico(SKI[s.k][0],30)}<div class="tx"><b>${s.n}</b><div class="skL"><div class="pips">${Array.from({length:skMax()},(_,i)=>`<i class="${i<P.sk[s.k]?'on':''}${i>=5?' m':''}${i===5?' gap':''}"></i>`).join('')}</div><span class="chips">${SKI[s.k][1]()}</span></div></div><button class="btn ib ${P.sp?'p':''}" data-a="skill" data-k="${s.k}" ${P.sp&&P.sk[s.k]<skMax()?'':'disabled'} aria-label="${s.n} verbessern">${ico('plus',24)}</button></div>`).join('')}
+  <h3>Fähigkeiten${skMax()>10?'<span class="mstr gm">★★ Großmeister</span>':skMax()>5?'<span class="mstr">★ Meister</span>':''} ${skCan()?`<span class="spFree">${ico('plus',20)} ${P.sp}</span>`:''}</h3>
+  ${SKILLS.map(s=>`<div class="sk">${ico(SKI[s.k][0],30)}<div class="tx"><b>${s.n}</b><div class="skL"><div class="pips">${Array.from({length:skMax()},(_,i)=>`<i class="${i<P.sk[s.k]?'on':''}${i>=5?' m':''}${i>=10?' g':''}${i===5||i===10?' gap':''}"></i>`).join('')}</div><span class="chips">${SKI[s.k][1]()}</span></div></div><button class="btn ib ${P.sp&&P.sk[s.k]<skMax()?'p':''}" data-a="skill" data-k="${s.k}" ${P.sp&&P.sk[s.k]<skMax()?'':'disabled'} aria-label="${s.n} verbessern">${ico('plus',24)}</button></div>`).join('')}${skZRow()}
   <div class="row heldEnd"><button class="btn ib" data-a="saveNow">${ico('speichern',22)} Speichern</button><button class="btn ib" data-a="toTitle">${ico('back',22)} Zum Startbildschirm</button></div>`,true,()=>{RSEL=null});document.body.classList.add('invOpen');gearPrev();petPrevDraw()}
 ACT.toBag=()=>{RSEL=null;RUCKFROM=true;ov.classList.remove('on');onClose=null;openRuck()};
 ACT.heldPet=()=>{if(!wardP().pet.length){toast('Begleiter gibt es beim Krämer im Dorf.');return}ACT.toBag()};
@@ -2354,12 +2354,23 @@ $('rHs').addEventListener('click',e=>{e.stopPropagation();if(document.body.class
 
 const STATT={tp:'Leben: so viel hält dein Capy aus.',sch:'Schaden: so fest schlägt dein Capy zu.',schutz:'Schutz: so viel Schaden fängt die Rüstung ab.',aus:'Ausweichen: so oft prallen Angriffe ab.',krit:'Volltreffer: so oft trifft das Capy doppelt.',lauf:'Laufweite: so viele Felder pro Zug.',sicht:'Sicht: so weit sieht das Capy im Nebel.'};
 const SKN=k=>G.P.sk[k]+1;
-const SKI={klinge:['schaden',()=>nchip('schaden','+1','Schaden: jeder Punkt hier macht jeden Schlag 1 stärker.')],zaeh:['leben',()=>nchip('leben','+3','Herz: jeder Punkt hier gibt 3 Leben mehr.')],flink:['aus',()=>{const n=SKN('flink');return pchip('aus',n<=5?6:2)+pchip('krit',2)+(n===2||n===4||n===8?nchip('lauf','+1','Pfoten: Du läufst 1 Feld weiter.'):'')}],spuer:['sicht',()=>{const n=SKN('spuer');return([1,3,5,8].includes(n)?nchip('sicht','+1','Auge: Du siehst 1 Feld weiter.'):'')+pchip('kerne',n<=5?15:10)}]};
-function skMax(){const P=G.P;return SKILLS.every(x=>P.sk[x.k]>=5)?10:5}
+const SKI={klinge:['schaden',()=>nchip('schaden','+1','Schaden: jeder Punkt hier macht jeden Schlag 1 stärker.')],zaeh:['leben',()=>SKN('zaeh')>10?nchip('leben','+4','Herz: jeder Punkt hier gibt 4 Leben mehr.'):nchip('leben','+3','Herz: jeder Punkt hier gibt 3 Leben mehr.')],flink:['aus',()=>{const n=SKN('flink');return pchip('aus',n<=5?6:n<=10?2:1)+pchip('krit',2)+(n===2||n===4||n===8?nchip('lauf','+1','Pfoten: Du läufst 1 Feld weiter.'):'')}],spuer:['sicht',()=>{const n=SKN('spuer');return([1,3,5,8,12].includes(n)?nchip('sicht','+1','Auge: Du siehst 1 Feld weiter.'):'')+pchip('kerne',n<=5?15:n<=10?10:8)}],zauber:['zstab',()=>nchip('zstab','+10 %','Zauberstab: jeder Punkt hier macht deine Zauber stärker.')+(skZv()%2===0&&skZv()<SKZ.max?nchip('sanduhr','−1','Sanduhr: Dein Zauber ist eine Runde schneller wieder bereit.'):'')]};
+function skMax(){const P=G.P;return SKILLS.every(x=>P.sk[x.k]>=10)?15:SKILLS.every(x=>P.sk[x.k]>=5)?10:5}
+/* Großmeister und Zauberkunde (Sebastian 31.12.): Sind alle vier Fähigkeiten auf 10, wachsen sie bis 15 (neue Stufen lila, ★★ Großmeister),
+   und die fünfte Fähigkeit Zauberkunde (5 Stufen) erscheint: Zauber +10 % je Stufe, Zauberknopf schneller bereit (spCdMax). */
+const SKZ={k:'zauber',n:'Zauberkunde',max:5};
+function skZ(){return skMax()===15}
+function skZv(){return G.P&&G.P.sk&&G.P.sk.zauber||0}
+function skCan(){const P=G.P;return!!P.sp&&(SKILLS.some(x=>P.sk[x.k]<skMax())||(skZ()&&skZv()<SKZ.max))}
+IC.zstab='<path d="M4 20L15 9" stroke="#6a3c1e" stroke-width="3"/><path d="M4 20L15 9" stroke="#b07a3e" stroke-width="1.4"/><path d="M17 2.5l1.1 2.6 2.7.3-2 1.9.6 2.7-2.4-1.4-2.4 1.4.6-2.7-2-1.9 2.7-.3z" fill="#c58cff" stroke="#5a2a8a" stroke-width="1.2"/><circle cx="8" cy="7" r="1" fill="#c58cff" stroke="none"/><circle cx="20" cy="14" r="1" fill="#c58cff" stroke="none"/>';
+function skZRow(){if(!skZ())return'';const P=G.P,z=skZv(),ok=P.sp&&z<SKZ.max;
+  return`<div class="sk skz">${ico('zstab',30)}<div class="tx"><b>${SKZ.n}</b><div class="skL"><div class="pips">${Array.from({length:SKZ.max},(_,i)=>`<i class="${i<z?'on':''} z"></i>`).join('')}</div><span class="chips">${SKI.zauber[1]()}</span></div></div><button class="btn ib ${ok?'p':''}" data-a="skill" data-k="zauber" ${ok?'':'disabled'} aria-label="${SKZ.n} verbessern">${ico('plus',24)}</button></div>`}
 ACT.saveNow=()=>{save();try{if(CLOUD.db&&CLOUD.q.size){clearTimeout(CLOUD.tm);CLOUD.tm=0;cloudFlush()}}catch(e){}snd('coin');toast('Gespeichert ✓')};
 /* Antippen zeigt die Erklärung und liest sie vor (Sebastian 27.12.); ohne Vorlesen nur die Zeile oben */
 ACT.statTip=(d,b)=>sayTip(b,STATT[d.k]);
-ACT.skill=d=>{const P=G.P;if(!P.sp||P.sk[d.k]>=skMax())return;const was=skMax();P.sp--;P.sk[d.k]++;if(d.k==='zaeh')P.tp+=3;fixTp();snd('lvl');save();
+ACT.skill=d=>{const P=G.P;if(d.k==='zauber'){if(!P.sp||!skZ()||skZv()>=SKZ.max)return;P.sp--;P.sk.zauber=skZv()+1;if(P.spCd>spCdMax())P.spCd=spCdMax();snd('lvl');save();again(invAgain);return}
+  if(!P.sp||!(d.k in P.sk)||P.sk[d.k]>=skMax())return;const was=skMax();P.sp--;P.sk[d.k]++;if(d.k==='zaeh')P.tp+=P.sk.zaeh>10?4:3;fixTp();snd('lvl');save();
+  if(was===10&&skMax()===15){snd('win');panel(`<h2>Großmeister!</h2><div style="text-align:center;font-size:44px;color:#a45ad8;line-height:1">★★</div><p>Alle vier Fähigkeiten sind auf Stufe 10. Du bist jetzt ein <b>Großmeister-Capy</b>!</p><p>Deine Fähigkeiten können jetzt bis <b>Stufe 15</b> wachsen, die neuen Stufen leuchten lila. Und du lernst eine neue Fähigkeit: die <b>Zauberkunde</b>. Sie macht deine Zauber stärker und schneller wieder bereit.</p><div class="row"><button class="btn p" data-a="meisterOk">Juhu!</button></div>`);SPKNEXT=true;ttsAuto();return}
   if(was===5&&skMax()===10){snd('win');panel(`<h2>Meisterschaft!</h2><div style="text-align:center;font-size:44px;color:#e0a020;line-height:1">★</div><p>Alle vier Fähigkeiten sind auf Stufe 5. Du bist jetzt ein <b>Meister-Capy</b>!</p><p>Ab sofort können deine Fähigkeiten bis <b>Stufe 10</b> wachsen. Die neuen Stufen leuchten golden.</p><div class="row"><button class="btn p" data-a="meisterOk">Juhu!</button></div>`);SPKNEXT=true;ttsAuto();return}
   again(invAgain)};
 ACT.meisterOk=()=>{closePanel();setTimeout(openHeld,150)};
@@ -4528,6 +4539,8 @@ const SPELLS={
     svg:'<g stroke="#e8a020" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.6" fill="#ffd447" stroke="#b07a10" stroke-width="1.3"/><circle cx="12" cy="12" r="3.2" fill="#ffe98a"/>'}};
 const SPELLS_SPAETER=['wind','stein','blitz','dornen','sterne'];/* plus die schon fertige Frühlingssonne */
 const SPCD=6;
+/* Zauberkunde (Sebastian 31.12.): je Stufe +10 % Zauberschaden, auf Stufe 1, 3 und 5 ist der Zauber eine Runde schneller bereit */
+function spCdMax(){return SPCD-Math.floor((skZv()+1)/2)}function spPow(){return 1+.1*skZv()}
 function spIcon(k,s){const S=SPELLS[k];return S?`<svg class="ico" viewBox="0 0 24 24" width="${s||24}" height="${s||24}" aria-hidden="true">${S.svg}</svg>`:''}
 function spInit(){const P=G.P;if(!P)return;P.spells=P.spells||[];if(P.spCd==null)P.spCd=0;if(P.spell&&!P.spells.includes(P.spell))P.spell=P.spells[0]||null}
 function spLearn(k){const P=G.P;spInit();if(P.spells.includes(k))return false;P.spells.push(k);P.spell=k;return true}
@@ -4551,7 +4564,7 @@ ACT.spSel=d=>{const P=G.P;if(!P.spells.includes(d.k))return;P.spell=d.k;snd('cli
 const SPBTN=(()=>{const b=document.createElement('button');b.className='kb zauber';b.dataset.k='zauber';b.setAttribute('aria-label','Zauber');ovK.appendChild(b);
   b.addEventListener('click',e=>{e.stopPropagation();if(b.disabled||!K||K.busy||K.end)return;spTest()});return b})();
 function spUpd(){const P=G.P,b=SPBTN;spInit();const on=!!(K&&P.spell&&P.spells.length);b.style.display=on?'':'none';if(!on)return;
-  if(b.dataset.s!==P.spell){b.dataset.s=P.spell;b.innerHTML=spIcon(P.spell,40)}const f=1-Math.min(1,P.spCd/SPCD);b.style.setProperty('--f',f);b.classList.toggle('full',P.spCd<=0);
+  if(b.dataset.s!==P.spell){b.dataset.s=P.spell;b.innerHTML=spIcon(P.spell,40)}const f=1-Math.min(1,P.spCd/spCdMax());b.style.setProperty('--f',f);b.classList.toggle('full',P.spCd<=0);
   b.disabled=!!(K.busy||K.end||P.spCd>0||K.stuck||K.lift||K.fin)}
 /* Frostzauber (Kinder, 26.12.): Der Gegner setzt nicht nur den Zug direkt nach dem Zauber aus, sondern auch den nach deinem nächsten Schlag. Vorher taute er sofort wieder auf und schlug nach deinem nächsten Angriff zurück. */
 const SPFRZ=2;
@@ -4569,8 +4582,8 @@ function spSpark(){const T=SPT;if(!T)return;if(T.n>=5){setTimeout(()=>spCast(T.h
   s.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();fin(true)});T.o.appendChild(s);setTimeout(()=>fin(false),life)}
 function spCast(hits){const P=G.P,T=SPT;SPT=null;if(T)T.o.remove();if(!K||K.end)return;const k=P.spell,S=SPELLS[k],F=K.F,st=stats();
   if(k==='blitz'){spBlitzCast(hits);return}if(k==='stein'){spSteinCast(hits);return}
-  const fr=k==='frost';let n=Math.round((dice(2,st.die)+st.bon)*(fr?.3+.2*hits:.5+.35*hits));const eff=F.frost&&(k==='feuer'||k==='sonne');if(eff)n=Math.round(n*1.5);n=Math.max(1,n);
-  P.spCd=SPCD;K.spFx={k,t0:performance.now(),hits};snd(hits>=4?'crit':'hit');[523,659,784,1046].slice(0,1+Math.min(3,hits)).forEach((f,i)=>tone(f,.25,'triangle',.05,0,i*.08));
+  const fr=k==='frost';let n=Math.round((dice(2,st.die)+st.bon)*(fr?.3+.2*hits:.5+.35*hits)*spPow());const eff=F.frost&&(k==='feuer'||k==='sonne');if(eff)n=Math.round(n*1.5);n=Math.max(1,n);
+  P.spCd=spCdMax();K.spFx={k,t0:performance.now(),hits};snd(hits>=4?'crit':'hit');[523,659,784,1046].slice(0,1+Math.min(3,hits)).forEach((f,i)=>tone(f,.25,'triangle',.05,0,i*.08));
   setTimeout(()=>{if(!K||K.end)return;K.hp-=n;K.foeFlash=1;K.shake=.5;K.qk=.5;K.qkA=14;kPop('foe','−'+n,'#ffd447','perf');let msg=(hits>=5?'Alle Funken gefangen! ':hits>=3?'Gut gezielt! ':'')+S.n+'! '+n+' Schaden.';
     if(fr){K.frozen=true;K.frzN=SPFRZ;K.frzS=1;K.frzT=TT;msg+=' '+nm(F)+' ist eingefroren!'}
     if(eff)msg+=' '+(k==='feuer'?'Feuer':'Die Sonne')+' wirkt besonders gut gegen Eis!';if(K.eis>0&&(k==='feuer'||k==='sonne')&&!F.stein){K.eis--;msg+=' Ein Stück Eispanzer schmilzt.'}
@@ -5706,8 +5719,8 @@ SPELLS.blitz={n:'Blitz',boss:'zackenschweif',col:'#ffe24a',d:'Schlägt mehrmals 
   svg:'<path d="M14 1.5 4.5 13.5h6l-2.5 9 11-13.5h-6.2L15.6 1.5z" fill="#ffe24a" stroke="#7a5a10" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 4.5 8 11.5" stroke="#fffbe0" stroke-width="1.3" stroke-linecap="round"/>'};
 {const i=SPELLS_SPAETER.indexOf('blitz');if(i>=0)SPELLS_SPAETER.splice(i,1)}
 /* Mehrere Einschläge nacheinander, jeder 0,45 × (2 Würfel + Bonus) */
-function spBlitzCast(hits){const P=G.P,F=K.F,st=stats(),n=Math.max(1,hits),parts=[];for(let i=0;i<n;i++)parts.push(Math.max(1,Math.round((dice(2,st.die)+st.bon)*.45)));
-  P.spCd=SPCD;K.spFx={k:'blitz',t0:performance.now(),hits,st:parts.map((_,i)=>.25+i*.3)};snd(hits>=4?'crit':'hit');let sum=0,i=0;
+function spBlitzCast(hits){const P=G.P,F=K.F,st=stats(),n=Math.max(1,hits),parts=[];for(let i=0;i<n;i++)parts.push(Math.max(1,Math.round((dice(2,st.die)+st.bon)*.45*spPow())));
+  P.spCd=spCdMax();K.spFx={k:'blitz',t0:performance.now(),hits,st:parts.map((_,i)=>.25+i*.3)};snd(hits>=4?'crit':'hit');let sum=0,i=0;
   const one=()=>{if(!K||K.end)return;const d=parts[i];K.hp-=d;sum+=d;K.foeFlash=1;K.shake=.35;K.qk=.3;K.qkA=10;kPop('foe','−'+d,'#ffe24a','perf');tone(1600-i*120,.12,'square',.04,300);tone(90,.2,'sawtooth',.04,40,.03);i++;
     if(K.hp<=0||i>=n){const msg=(hits>=5?'Alle Funken gefangen! ':hits>=3?'Gut gezielt! ':'')+'Blitz! '+n+(n>1?' Einschläge':' Einschlag')+', '+sum+' Schaden.';kE('krit','−'+sum,'#b4402b');kMsg(msg);updK();
       if(K.hp<=0){setTimeout(victory,600);return}foeTurnSoon(1100);return}setTimeout(one,300)};
@@ -7000,8 +7013,8 @@ function drawStoneCrust(g,x,y,w,h,n){n=Math.ceil(n/2);g.save();for(let i=0;i<n;i
 SPELLS.stein={n:'Steinschlag',col:'#b0a490',d:'Felsbrocken fallen vom Himmel. Danach ist der Panzer des Gegners für den ganzen Kampf gebrochen.',
   svg:'<path d="M3.5 21.5 6 14l5-2.5 4.5 2 3 6.5-3 2z" fill="#a89a84" stroke="#4a4030" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 9.5 11 4.5l4-1.8 3.5 2.4-.8 4.4-4.2 1.6z" fill="#c8bca6" stroke="#4a4030" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 1.5l-1.4 1.6M19.5 7.5l2-.6M6 9l-2-1" stroke="#7a6a50" stroke-width="1.3" stroke-linecap="round"/><path d="M7 15.5l3 3" stroke="#fff6dc" stroke-width="1" stroke-linecap="round"/>'};
 {const i=SPELLS_SPAETER.indexOf('stein');if(i>=0)SPELLS_SPAETER.splice(i,1)}
-function spSteinCast(hits){const P=G.P,F=K.F,st=stats(),n=Math.max(1,Math.round((dice(2,st.die)+st.bon)*(.45+.3*hits)));
-  P.spCd=SPCD;K.spFx={k:'stein',t0:performance.now(),hits,st:[0,.12,.24,.36,.48].slice(0,2+Math.min(3,hits))};snd(hits>=4?'crit':'hit');
+function spSteinCast(hits){const P=G.P,F=K.F,st=stats(),n=Math.max(1,Math.round((dice(2,st.die)+st.bon)*(.45+.3*hits)*spPow()));
+  P.spCd=spCdMax();K.spFx={k:'stein',t0:performance.now(),hits,st:[0,.12,.24,.36,.48].slice(0,2+Math.min(3,hits))};snd(hits>=4?'crit':'hit');
   setTimeout(()=>{if(!K||K.end)return;K.hp-=n;K.foeFlash=1;K.shake=.6;K.qk=.5;K.qkA=14;kPop('foe','−'+n,'#e8dcc0','perf');const had=!K.sbr;K.sbr=1;K.eis=0;K.buf=0;
     let msg=(hits>=5?'Alle Funken gefangen! ':hits>=3?'Gut gezielt! ':'')+'Steinschlag! '+n+' Schaden.'+(had?' Der Panzer von '+nmL(F)+' ist gebrochen, jetzt schützt '+(ART[F.kind]==='Die'?'sie':'ihn')+' nichts mehr!':'');
     kE('krit','−'+n,'#b4402b');kMsg(msg);updK();if(K.hp<=0){setTimeout(victory,600);return}foeTurnSoon(1300)},760)}
