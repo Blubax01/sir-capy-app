@@ -8661,7 +8661,29 @@ function drawHdeko(g,e,x,y,t){g.save();
     for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.42+Math.sin(t*1.3+i)*.04;g.fillStyle=i%2?'#6aa843':'#7cbc52';g.beginPath();g.ellipse(x+Math.cos(a)*10,y-12+Math.sin(a)*12,3.5,10,a+Math.PI/2,0,7);g.fill()}
     g.fillStyle='#c4683a';g.strokeStyle='#7a3a1a';g.lineWidth=1.5;g.beginPath();g.moveTo(x-9,y-8);g.lineTo(x+9,y-8);g.lineTo(x+7,y+4);g.lineTo(x-7,y+4);g.closePath();g.fill();g.stroke();g.fillStyle='#d8784a';g.fillRect(x-10,y-10,20,4)}
   g.restore()}
+/* Noch nicht gebaute Zimmer (Sebastian 31.12., Entwurf): Statt leerer Wand sieht man den Umriss des Zimmers als vertiefte Fläche mit Holzrahmen,
+   darin blass die typischen Möbel. Das nächste Zimmer leuchtet golden, die späteren sind grau mit Schloss. Antippen = wie das Bauschild an der Tür. */
+const HXRPIC={wohn:[['g_kamin',0,-14,1.5],['g_sessel',-1.05,26,1.05],['g_teppich',.55,46,1.1]],schlaf:[['g_bett',0,24,1.55],['g_pflanze',1.15,6,1.15],['g_lampe',-1.25,10,1.1]],kueche:[['g_herd',-.55,-6,1.4],['g_ktisch',.75,34,1.2],['g_regal',.2,-62,1]]};
+function hxRoomRect(id){const m=G.map,R=HXROOM[id];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let r=R.r0;r<=R.r1;r++)for(const c of[R.c0,R.c1]){const[x,y]=m.top(c,r);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const hw=(m.top(R.c0+1,R.r0)[0]-m.top(R.c0,R.r0)[0])*.5;return[x0-hw*.55,y0-hw*.75,x1+hw*.55,y1+hw*.45]}
+function homeRooms(g,m,t){let first=1;
+  for(const id of HXORDER){if(hxBuilt(id))continue;const nxt=first;first=0;const[x0,y0,x1,y1]=hxRoomRect(id),w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;g.save();
+    /* vertiefte Fläche */const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,nxt?'rgba(58,34,16,.62)':'rgba(48,34,24,.66)');gr.addColorStop(1,nxt?'rgba(96,62,30,.5)':'rgba(70,58,48,.55)');
+    g.fillStyle=gr;g.beginPath();g.roundRect(x0,y0,w,h,22);g.fill();
+    g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=10;g.beginPath();g.roundRect(x0+5,y0+5,w-10,h-10,18);g.stroke();
+    /* blasse Möbel */g.save();g.beginPath();g.roundRect(x0,y0,w,h,22);g.clip();g.globalAlpha=nxt?.5:.3;if('filter' in g)g.filter=nxt?'sepia(.35)':'grayscale(1)';
+    const hs=(m.top(1,1)[0]-m.top(0,1)[0]);for(const[iid,dx,dy,f]of HXRPIC[id]){const it=HZB.it[iid],S=HSLOT[it.slot];if(!it||!S)continue;hxImg(g,'it_'+iid,it.svg,cx+dx*hs*1.6,cy+dy+S.box[3]*HXF*f*.35,S.box,HXF*f)}
+    g.restore();
+    /* Holzrahmen */const p=.75+.25*Math.sin(t*2.6);g.lineWidth=7;g.strokeStyle=nxt?'#b07a3e':'#8a7a6a';g.beginPath();g.roundRect(x0,y0,w,h,22);g.stroke();
+    g.lineWidth=2;g.strokeStyle=nxt?'rgba(255,214,110,'+(.55+.4*p)+')':'rgba(220,210,196,.5)';if(!nxt)g.setLineDash([10,8]);g.beginPath();g.roundRect(x0+7,y0+7,w-14,h-14,17);g.stroke();g.setLineDash([]);
+    if(nxt){g.shadowColor='rgba(255,210,90,.8)';g.shadowBlur=18*p;g.lineWidth=3;g.strokeStyle='rgba(255,220,120,'+(.35*p)+')';g.beginPath();g.roundRect(x0-2,y0-2,w+4,h+4,24);g.stroke();g.shadowBlur=0}
+    else{/* Schloss in der Mitte oben */const lx=cx,ly=y0+34;g.fillStyle='rgba(240,232,214,.92)';g.strokeStyle='#6a5a4a';g.lineWidth=2.5;g.beginPath();g.arc(lx,ly,20,0,7);g.fill();g.stroke();
+      g.strokeStyle='#5a4a3a';g.lineWidth=3.2;g.beginPath();g.arc(lx,ly-4,6.5,Math.PI,0);g.stroke();g.fillStyle='#c9962e';g.lineWidth=1.8;g.beginPath();g.roundRect(lx-9,ly-4,18,14,3);g.fill();g.stroke()}
+    g.restore()}}
+function hxRoomHit(wx,wy){for(const id of HXORDER){if(hxBuilt(id))continue;const[x0,y0,x1,y1]=hxRoomRect(id);if(wx>=x0&&wx<=x1&&wy>=y0&&wy<=y1)return G.sub.ents.find(e=>e.k==='bau'&&e.room===id)||null}return null}
 function homeFlat(g){if(!(G.sub&&G.sub.home))return;const m=G.map,t=TT;
+  homeRooms(g,m,t);
   /* Sonnenlicht von den Fenstern */
   for(const e of G.sub.ents){if(e.typ!=='hdeko'||e.k!=='fenster')continue;const[x,y]=m.top(e.c,e.r),d=e.dir,L=d==='d'?110:150,p=.8+.2*Math.sin(t*.7+x);
     const ex=d==='l'?x-L:d==='r'?x+L:x+20,ey=d==='d'?y+L:y+70,gr=g.createLinearGradient(x,y,ex,ey);gr.addColorStop(0,'rgba(255,244,200,'+(.32*p)+')');gr.addColorStop(1,'rgba(255,244,200,0)');g.fillStyle=gr;g.beginPath();
@@ -8693,7 +8715,7 @@ function hxHit(wx,wy){if(!(HOME.on&&G.sub&&G.sub.home))return null;const m=G.map
     else if(e.k==='slot'){const S=HSLOT[e.sl];if(S&&hItemFor(e.sl))R=[x+S.box[0]*HXF,by+S.box[1]*HXF,x+(S.box[0]+S.box[2])*HXF,by+Math.min(4,(S.box[1]+S.box[3])*HXF)]}
     else if(e.k==='tro'&&e.ped){const T=HZB.tro[e.key],yy=by-26;R=[Math.min(x-15,x+T.box[0]*.72),yy+T.box[1]*.72,Math.max(x+15,x+(T.box[0]+T.box[2])*.72),by]}
     if(R&&inR(R)&&(!best||e.r>best.r))best=e}
-  return best}
+  return best||hxRoomHit(wx,wy)}
 function homeOver(g){if(!(G.sub&&G.sub.home))return;hxDoorDraw(g);const m=G.map,t=TT,[x0,y0]=m.top(1,7),[x1,y1]=m.top(23,9);
   for(let i=0;i<9;i++){const ph=i*2.3,x=x0+((Math.sin(t*.13+ph)+1)/2)*(x1-x0),y=y0-20+((Math.sin(t*.17+ph*1.7)+1)/2)*(y1-y0),f=.5+.5*Math.sin(t*3+ph);
     const gl=g.createRadialGradient(x,y,.5,x,y,7);gl.addColorStop(0,'rgba(255,236,150,'+(.8*f)+')');gl.addColorStop(1,'rgba(255,236,150,0)');g.fillStyle=gl;g.beginPath();g.arc(x,y,7,0,7);g.fill()}}
