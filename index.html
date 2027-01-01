@@ -1678,7 +1678,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
 function pUp(e,cancel){const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(!p)return;if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}if(!cancel&&drag&&!drag.moved&&performance.now()-p.t<700)tap(e.clientX,e.clientY);drag=null}
 cv.addEventListener('pointerup',e=>pUp(e,false));cv.addEventListener('pointercancel',e=>pUp(e,true));cv.addEventListener('lostpointercapture',e=>{if(ptrs.has(e.pointerId))pUp(e,true)});addEventListener('blur',()=>{ptrs.clear();pinch=null;drag=null});document.addEventListener('visibilitychange',()=>{ptrs.clear();pinch=null;drag=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();CAM.z=clamp(CAM.z*(e.deltaY<0?1.1:.9),.5,1.8)},{passive:false});
-function tap(sx,sy){if(!G.map||K||panelOpen())return;const[wx,wy]=s2w(sx,sy),m=G.map;let[c,r]=pickHex(wx,wy);if(hpetTap(wx,wy))return;{const h=typeof hxHit==='function'&&hxHit(wx,wy);if(h){c=h.c;r=h.r;if(h.typ==='aus'){FX.push({ring:1,c,r,t:0});snd('click');if(PL.c===c&&PL.r===r&&!PL.seg)return leaveSub();return goTo(c,r,()=>{if(PL.c===c&&PL.r===r)leaveSub()})}}}if(!m.inb(c,r))return;FX.push({ring:1,c,r,t:0});
+function tap(sx,sy){if(!G.map||K||panelOpen())return;const[wx,wy]=s2w(sx,sy),m=G.map;let[c,r]=pickHex(wx,wy);if(hxSwapHit(wx,wy))return;if(hpetTap(wx,wy))return;{const h=typeof hxHit==='function'&&hxHit(wx,wy);if(h){c=h.c;r=h.r;if(h.typ==='aus'){FX.push({ring:1,c,r,t:0});snd('click');if(PL.c===c&&PL.r===r&&!PL.seg)return leaveSub();return goTo(c,r,()=>{if(PL.c===c&&PL.r===r)leaveSub()})}}}if(!m.inb(c,r))return;FX.push({ring:1,c,r,t:0});
   const e=entAt(c,r);
   if(HOME.on&&HXU.e&&e!==HXU.e)HXU.e=null;/* aufstehen */
   /* Eigenes Capy antippen öffnet den Charakterbogen (Sebastian 27.12.); auf einer Leiter klettert es weiter */
@@ -8560,13 +8560,17 @@ function hkDraw(D){const L=G.L;if(!L||G.sub||!L.hk||G.map!==L.world)return;const
 function ausSnap(){const L=G.L;if(G.sub)L.ms[G.sub.mk.id].fog=enc(G.sub.m.fog);
   return JSON.parse(JSON.stringify({idx:L.idx,bossDown:!!L.bossDown,lv:{seed:L.seed,size:L.size,dens:L.dens,dead:[...L.dead],ms:L.ms,bossDown:L.bossDown,siegel:L.siegel,q:L.q,tr:[...(L.trapHit||[])],brk:L.brk||{},fog:enc(L.world.fog)},at:G.sub?G.sub.mk.id:'world',c:PL.c,r:PL.r}))}
 function ausStart(i){if(!G.P||i<0||i>=hHomeIdx())return;if(!AUS.on)AUS.home=ausSnap();AUS.on=1;AUS.i=i;
-  const L=makeLevel(i,null);L.aus=1;L.bossDown=true;if(L.D.ring)try{openGate(L,'p')}catch(e){}G.L=L;OFFERS=[];reveal0();const v=L.vil;enterWorld(v.c,v.r);
+  const L=makeLevel(i,null);L.aus=1;L.bossDown=true;if(L.D.ring)try{openGate(L,'p')}catch(e){}G.L=L;ausDone(L);OFFERS=[];reveal0();L.world.fog.fill(1);MM.dirty=true;const v=L.vil;enterWorld(v.c,v.r);
   setLoc(L.D.name,'Ausflug · zurück mit dem Haus-Knopf');HAUS.door={t:performance.now()/1000,dir:-1};setTimeout(()=>{HAUS.door=null},600);snd('door');save();
   setTimeout(()=>{const n=hkIds(i).filter(id=>!G.P.moebel.includes(id)).length;toast('Ausflug nach '+L.D.name+'!'+(n?' Hier sind noch '+n+' Truhen mit Haus-Zeichen versteckt.':''))},500)}
 function ausEnd(){const h=AUS.home;AUS.on=0;AUS.home=null;if(!h)return;G.L=makeLevel(h.idx,h.lv);OFFERS=[];reveal0();
   if(h.at!=='world'){const mk=G.L.markers.find(m=>m.id===h.at)||treeMkId(h.at);if(mk){enterSub(mk,{c:h.c,r:h.r});save();return}}enterWorld(h.c,h.r);save()}
-/* Auf Ausflügen keine Endgegner (sie bleiben besiegt) */
-{const g0=genSub;genSub=function(L,mk){const S=g0(L,mk);if(L&&L.aus&&S&&S.ents)S.ents=S.ents.filter(e=>!(e.typ==='foe'&&FOES[e.kind]&&FOES[e.kind].boss===2));return S}}
+/* Auf Ausflügen keine Endgegner und keine Wächter (sie bleiben besiegt; Sebastian 1.1.: auf der Hohen Wiese standen die drei Wächter
+   wieder mit roten Fahnen in der Leiste und die Karte war ganz im Nebel). Das Land ist ganz aufgedeckt, alle Wächter-Orte gelten als
+   geschafft (grüner Haken), alle Siegel sind da, die Burgtore offen. Normale Gegner, Truhen und Aufgaben kommen wie gehabt neu. */
+function ausDone(L){try{for(const mk of L.markers)if(mk.kind==='mini')L.ms[mk.id]=Object.assign(L.ms[mk.id]||{dead:[],open:[]},{done:true,solved:true,gateOpen:true});
+  if(L.gateTiles)for(const g of Object.keys(L.gateTiles))openGate(L,g);L.siegel=NEED();L.foes=L.foes.filter(f=>!(FOES[f.kind]&&FOES[f.kind].boss))}catch(e){console.error(e)}}
+{const g0=genSub;genSub=function(L,mk){const S=g0(L,mk);if(L&&L.aus&&S&&S.ents)S.ents=S.ents.filter(e=>!(e.typ==='foe'&&FOES[e.kind]&&FOES[e.kind].boss));return S}}
 /* Tor des Endgegners und Tor des Lands führen auf einem Ausflug nach Hause */
 function ausPortal(){if(!AUS.on)return false;SPKNEXT=true;panel(`<h2>Zurück nach Hause?</h2><p>Das schimmernde Tor bringt dich in dein Zuhause. Von dort geht es zurück in dein Land.</p><div class="row"><button class="btn p ib" data-a="ausHome">${ico('haus',24)} Nach Hause</button><button class="btn" data-a="close">Noch nicht</button></div>`);return true}
 ACT.ausHome=()=>{closePanel();homeEnter()};
@@ -8679,8 +8683,8 @@ function hobjUse(e){audio();const P=G.P;
   if(e.k==='slot'){const id=hItemFor(e.sl);
     /* Benutzen (Sebastian 30.12.): ins Bett legen, in den Sessel setzen; nochmal antippen = Möbel aussuchen */
     if(id&&(e.sl==='bett'||hxBS(e.sl)==='sessel')&&HXU.e!==e){HXU.e=e;HXU.t=TT;
-      if(e.sl==='bett'){const st=stats();e.zz=TT;snd('click');tone(392,.3,'sine',.04);tone(330,.4,'sine',.04,0,.3);if(P.tp<st.tpMax){P.tp=st.tpMax;snd('heal');toast('Ausgeschlafen! Du bist wieder ganz gesund.')}else tipOnce('nickerchen','Ein kurzes Nickerchen … Tipp nochmal aufs Bett, dann kannst du ein anderes aussuchen.');save();hud()}
-      else{snd('click');tone(523,.12,'triangle',.04);tipOnce('sessel','Gemütlich! Tipp nochmal auf den Sessel, dann kannst du einen anderen aussuchen.')}return}
+      if(e.sl==='bett'){const st=stats();e.zz=TT;snd('click');tone(392,.3,'sine',.04);tone(330,.4,'sine',.04,0,.3);if(P.tp<st.tpMax){P.tp=st.tpMax;snd('heal');toast('Ausgeschlafen! Du bist wieder ganz gesund.')}else tipOnce('nickerchen','Ein kurzes Nickerchen … Tipp auf den goldenen Knopf mit den Pfeilen, dann kannst du ein anderes Bett aussuchen.');save();hud()}
+      else{snd('click');tone(523,.12,'triangle',.04);tipOnce('sessel','Gemütlich! Tipp auf den goldenen Knopf mit den Pfeilen, dann kannst du einen anderen Sessel aussuchen.')}return}
     HXU.e=null;hxPick(e.sl);return}
   if(e.k==='buch'){snd('click');fbuchOpen();return}
   if(e.k==='karte'){snd('click');P.fl=P.fl||{};P.fl.reise=1;reiseOpen();return}
@@ -8802,7 +8806,21 @@ function hxHit(wx,wy){if(!(HOME.on&&G.sub&&G.sub.home))return null;const m=G.map
     else if(e.k==='tro'&&e.ped){const T=HZB.tro[e.key],yy=by-26;R=[Math.min(x-15,x+T.box[0]*.72),yy+T.box[1]*.72,Math.max(x+15,x+(T.box[0]+T.box[2])*.72),by]}
     if(R&&inR(R)&&(!best||e.r>best.r))best=e}
   return best||hxRoomHit(wx,wy)}
-function homeOver(g){if(!(G.sub&&G.sub.home))return;hxDoorDraw(g);const m=G.map,t=TT,[x0,y0]=m.top(1,7),[x1,y1]=m.top(23,9);
+/* Tausch-Knopf (Sebastian 1.1.: die Kinder wollten einen anderen Sessel aussuchen, Antippen setzte das Capy aber nur hinein):
+   Solange das Capy sitzt oder liegt, schwebt über dem Möbel ein goldener runder Knopf mit zwei Pfeilen im Kreis. Antippen = aufstehen
+   und die Auswahl öffnen (hxPick). Nochmal aufs Möbel tippen geht weiter auch. */
+const HXSWR=15;
+function hxSwapDraw(g){const e=HXU.e;if(!e||HXU.bx==null||!(G.sub&&G.sub.ents.includes(e)))return;const t=TT,x=HXU.bx,y=HXU.by-HXSWR+Math.sin(t*2.4)*2.5,R=HXSWR,k=Math.min(1,(t-HXU.t)*3);
+  g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(0,R+5,R*.8,3,0,0,7);g.fill();
+  const gr=g.createLinearGradient(0,-R,0,R);gr.addColorStop(0,'#ffe27a');gr.addColorStop(1,'#d99a1e');g.fillStyle=gr;g.strokeStyle='#6a3e12';g.lineWidth=2;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
+  g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-4,-R*.5,R*.55,R*.25,-.3,0,7);g.fill();
+  g.strokeStyle='#5a3210';g.fillStyle='#5a3210';g.lineWidth=2.6;g.lineCap='round';const r=R*.52;
+  for(const a0 of[-.2,Math.PI-.2]){g.beginPath();g.arc(0,0,r,a0-2.3,a0);g.stroke();const ex=Math.cos(a0)*r,ey=Math.sin(a0)*r,dx=-Math.sin(a0),dy=Math.cos(a0);
+    g.beginPath();g.moveTo(ex+dx*4.5,ey+dy*4.5);g.lineTo(ex+Math.cos(a0)*4,ey+Math.sin(a0)*4);g.lineTo(ex-Math.cos(a0)*4,ey-Math.sin(a0)*4);g.closePath();g.fill()}
+  g.restore()}
+function hxSwapHit(wx,wy){const e=HXU.e;if(!HOME.on||!e||HXU.bx==null)return false;const y=HXU.by-HXSWR;if(Math.hypot(wx-HXU.bx,wy-y)>HXSWR+8)return false;
+  HXU.e=null;audio();snd('click');hxPick(e.sl);return true}
+function homeOver(g){if(!(G.sub&&G.sub.home))return;hxDoorDraw(g);hxSwapDraw(g);const m=G.map,t=TT,[x0,y0]=m.top(1,7),[x1,y1]=m.top(23,9);
   for(let i=0;i<9;i++){const ph=i*2.3,x=x0+((Math.sin(t*.13+ph)+1)/2)*(x1-x0),y=y0-20+((Math.sin(t*.17+ph*1.7)+1)/2)*(y1-y0),f=.5+.5*Math.sin(t*3+ph);
     const gl=g.createRadialGradient(x,y,.5,x,y,7);gl.addColorStop(0,'rgba(255,236,150,'+(.8*f)+')');gl.addColorStop(1,'rgba(255,236,150,0)');g.fillStyle=gl;g.beginPath();g.arc(x,y,7,0,7);g.fill()}}
 /* ---------- zeichnen (aus drawEnt) ---------- */
@@ -8822,7 +8840,7 @@ function drawHobj(g,e,x,y,t){const by=y+(e.wand?2:7),P=G.P;g.save();
   if(e.k==='slot'){const id=hItemFor(e.sl),S=HSLOT[e.sl];
     if(id){if(!e.wand){g.fillStyle='rgba(0,0,0,.18)';ell(g,0+x,by,S.box[2]*HXF*.42,6);g.fill()}hxImg(g,'it_'+id,HZB.it[id].svg,x,by,S.box,HXF);
       if(e.sl==='kamin'&&hLandDone(3)){const T=HZB.tro.glut;hxImg(g,'tro_glut',T.svg,x,by-4,T.box,.55);const f=.5+.5*Math.sin(t*4);g.fillStyle='rgba(255,140,60,'+(.2*f)+')';g.beginPath();g.arc(x,by-14,18,0,7);g.fill()}
-      if(HXU.e===e&&G.sub&&G.sub.ents.includes(e))hxUseDraw(g,e,id,x,by,S,t);
+      if(HXU.e===e&&G.sub&&G.sub.ents.includes(e)){hxUseDraw(g,e,id,x,by,S,t);HXU.bx=x+(S.box[0]+S.box[2])*HXF*.5;HXU.by=by+S.box[1]*HXF-6}
       if(e.sl==='bett'&&e.zz&&(HXU.e===e||t-e.zz<3.5)){g.fillStyle='#3a5a9a';g.font='800 15px "Alegreya Sans",sans-serif';for(let i=0;i<3;i++){const u=((t-e.zz)*.6+i/3)%1;g.globalAlpha=1-u;g.fillText('Z',x-18+u*14,by-44-u*34)}g.globalAlpha=1}}
     else hGlow(g,x,by-(e.wand?16:12),10,t)}
   else if(e.k==='tro'){const T=HZB.tro[e.key],on=hLandDone(T.land);if(e.wand)hxShelf(g,x,by);
