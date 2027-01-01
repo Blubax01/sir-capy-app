@@ -641,7 +641,7 @@ body.fight #ebB{display:none}
 #ovK.lc .kb.zauber{right:calc(58px + var(--sr));bottom:calc(220px + var(--sb))}
 #ovK.la .kb.zauber{right:calc(38px + var(--sr));bottom:calc(178px + var(--sb));width:88px;height:88px}
 /* Geschicklichkeitstest: Zauberfunken fangen */
-.spT{position:absolute;inset:0;z-index:8;background:radial-gradient(rgba(40,20,70,.25),rgba(20,10,40,.55));animation:spIn .3s}
+.spT{position:absolute;inset:0;z-index:40;background:radial-gradient(rgba(40,20,70,.25),rgba(20,10,40,.55));animation:spIn .3s}
 @keyframes spIn{from{opacity:0}}
 .spDots{position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:30px;background:rgba(250,240,215,.9);border:2px solid #c9a24a}
 .spDots i{width:22px;height:22px;border-radius:50%;background:#d8d0c0;border:2px solid #8a7a5a}
@@ -966,6 +966,9 @@ body.zh #goal,body.zh #bQuestL,body.zh #dQuestL,body.zh #bWaitL,body.zh #bKrautL
 .infoPic{display:block;height:110px;max-width:70%;margin:0 auto 6px;object-fit:contain}
 .infoD .row{justify-content:flex-end}.infoOk{min-width:130px}
 .capyVer{margin-top:10px;text-align:right;font:700 12px "Alegreya Sans",sans-serif;color:#9a7e5a;opacity:.85;user-select:text;-webkit-user-select:text}
+
+/* Während des Funkenfangens liegen die Funken über den Fundstücken, die Fundstücke reagieren nicht (Sebastian 1.1.) */
+#ovK:has(.spT) .fsB{pointer-events:none}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1206,23 +1209,33 @@ function drawTile(g,m,c,r){
    Auf Android und Geräten mit wenig Speicher werden die Kartenstücke im Hauptspeicher gemalt statt auf der Grafikkarte
    (willReadFrequently) und etwas kleiner (BAKE 1,25 statt 1,5). Umschalten in der Werkstatt (Schlüssel capy-gfx: auto, spar, voll). */
 const GFXM=(()=>{try{return localStorage.getItem('capy-gfx')||'auto'}catch(e){return'auto'}})();
-const SPAR=GFXM==='spar'||(GFXM!=='voll'&&(/Android/i.test(navigator.userAgent)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4)));
+const GFXLOW=/Android/i.test(navigator.userAgent)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
+const SPAR=GFXM==='spar'||GFXM==='bild'||(GFXM==='auto'&&GFXLOW);
+/* Kartenstücke als Bild (Sebastian 1.1., zweiter Versuch: auch mit „sparsam“ war der Boden bunter Salat, die Möbel-Bilder daneben
+   aber immer richtig). Jedes fertig gemalte Stück wird in ein Bild (PNG) umgewandelt und dann wie die Möbel als Bild gezeichnet.
+   Bis das Bild fertig ist, gilt das Stück als fehlend (das andere Format oder die Grundfarbe springt ein). */
+const CHIMG=GFXM==='bild'||(GFXM==='auto'&&GFXLOW);
+function chToImg(ch){try{ch.cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ch.im=im;const c=ch.cv;ch.cv=im;try{c.width=c.height=1}catch(e){}};im.onerror=()=>{URL.revokeObjectURL(u);ch.im=ch.cv};im.src=u},'image/png')}catch(e){ch.im=ch.cv}}
 const CH2D=SPAR?{willReadFrequently:true}:undefined;
 const CH=512,BAKE=Math.min(SPAR?1.25:1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[],CHLOST=0;
 /* Weit herausgezoomt (Sebastian 26.12.: dunkle Rechtecke auf dem Tablet): Es waren mehr Kartenstücke sichtbar, als im Speicher Platz hatten.
    Jedes Bild wurden Stücke weggeworfen und neu gemalt, dazwischen blieben Löcher. Jetzt: ab Zoom FARZ große Stücke (CHF) in kleinerer Auflösung,
    der Speicher wächst mit der Zahl sichtbarer Stücke, und was gerade zu sehen ist, wird nie weggeworfen. */
-const CHF=1024,FARZ=.62,LOD0={S:CH,sc:BAKE,p:''},LODF={S:CHF,sc:BAKE*.62,p:'F'};
+/* Maße der Kartenstücke immer auf ein Vielfaches von 64 Pixeln runden (Sebastian 1.1.: auf dem Galaxy Tab A8 war der Boden beim
+   Herauszoomen bunter Salat). Die großen Stücke fürs Herauszoomen waren 953 bzw. 794 Pixel breit; solche „krummen“ Breiten
+   liest die Grafik mancher Tablets schief aus (Streifen). Das normale Stück hatte 768 bzw. 640 und war in Ordnung. */
+const chSc=(S,sc)=>Math.max(64,Math.round(S*sc/64)*64)/S;
+const CHF=1024,FARZ=.62,LOD0={S:CH,sc:chSc(CH,BAKE),p:''},LODF={S:CHF,sc:chSc(CHF,BAKE*.62),p:'F'};
 function chLod(z){return z<FARZ?LODF:LOD0}
 function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');try{cv.addEventListener('contextlost',()=>{CHLOST=1})}catch(e){}cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d',CH2D);g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
   const r0=Math.max(0,Math.floor((Y0-PAD-R*2-5*EH)/VS)-1),r1=Math.min(m.h-1,Math.ceil((Y0+S-PAD+R*3.2)/VS)+1),c0=Math.max(0,Math.floor((X0-PAD-HW*1.5)/HW)-1),c1=Math.min(m.w-1,Math.ceil((X0+S-PAD)/HW)+1);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)drawTile(g,m,c,r);return cv}
-function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return ch.cv}if(!force&&baked>=2)return null;baked+=L.p?2:1;ch={cv:bake(m,cx,cy,L.S,L.sc),u:frameNo};m.cache.set(k,ch);ALLCH.push([m,k]);
+function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return CHIMG&&!ch.im?null:ch.cv}if(!force&&baked>=2)return null;baked+=L.p?2:1;ch={cv:bake(m,cx,cy,L.S,L.sc),u:frameNo};if(CHIMG)chToImg(ch);m.cache.set(k,ch);ALLCH.push([m,k]);
   const lim=Math.max(26,CHNEED+8);if(ALLCH.length>lim+6){const sn=new Map();ALLCH=ALLCH.filter(([mm,kk])=>{if(!mm.cache.has(kk))return false;let st=sn.get(mm);if(!st)sn.set(mm,st=new Set());if(st.has(kk))return false;st.add(kk);return true});
-    ALLCH.sort((a,b)=>a[0].cache.get(a[1]).u-b[0].cache.get(b[1]).u);while(ALLCH.length>lim){const[mm,kk]=ALLCH[0];if(mm.cache.get(kk).u>=frameNo-1)break;ALLCH.shift();mm.cache.delete(kk)}}return ch.cv}
+    ALLCH.sort((a,b)=>a[0].cache.get(a[1]).u-b[0].cache.get(b[1]).u);while(ALLCH.length>lim){const[mm,kk]=ALLCH[0];if(mm.cache.get(kk).u>=frameNo-1)break;ALLCH.shift();mm.cache.delete(kk)}}return CHIMG&&!ch.im?null:ch.cv}
 /* Fehlt ein Stück noch, wird solange das andere Format gezeigt, wenn es schon gemalt ist */
-function chunkFallback(m,cx,cy,L,ox,oy,z){if(L.p){for(let j=0;j<2;j++)for(let i=0;i<2;i++){const c=m.cache.get((cx*2+i)+','+(cy*2+j));if(c){c.u=frameNo;ctx.drawImage(c.cv,ox+(cx*2+i)*CH*z,oy+(cy*2+j)*CH*z,CH*z+.6,CH*z+.6)}}return}
-  const fx=Math.floor(cx/2),fy=Math.floor(cy/2),c=m.cache.get('F'+fx+','+fy);if(!c)return;c.u=frameNo;const q=CH*LODF.sc;ctx.drawImage(c.cv,(cx-fx*2)*q,(cy-fy*2)*q,q,q,ox+cx*CH*z,oy+cy*CH*z,CH*z+.6,CH*z+.6)}
+function chunkFallback(m,cx,cy,L,ox,oy,z){if(L.p){for(let j=0;j<2;j++)for(let i=0;i<2;i++){const c=m.cache.get((cx*2+i)+','+(cy*2+j));if(c&&(!CHIMG||c.im)){c.u=frameNo;ctx.drawImage(c.cv,ox+(cx*2+i)*CH*z,oy+(cy*2+j)*CH*z,CH*z+.6,CH*z+.6)}}return}
+  const fx=Math.floor(cx/2),fy=Math.floor(cy/2),c=m.cache.get('F'+fx+','+fy);if(!c||(CHIMG&&!c.im))return;c.u=frameNo;const q=CH*LODF.sc;ctx.drawImage(c.cv,(cx-fx*2)*q,(cy-fy*2)*q,q,q,ox+cx*CH*z,oy+cy*CH*z,CH*z+.6,CH*z+.6)}
 function bakeAll(m){const cv=document.createElement('canvas'),s=SPAR?1.5:2;cv.width=Math.ceil(m.pxW*s);cv.height=Math.ceil(m.pxH*s);const g=cv.getContext('2d',CH2D);g.setTransform(s,0,0,s,0,0);g.fillStyle=m.pal.gap;g.fillRect(0,0,m.pxW,m.pxH);for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)drawTile(g,m,c,r);return{cv,w:m.pxW,h:m.pxH}}
 
 /* ---------- Wegfindung ---------- */
@@ -1535,7 +1548,13 @@ function stats(){const P=G.P,w=P.eq.waffe,a=P.eq.ruest,t=P.eq.talis,pb=petB(),it
 function fixTp(){G.P.tp=clamp(G.P.tp,0,stats().tpMax)}
 
 function makeLevel(idx,sv){const D=LEVELS[idx%LEVELS.length],L={idx,D,seed:sv?sv.seed:((SET.seed+idx*7919)>>>0),size:sv?sv.size:SET.size,dens:sv?sv.dens:SET.dens};(D.ring?genRing:D.castle?genCastle:D.lair||D.berg?genLair:D.maze?genMaze:genWorld)(L);if(D.moor){moorGen(L);moorReachFoes(L)}if(D.wetter)wetterGen(L);if(D.donner)donnerGen(L);if(D.pilz)pilzGen(L);if(D.wurzel)wurzelGen(L);if(D.kristall)kristallGen(L);dkCarve(L);
-  L.dead=new Set(sv?sv.dead:[]);L.foes=L.foes.filter(f=>!L.dead.has(f.id));L.ms=sv&&sv.ms?sv.ms:{};L.bossDown=sv?!!sv.bossDown:false;L.siegel=sv?sv.siegel||0:0;if(D.biome==='winter')winterize(L);if(D.biome==='herbst')autumnize(L);L.subs={};L.brk=sv&&sv.brk||{};brkApply(L.world,L.brk.w);if(sv&&sv.fog)dec(sv.fog,L.world.fog);L.trapHit=new Set(sv&&sv.tr||[]);L.alarm=0;if(D.ring){for(const mk of L.markers)if(mk.gate&&L.ms[mk.id]&&L.ms[mk.id].gateOpen)openGate(L,mk.gate);if(L.bossDown)openGate(L,'p')}qSetup(L,sv);if(D.donner)donnerSetup(L);if(D.pilz)pilzSetup(L);if(D.kristall)kristallSetup(L);hdSetup(L);gkSetup(L);hkSetup(L);return L}
+  L.dead=new Set(sv?sv.dead:[]);L.foes=L.foes.filter(f=>!L.dead.has(f.id));L.ms=sv&&sv.ms?sv.ms:{};L.bossDown=sv?!!sv.bossDown:false;L.siegel=sv?sv.siegel||0:0;if(D.biome==='winter')winterize(L);if(D.biome==='herbst')autumnize(L);L.subs={};L.brk=sv&&sv.brk||{};brkApply(L.world,L.brk.w);if(sv&&sv.fog)dec(sv.fog,L.world.fog);L.trapHit=new Set(sv&&sv.tr||[]);L.alarm=0;if(D.ring){for(const mk of L.markers)if(mk.gate&&L.ms[mk.id]&&L.ms[mk.id].gateOpen)openGate(L,mk.gate);if(L.bossDown)openGate(L,'p')}qSetup(L,sv);if(D.donner)donnerSetup(L);if(D.pilz)pilzSetup(L);if(D.kristall)kristallSetup(L);hdSetup(L);gkSetup(L);hkSetup(L);passFree(L.world);return L}
+/* Keine Deko versperrt einen Durchgang (Sebastian 1.1.: in der Gewitterburg stand eine Feuerschale mitten im einzigen breiten Weg
+   zum Eingestürzten Turm). Eine Deko, die man nicht zerschlagen kann, fliegt raus, wenn ihre begehbaren Nachbarn nicht
+   zusammenhängen (sie also in einem Gang steht). Läuft ganz am Ende von makeLevel: alles andere (Orte, Figuren, Truhen) bleibt
+   für bestehende Spielstände, wie es war; es verschwinden nur solche Deko-Felder. Für Tests: passFreeN gibt die Anzahl zurück. */
+let passFreeN=0;function passFreeDbg(){return passFreeN}function passFree(m){passFreeN=0;if(!m)return;for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++){const t=m.T(c,r);if(!t||!t.b||!t.d||BRK[t.d]||PASS[t.k]!==1)continue;
+  const p=nbs(c,r).map(([a,b])=>m.inb(a,b)&&m.pass(a,b));let arcs=0;for(let i=0;i<6;i++)if(p[i]&&!p[(i+5)%6])arcs++;if(arcs>=2){t.b=0;t.d=null;t.cov=0;passFreeN++}}if(passFreeN)m.cache.clear()}
 function curFoes(){return G.sub?G.sub.ents.filter(e=>e.typ==='foe'):G.L.foes}
 function curEnts(){return G.sub?G.sub.ents:[]}
 function markerAt(c,r){return G.sub?null:G.L.markers.find(o=>o.c===c&&o.r===r&&(o.kind!=='portal'||G.L.bossDown))}
@@ -1594,7 +1613,7 @@ function foeSees(f){const F=FOES[f.kind];if(f.stun>0||f.boss)return false;const 
 function visFoeIds(){const m=G.map;return new Set(curFoes().filter(f=>m.fog[f.r*m.w+f.c]&&litAt(f.c,f.r)).map(f=>f.id))}
 function threat(){const m=G.map;return curFoes().some(f=>m.fog[f.r*m.w+f.c]&&litAt(f.c,f.r)&&(foeSees(f)||!PL.seen.has(f.id)))}
 function goTo(c,r,act){if(EP)return;const blk=!G.map.pass(c,r)||blockedEnt(c,r),sc=PL.seg?PL.seg.tc:PL.c,sr=PL.seg?PL.seg.tr:PL.r;
-  const p=astar(G.map,sc,sr,c,r,costFn,true,9000,.75);if(!p){kurz('Da komme ich nicht hin.');snd('miss');return}if(blk)p.pop();
+  const p=astar(G.map,sc,sr,c,r,costFn,true,30000,.75);if(!p){kurz('Da komme ich nicht hin.');snd('miss');return}if(blk)p.pop();
   PL.path=p;PL.act=act||null;PL.goal=[c,r];CAM.follow=true;$('bZen').classList.remove('on');$('ctx').classList.remove('on');
   if(!PL.seg){PL.budget=stats().lauf;PL.seen=visFoeIds();if(p.length)nextSeg();else arrive()}}
 function nextSeg(){const[c,r]=PL.path[0];if(!G.map.pass(c,r)||blockedEnt(c,r)){PL.path=[];endMove();return}const k=moveCost(c,r),full=stats().lauf;
@@ -3843,7 +3862,7 @@ function openWerk(){const segS=['S','M','L'].map(k=>`<button class="${SET.size==
   <div class="set"><label>Reichweite zeigen</label><button class="tg ${SET.reach?'on':''}" data-a="tg" data-k="reach" aria-label="Reichweite zeigen"></button><small>Hell gefüllt: so weit kommt das Capy in diesem Zug. Gepunktet: so weit sieht es.</small></div>
   <div class="set"><label>Gegner-Sicht zeigen</label><button class="tg ${SET.zone?'on':''}" data-a="tg" data-k="zone" aria-label="Gegner-Sicht zeigen"></button><small>Rot schraffiert: hier entdecken dich Gegner und kommen auf dich zu.</small></div>
   <div class="set"><label>Gegner-Absicht zeigen</label><button class="tg ${SET.intent?'on':''}" data-a="tg" data-k="intent" aria-label="Gegner-Absicht zeigen"></button><small>Im Kampf steht über dem Gegner, was er als Nächstes tut.</small></div>
-  <div class="set"><label>Grafik</label><div class="seg">${[['auto','Automatisch'],['spar','Sparsam'],['voll','Voll']].map(([k,n])=>`<button class="${GFXM===k?'on':''}" data-a="setGfx" data-v="${k}">${n}</button>`).join('')}</div><small>Sparsam malt die Karte im Hauptspeicher (gegen bunte Streifen auf schwachen Tablets). Gerade: ${SPAR?'sparsam':'voll'}. Wirkt nach dem Neuladen.</small></div>
+  <div class="set"><label>Grafik</label><div class="seg">${[['auto','Automatisch'],['bild','Als Bild'],['spar','Sparsam'],['voll','Voll']].map(([k,n])=>`<button class="${GFXM===k?'on':''}" data-a="setGfx" data-v="${k}">${n}</button>`).join('')}</div><small>Gegen bunte Streifen auf schwachen Tablets: „Als Bild“ wandelt jedes Kartenstück in ein Bild um, „Sparsam“ malt es nur im Hauptspeicher. Automatisch heißt auf Android „Als Bild“. Gerade: ${CHIMG?'als Bild':SPAR?'sparsam':'voll'}. Wirkt nach dem Neuladen.</small></div>
   <div class="set"><label>Kartengröße</label><div class="seg">${segS}</div><small>S 40×30, M 56×40, L 72×52 Felder</small></div>
   <div class="set"><label>Nebel</label><button class="tg ${SET.fog?'on':''}" data-a="tg" data-k="fog" aria-label="Nebel"></button></div>
   <div class="set"><label>Unverwundbar</label><button class="tg ${SET.god?'on':''}" data-a="tg" data-k="god" aria-label="Unverwundbar"></button></div>
@@ -7674,7 +7693,7 @@ function fsFight(g,fx,base,fs,mx,my,s){if(!K)return;if(K.end||K.fin){if(K.fs&&!K
   /* Hand: beim ersten Mal auf ein Ding */
   const P=G.P;P.fl=P.fl||{};const vis=K.fs.find(i=>!i.used&&i.el);
   if(vis&&!K.fsShown&&!K.busy){K.fsShown=1;if((P.fl.hI||0)<2){P.fl.hI=(P.fl.hI||0)+1;setTimeout(()=>{if(K&&!K.end&&vis.el&&vis.el.isConnected)kHand(vis.el,1500,800)},900)}}}
-function fsTap(it){if(!K||K.end||K.fin||it.used||it.busy)return;const b=it.el;
+function fsTap(it){if(!K||K.end||K.fin||it.used||it.busy)return;if(typeof SPT!=='undefined'&&SPT)return;/* Zauberfunken fangen: Fundstücke ruhen (Sebastian 1.1.) */const b=it.el;
   if(it.hid){it.busy=1;b.classList.add('wackel');tone(330,.08,'square',.03);tone(440,.08,'square',.03,0,.08);
     setTimeout(()=>{if(!K||K.end)return;it.hid=false;it.busy=0;b.classList.remove('wackel','versteckt');b.innerHTML=fsHtml(it);b.setAttribute('aria-label',FSN[it.v][0]);b.animate([{transform:'scale(.5) rotate(-15deg)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,easing:'ease-out'});
       snd('pling');kMsg('Da war etwas versteckt: '+FSN[it.v][0].replace(/^\w+ /,'')+'! Tipp es an.')},420);return}
@@ -9143,7 +9162,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='5870';
+const CAPYVER='442A';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
