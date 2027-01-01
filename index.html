@@ -1566,10 +1566,12 @@ function goTo(c,r,act){if(EP)return;const blk=!G.map.pass(c,r)||blockedEnt(c,r),
   PL.path=p;PL.act=act||null;PL.goal=[c,r];CAM.follow=true;$('bZen').classList.remove('on');$('ctx').classList.remove('on');
   if(!PL.seg){PL.budget=stats().lauf;PL.seen=visFoeIds();if(p.length)nextSeg();else arrive()}}
 function nextSeg(){const[c,r]=PL.path[0];if(!G.map.pass(c,r)||blockedEnt(c,r)){PL.path=[];endMove();return}const k=moveCost(c,r),full=stats().lauf;
-  if(PL.budget<k-1e-6&&PL.budget<full-1e-6){endMove();return}PL.path.shift();PL.budget-=k;
+  if(!inHome()&&PL.budget<k-1e-6&&PL.budget<full-1e-6){endMove();return}PL.path.shift();PL.budget-=k;
   const a=G.map.top(PL.c,PL.r),b=G.map.top(c,r);if(b[0]!==a[0])PL.face=b[0]>a[0]?1:-1;PL.seg={fc:PL.c,fr:PL.r,tc:c,tr:r,t:0,d:G.map.T(c,r).k==='path'?.15:.18}}
 function endMove(){const arrived=!PL.path.length;enemyPhase(()=>{if(K)return;
   if(!arrived){if(threat()){PL.path=[];PL.goal=null;PL.act=null;toast('Achtung! Ein Gegner ist in der Nähe.');snd('alarm');updCtx();return}PL.budget=stats().lauf;PL.seen=visFoeIds();nextSeg()}else arrive()})}
+/* Zu Hause passiert nichts, also keine Züge: das Capy läuft in einem Rutsch (Sebastian 1.1.) */
+function inHome(){return !!(G.sub&&G.sub.home)}
 function stopWalk(){if(PL.seg){PL.c=PL.seg.tc;PL.r=PL.seg.tr;PL.seg=null}PL.path=[];PL.act=null;PL.goal=null}
 function plPos(){if(PL.ride){const q=rideAt();if(q)return q}if(!PL.seg){const p=G.map.top(PL.c,PL.r),L=PL.lunge,GL=PL.gl;if(GL){const u=(TT-GL.t0)/.45;if(u>=1)PL.gl=null;else{const q=G.map.top(GL.c,GL.r),e=1-(1-u)*(1-u);return[q[0]+(p[0]-q[0])*e,q[1]+(p[1]-q[1])*e-Math.sin(u*Math.PI)*12]}}if(L){const u=(TT-L.t0)/.28;if(u>=1)PL.lunge=null;else{const q=G.map.top(L.c,L.r),k=Math.sin(u*Math.PI)*.32;return[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k-Math.sin(u*Math.PI)*3]}}return p}const a=G.map.top(PL.seg.fc,PL.seg.fr),b=G.map.top(PL.seg.tc,PL.seg.tr),t=PL.seg.t;return[lerp(a[0],b[0],t),lerp(a[1],b[1],t)-Math.sin(t*Math.PI)*4]}
 /* ---------- Frostwald: Schneewehen, zugefrorene Teiche, Eisflächen zum Rutschen ---------- */
@@ -1903,10 +1905,10 @@ function render(){const m=G.map,z=CAM.z;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fi
   const vis=(c,r)=>c>=c0-1&&c<=c1+1&&r>=r0-1&&r<=r1+2,seen=(c,r)=>!SET.fog||m.fog[r*m.w+c],D=[],idle=!PL.seg&&!EP&&!K;drawTraps(ctx,vis);drawTrapSigns(ctx,vis);drawKunoZone(ctx,vis);
   if(SET.zone){const Z=new Set();for(const f of curFoes()){if(f.stun>0||f.boss||!seen(f.c,f.r)||!vis(f.c,f.r)||!litAt(f.c,f.r))continue;const rad=foeSicht(FOES[f.kind]);for(let rr=f.r-rad;rr<=f.r+rad;rr++)for(let cc=f.c-rad-1;cc<=f.c+rad+1;cc++)if(m.inb(cc,rr)&&hd(cc,rr,f.c,f.r)<=rad&&m.pass(cc,rr)&&seen(cc,rr)&&(!FOES[f.kind].fern||losOK(f.c,f.r,cc,rr)))Z.add(rr*m.w+cc)}
     if(Z.size){ctx.beginPath();for(const i of Z){const[x,y]=m.top(i%m.w,(i/m.w)|0);hexPath(ctx,x,y,R-1.5)}ctx.fillStyle=hatch();ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;ctx.beginPath();outline(ctx,Z,m);ctx.strokeStyle=`rgba(225,40,25,${.55+.4*Math.sin(TT*3)})`;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.stroke()}}
-  if(SET.reach&&idle){const RM=reachMap();if(RM.size){ctx.beginPath();for(const i of RM.keys()){const[x,y]=m.top(i%m.w,(i/m.w)|0);hexPath(ctx,x,y,R-2)}ctx.fillStyle='rgba(255,248,215,.28)';ctx.fill();const S=new Set(RM.keys());S.add(PL.r*m.w+PL.c);ctx.beginPath();outline(ctx,S,m);ctx.strokeStyle='rgba(255,248,215,.9)';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke()}}
+  if(SET.reach&&idle&&!inHome()){const RM=reachMap();if(RM.size){ctx.beginPath();for(const i of RM.keys()){const[x,y]=m.top(i%m.w,(i/m.w)|0);hexPath(ctx,x,y,R-2)}ctx.fillStyle='rgba(255,248,215,.28)';ctx.fill();const S=new Set(RM.keys());S.add(PL.r*m.w+PL.c);ctx.beginPath();outline(ctx,S,m);ctx.strokeStyle='rgba(255,248,215,.9)';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke()}}
   if(SET.reach){const sr=sightNow(),S=new Set();for(let rr=PL.r-sr;rr<=PL.r+sr;rr++)for(let cc=PL.c-sr-1;cc<=PL.c+sr+1;cc++)if(m.inb(cc,rr)&&hd(cc,rr,PL.c,PL.r)<=sr)S.add(rr*m.w+cc);ctx.beginPath();outline(ctx,S,m);ctx.setLineDash([2,5]);ctx.strokeStyle='rgba(255,250,225,.75)';ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([])}
-  if(PL.path.length){let b=PL.budget,turn=0;const full=stats().lauf;for(const[c,r]of PL.path){const k=moveCost(c,r);if(b<k-1e-6&&b<full-1e-6){turn++;b=full}b-=k;const[x,y]=m.top(c,r);ctx.fillStyle=turn?'rgba(255,248,215,.5)':'rgba(255,248,215,.95)';ctx.strokeStyle='rgba(40,25,10,.6)';ctx.lineWidth=1.2;circ(ctx,x,y,turn?3:4.5);ctx.fill();ctx.stroke()}
-    if(turn&&PL.goal){const[x,y]=m.top(PL.goal[0],PL.goal[1]);D.push([y+1e5,()=>pill(ctx,x,y+14,'noch '+(turn+1)+' Züge')])}}
+  if(PL.path.length){let b=PL.budget,turn=0;const full=stats().lauf;for(const[c,r]of PL.path){const k=moveCost(c,r);if(!inHome()&&b<k-1e-6&&b<full-1e-6){turn++;b=full}b-=k;const[x,y]=m.top(c,r);ctx.fillStyle=turn?'rgba(255,248,215,.5)':'rgba(255,248,215,.95)';ctx.strokeStyle='rgba(40,25,10,.6)';ctx.lineWidth=1.2;circ(ctx,x,y,turn?3:4.5);ctx.fill();ctx.stroke()}
+    }
   if(G.sub){for(const e of G.sub.ents)if(vis(e.c,e.r)&&seen(e.c,e.r)){const[x,y]=m.top(e.c,e.r);if(e.typ==='aus')drawEnt(ctx,e,x,y,TT);else if(e.typ!=='foe')D.push([y,()=>drawEnt(ctx,e,x,y,TT)])}}
   else for(const mk of G.L.markers){if(mk.kind==='portal'&&!G.L.bossDown)continue;if(vis(mk.c,mk.r)&&seen(mk.c,mk.r)){const[x,y]=m.top(mk.c,mk.r);D.push([y,()=>drawMarker(ctx,mk,x,y,TT)])}}
   dorfDeko(D,vis,seen);petDraw(D);kuekenDraw(D);wetterDeko(D,vis,seen);donnerDeko(D,vis,seen);pilzDeko(D,vis,seen);wurzDeko(D,vis,seen);kristallDeko(D,vis,seen);herzDeko(D);hausMapDraw(D);
@@ -8514,7 +8516,7 @@ function reiseOpen(){let el=$('reise');if(!el){el=document.createElement('div');
     addEventListener('resize',()=>{if(RK.on)rkDraw(1)})}
   el.classList.add('on');RK.on=1;RK.t0=performance.now()/1000;RK.sel=null;{const t=$('toast');if(t)t.classList.remove('on')}snd('page');rkDraw(0)}
 function reiseClose(){RK.on=0;const el=$('reise');if(el)el.classList.remove('on')}
-function rkFound(i){return hkIds(i).filter(id=>G.P.moebel.includes(id)).length}
+function rkFound(i){const M=G.P.moebel||[];return hkIds(i).filter(id=>M.includes(id)).length}
 function rkDraw(keep){const sc=$('rkSc');if(!sc)return;const st=sc.scrollTop,{W,sz,ih,pos}=rkGeom(),h=Math.min(hHomeIdx(),15),path=(a,col)=>`<path d="${a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>`;
   let md='';for(let i=0;i<16;i++){const[x,y]=pos[i],fog=i>h,cls=(i<h?'done':i===h?'cur':'fog')+(RK.sel===i?' sel':'');
     md+=`<div class="rkMd ${cls}" data-i="${i}" style="left:${x}px;top:${y}px"><div class="rkC" style="width:${sz}px;height:${sz}px"><img src="${rkIco(i)}" alt="">${fog?`<i class="rkCl" style="background-image:url('${rkCloudUrl()}')"></i>`:''}</div>${i===h?`<canvas class="rkCapy" width="120" height="132" style="width:${sz*.62}px"></canvas>`:''}<b class="rkNm">${esc(rkName(i))}</b>${fog?'':rkHs(i)}</div>`}
@@ -8610,7 +8612,7 @@ function hobjUse(e){audio();const P=G.P;
     HXU.e=null;hxPick(e.sl);return}
   if(e.k==='buch'){snd('click');fbuchOpen();return}
   if(e.k==='karte'){snd('click');P.fl=P.fl||{};P.fl.reise=1;reiseOpen();return}
-  if(e.k==='tro'){const T=HZB.tro[e.key];snd('click');toast(hLandDone(T.land)?T.n+'.':T.land>hHomeIdx()?'Hier kommt noch etwas hin. Das findest du später auf deiner Reise.':'Hier kommt noch etwas hin. Du bekommst es, wenn du den Endgegner von '+LEVELS[T.land].name+' besiegt hast.');return}
+  if(e.k==='tro'){if(!hLandDone(e.key!=null&&HZB.tro[e.key]?HZB.tro[e.key].land:99))return;const T=HZB.tro[e.key];snd('click');toast(T.n+'.');return}
   if(e.k==='med'){snd('click');hxMedals();return}
   if(e.k==='bau'){hxBauAsk(e.room);return}}
 /* Möbel aussuchen (Sebastian 30.12.): eigene Möbel hinstellen, die anderen gleich hier kaufen
@@ -9017,9 +9019,11 @@ if(/werkstatt/i.test(location.hash))document.body.classList.add('werk');
 $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWait').onclick=$('bWaitL').onclick=waitTurn;$('bLightL').onclick=lightUse;$('bHausL').onclick=e=>{e.stopPropagation();snd('click');hausGo()};$('bZen').onclick=()=>{CAM.follow=true;$('bZen').classList.remove('on')};
 
 let last=performance.now();
+/* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
+function coverOn(){return (typeof RK!=='undefined'&&RK.on)||(typeof FEST!=='undefined'&&FEST.on)||document.body.classList.contains('fbOn')}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;TT+=dt;frameNo++;baked=0;
-  try{if(G.map){if(!K&&!panelOpen()){updatePlayer(dt);hdTick(dt);if(!K)updateEP(dt);animFoes(dt)}if(CAM.follow){const[px,py]=plPos(),k=Math.min(1,dt*6);const ty=py-camOffY()/CAM.z;CAM.x+=(px-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}clampCam();if(!K)render();updateFX(dt);
-    if(K)drawKampf(dt);if(MM.dirty&&now-MM.last>250){buildMini();MM.last=now}if(!K)drawMiniTo($('mini'),false);if(frameNo%30===0)drawAva();if(!K&&!panelOpen())drawQArrow()}}catch(err){console.error(err)}
+  try{if(G.map){if(!K&&!panelOpen()){updatePlayer(dt);hdTick(dt);if(!K)updateEP(dt);animFoes(dt)}if(CAM.follow){const[px,py]=plPos(),k=Math.min(1,dt*6);const ty=py-camOffY()/CAM.z;CAM.x+=(px-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}clampCam();if(!K&&!coverOn())render();updateFX(dt);
+    if(K)drawKampf(dt);if(MM.dirty&&now-MM.last>250){buildMini();MM.last=now}if(!K&&!coverOn())drawMiniTo($('mini'),false);if(frameNo%30===0)drawAva();if(!K&&!panelOpen())drawQArrow()}}catch(err){console.error(err)}
   requestAnimationFrame(frame)}
 try{const gs=JSON.parse(fetchS(SETK)||'null');if(gs){Object.assign(SET,gs.set||{});NOTES=gs.notes||''}}catch(e){}
 G.P=newPlayer();G.L=makeLevel(0,null);reveal0();CAM.x=hc(G.L.vil.c,G.L.vil.r)[0];CAM.y=hc(G.L.vil.c,G.L.vil.r)[1];if(Math.min(VW,VH)<520)CAM.z=.82;clampCam();setLoc(G.L.D.name,'Level 1',true);hud();
