@@ -9041,24 +9041,29 @@ function haMapPortal(D,d,px,py){const t=performance.now()/1000-d.t,x=px+30,y=py-
     g.restore();g.fillStyle='rgba(255,240,170,'+open+')';for(let i=0;i<5;i++){const a=TT*2+i*1.3;g.beginPath();g.arc(x+Math.cos(a)*24,y+Math.sin(a)*28,1.8,0,7);g.fill()}}])}
 /* ---------- Begleiter wuseln zu Hause (Sebastian 1.1.) ----------
    Alle gekauften Begleiter, die gerade nicht mitlaufen (P.ward.pet ohne P.pet), laufen im Zuhause herum:
-   zu einem zufälligen freien Feld in einem gebauten Raum, kurz stehen bleiben, weiter. Nur zum Anschauen, sie blockieren nichts
+   über Nachbarfelder zu einem freien Feld, kurz stehen bleiben, weiter. Nur zum Anschauen, sie blockieren nichts
    und werden nicht gespeichert. Antippen: der Begleiter hüpft und sagt seinen Namen (hpetTap aus tap). */
 const HPET={list:[],t:0};
-function hpetFree(m){const out=[];for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)if(m.pass(c,r)&&!entAt(c,r))out.push([c,r]);return out}
+/* Sebastian 1.1.: nicht durch Wände. Die Begleiter laufen nur von Feld zu Nachbarfeld über begehbare Felder (Breitensuche `hpetWalk`). */
+function hpetOk(m,c,r){return m.inb(c,r)&&m.pass(c,r)&&!blockedEnt(c,r)}
+function hpetWalk(m,c,r,maxD){const key=(a,b)=>a+','+b,prev=new Map([[key(c,r),null]]),q=[[c,r,0]],far=[];
+  for(let i=0;i<q.length;i++){const[qc,qr,d]=q[i];if(d>=2)far.push([qc,qr]);if(d>=maxD)continue;for(const[nc,nr]of nbs(qc,qr)){const k=key(nc,nr);if(prev.has(k)||!hpetOk(m,nc,nr))continue;prev.set(k,[qc,qr]);q.push([nc,nr,d+1])}}
+  if(!far.length)return[];let cur=far[(Math.random()*far.length)|0];const path=[];while(cur&&!(cur[0]===c&&cur[1]===r)){path.unshift(cur);cur=prev.get(key(cur[0],cur[1]))}return path}
 function hpetReset(){HPET.list=[];const P=G.P;if(!P||!(G.sub&&G.sub.home))return;const own=((P.ward||{}).pet||[]).filter(k=>k!==P.pet&&PETN[k]);if(!own.length)return;
-  const m=G.map,free=hpetFree(m);if(!free.length)return;
-  for(const k of own){const[c,r]=free[(Math.random()*free.length)|0],[x,y]=m.top(c,r);HPET.list.push({k,x,y,tx:x,ty:y,wait:Math.random()*2,face:1,hop:0})}}
+  const m=G.map,free=[];for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)if(hpetOk(m,c,r))free.push([c,r]);if(!free.length)return;
+  for(const k of own){const[c,r]=free[(Math.random()*free.length)|0],[x,y]=m.top(c,r);HPET.list.push({k,c,r,x,y,path:[],wait:Math.random()*2,face:1,hop:0})}}
 function hpetDraw(D){if(!(G.sub&&G.sub.home)){if(HPET.list.length)HPET.list=[];return}const m=G.map,now=TT,dt=Math.min(.1,Math.max(0,now-(HPET.t||now)));HPET.t=now;
   if(!HPET.list.length||HPET.m!==m){HPET.m=m;hpetReset()}
-  let free=null;
-  for(const p of HPET.list){const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy),sp=p.k==='schnecke'?14:p.k==='igel'?30:42;
-    if(d<1){if((p.wait-=dt)<=0){free=free||hpetFree(m);const here=[p.x,p.y],cand=free.filter(([c,r])=>{const[x,y]=m.top(c,r);const dd=Math.hypot(x-here[0],y-here[1]);return dd>20&&dd<260});
-        const pick=(cand.length?cand:free)[(Math.random()*(cand.length||free.length))|0];if(pick){const[x,y]=m.top(pick[0],pick[1]);p.tx=x+(Math.random()-.5)*14;p.ty=y+(Math.random()-.5)*8}p.wait=1+Math.random()*3.5}}
-    else{const s=Math.min(d,sp*dt);p.x+=dx/d*s;p.y+=dy/d*s;if(Math.abs(dx)>.5)p.face=dx>0?1:-1}
-    const moving=d>=1,hop=p.hop>0?Math.sin((1-p.hop)*Math.PI)*10:0;if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.2);
+  for(const p of HPET.list){const sp=p.k==='schnecke'?14:p.k==='igel'?30:42;let moving=false;
+    if(p.path.length){const[nc,nr]=p.path[0],[tx,ty]=m.top(nc,nr),dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
+      if(d<1){p.x=tx;p.y=ty;p.c=nc;p.r=nr;p.path.shift();if(!p.path.length)p.wait=1+Math.random()*3.5}
+      else{const st=Math.min(d,sp*dt);p.x+=dx/d*st;p.y+=dy/d*st;if(Math.abs(dx)>.5)p.face=dx>0?1:-1;moving=true}}
+    else if((p.wait-=dt)<=0){p.path=hpetWalk(m,p.c,p.r,p.k==='schnecke'?3:6);p.wait=1+Math.random()*2}
+    const hop=p.hop>0?Math.sin((1-p.hop)*Math.PI)*10:0;if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.2);
     const x=p.x,y=p.y,k=p.k,f=p.face;D.push([y-.05,()=>{ctx.save();ctx.translate(x,y-hop);ctx.scale(f,1);drawPet(ctx,k,0,0,1.4,TT,!moving&&k!=='kaefer'&&k!=='gluehwurm');ctx.restore()}])}}
 /* Antippen in Weltkoordinaten: gibt true zurück, wenn ein Begleiter getroffen wurde */
-function hpetTap(wx,wy){if(!(G.sub&&G.sub.home))return false;for(const p of HPET.list){if(Math.abs(wx-p.x)<16&&wy<p.y+6&&wy>p.y-24){p.hop=1;p.wait=Math.max(p.wait,1.5);p.tx=p.x;p.ty=p.y;try{audio();tone(880,.08,'triangle',.04);tone(1175,.1,'triangle',.04,0,.08)}catch(e){}kurz('Dein'+(p.k==='schnecke'?'e':'')+' '+PETN[p.k]+' wuselt herum!');return true}}return false}
+function hpetTap(wx,wy){if(!(G.sub&&G.sub.home))return false;for(const p of HPET.list){if(Math.abs(wx-p.x)<16&&wy<p.y+6&&wy>p.y-24){p.hop=1;if(p.path.length){const n=p.path[0];p.path=[n]}p.wait=1.5;try{audio();tone(880,.08,'triangle',.04);tone(1175,.1,'triangle',.04,0,.08)}catch(e){}kurz('Dein'+(p.k==='schnecke'?'e':'')+' '+PETN[p.k]+' wuselt herum!');return true}}return false}
+function hpetDbg(){return HPET.list.map(p=>({k:p.k,x:p.x,y:p.y,c:p.c,r:p.r}))}
 /* ---------- Start ---------- */
 const NAMES_M=['Holunder','Haselnuss','Kiesel','Distel','Fingerhut','Wacholder','Klee','Ampfer','Brombeer','Mohn','Rosmarin','Eichel','Hagebutte','Löwenzahn','Schlehe','Kastanie'];
 function titleCard(){migrateOld();const slots=slotsGet().sort((a,b)=>b.t-a.t);
