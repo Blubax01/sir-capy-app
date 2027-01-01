@@ -8862,7 +8862,7 @@ function hxSwapDraw(g){const e=HXU.e;if(!e||HXU.bx==null||!(G.sub&&G.sub.ents.in
   for(const a0 of[-.2,Math.PI-.2]){g.beginPath();g.arc(0,0,r,a0-2.3,a0);g.stroke();const ex=Math.cos(a0)*r,ey=Math.sin(a0)*r,dx=-Math.sin(a0),dy=Math.cos(a0);
     g.beginPath();g.moveTo(ex+dx*4.5,ey+dy*4.5);g.lineTo(ex+Math.cos(a0)*4,ey+Math.sin(a0)*4);g.lineTo(ex-Math.cos(a0)*4,ey-Math.sin(a0)*4);g.closePath();g.fill()}
   g.restore()}
-function hxSwapHit(wx,wy){const e=HXU.e;if(!HOME.on||!e||HXU.bx==null)return false;const y=HXU.by-HXSWR;if(Math.hypot(wx-HXU.bx,wy-y)>HXSWR+8)return false;
+function hxSwapHit(wx,wy){const e=HXU.e;if(!HOME.on||!e||HXU.bx==null)return false;const y=HXU.by-HXSWR,R=Math.max(HXSWR+8,34/CAM.z);/* mindestens 34 Bildschirmpunkte, auch herausgezoomt (Sebastian 1.1.: beim Bett traf der Finger oft daneben, das Capy stand dann auf) */if(Math.hypot(wx-HXU.bx,wy-y)>R)return false;
   HXU.e=null;audio();snd('click');hxPick(e.sl);return true}
 function homeOver(g){if(!(G.sub&&G.sub.home))return;hxDoorDraw(g);hxSwapDraw(g);const m=G.map,t=TT,[x0,y0]=m.top(1,7),[x1,y1]=m.top(23,9);
   for(let i=0;i<9;i++){const ph=i*2.3,x=x0+((Math.sin(t*.13+ph)+1)/2)*(x1-x0),y=y0-20+((Math.sin(t*.17+ph*1.7)+1)/2)*(y1-y0),f=.5+.5*Math.sin(t*3+ph);
@@ -9179,7 +9179,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='E19A';
+const CAPYVER='8B81';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
