@@ -877,8 +877,10 @@ body.app [data-a=fullscreen]{display:none}
 .fbTab{flex:0 0 58px;width:60px;height:58px;box-sizing:border-box;border-radius:12px 4px 4px 12px;border:2px solid #3a1a4a;background:#e8d8f0;padding:2px;cursor:pointer;position:relative}
 .fbTab canvas{width:48px;height:48px}.fbTab.on{background:#fffaf0;transform:translateX(6px);box-shadow:0 0 0 3px #f2c84a}.fbTab.fog{background:#b8a8c8;color:#fff;font-size:24px;opacity:.6;cursor:default}
 .fbTab.neu::after{content:'!';position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#f2c84a;border:1.5px solid #8a6410;font:900 13px/16px "Alegreya Sans",sans-serif;color:#5a3a1e}
-.fbPage{flex:1;overflow-y:auto;background:linear-gradient(90deg,transparent 14px,#eab0aa 14px,#eab0aa 16px,transparent 16px),#fffaf0;border-radius:10px;padding:16px 22px 22px 30px;box-sizing:border-box}
+.fbPage{flex:1;overflow-y:auto;background:linear-gradient(90deg,#efe2c4,#fbf3de 6%,#fbf3de 94%,#efe2c4);border-radius:10px;padding:16px 22px 22px;box-sizing:border-box}
 .fbH{font-family:"Alegreya SC",serif;font-size:28px;margin:0 46px 10px 0;color:#4a2e16}
+.fbBoss{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fbLetter{flex:1;min-width:220px;background:#fffaf0;border:1.5px dashed #c9a878;border-radius:10px;padding:10px 16px;font-size:18px;line-height:1.4;cursor:pointer;transform:rotate(-.6deg)}.fbLetter p{margin:.3em 0}.fbLetter.leer{opacity:.55;cursor:default}
 .fbSig{text-align:right;font-family:"Alegreya SC",serif;font-weight:700}
 .fbRow{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 14px}
 .fbPh{position:relative;border:none;background:#fff;padding:7px 7px 18px;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer;transform:rotate(-1.5deg)}.fbPh:nth-child(even){transform:rotate(1.4deg)}
@@ -890,27 +892,6 @@ body.app [data-a=fullscreen]{display:none}
 .fbFr{display:flex;align-items:center;gap:6px;font-family:"Alegreya SC",serif;margin:6px 0 0;color:#3f6e1e}
 .fbNote{position:sticky;bottom:0;display:none;background:#fffaf0;border:2px solid #7a3a8a;border-radius:12px;padding:8px 14px;font-size:18px;line-height:1.35;box-shadow:0 -4px 12px rgba(0,0,0,.15)}.fbNote.on{display:block}.fbNote p{margin:.25em 0}
 #fbuch .festX{position:absolute}
-/* Freundebuch-Steckbrief (Sebastian 1.1., Entwurf „Klassisch“): Foto links, Fragen rechts auf Linien, darunter Freunde, Gegner klein */
-.fbSt{display:flex;gap:26px;align-items:flex-start;margin-bottom:6px}
-.fbStL{flex:none;text-align:center;padding-top:10px}.fbStL .fbPh{transform:rotate(-3deg)}.fbStL .fbSig{text-align:center;margin-top:12px;font-size:20px;color:#4a2e16}
-.fbStR{flex:1;min-width:0}
-.fbRw{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0;min-height:34px;padding:3px 0;border-bottom:1.5px solid #d4e0ee;font-size:17px;line-height:1.3;cursor:pointer}
-.fbRw b{color:#4a2e16;font-weight:700}
-.fbIc{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff3d6;border:1.5px solid #dcc08a;font-size:16px;line-height:1}
-.fbDot{display:block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
-.fbHw{color:#2e5aa8;font-weight:500}
-.fbMsg{display:flex;gap:16px;align-items:center;margin:8px 0 4px;padding:6px 0 8px;border-bottom:1.5px solid #d4e0ee;font-size:17px;line-height:1.4;cursor:pointer}.fbMsg>div:first-child{flex:1}.fbMsg b{color:#4a2e16}
-.fbMsg.leer{cursor:default}.fbMsg.leer .fbHw{color:#a89880}
-.fbPaw{flex:none;display:flex;flex-direction:column;align-items:center;color:#8a5a32;opacity:.85}.fbPaw small{font:700 11px "Alegreya Sans",sans-serif;color:#7a5a3e;white-space:nowrap}
-.fbPh .fbCap{display:block;max-width:124px;margin:6px auto 0;font:700 13px/1.15 "Alegreya SC",serif;color:#3f6e1e;text-align:center}
-.fbFr{margin-top:16px}.fbFo{color:#7a5a3e;font-size:16px}
-.fbMis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.fbMi{width:50px;height:50px;border-radius:50%;padding:0;border:1.5px dashed #c9a878;background:rgba(255,255,255,.7);cursor:pointer;display:grid;place-items:center;overflow:hidden}
-.fbMi canvas{width:42px;height:42px;border-radius:50%;opacity:.85}.fbMi.silber{border:3px solid #b8b8c8}.fbMi.gold{border:3px solid #d8a82e}.fbMi.on{outline:3px solid #7a3a8a}
-.fbNote .fbTal{position:static;display:inline-flex;margin-left:8px;vertical-align:middle}
-@media (max-width:640px){.fbPage{padding:12px 12px 16px 20px;background:linear-gradient(90deg,transparent 8px,#eab0aa 8px,#eab0aa 10px,transparent 10px),#fffaf0}.fbSt{flex-direction:column;align-items:stretch;gap:8px}.fbStL{align-self:center}
- .fbRw{font-size:15px}.fbRw .fbHw{flex-basis:100%;padding-left:36px}.fbMsg{font-size:15px;flex-direction:column;align-items:stretch;gap:2px}.fbPaw{align-self:flex-end;flex-direction:row;gap:6px}.fbPh .fbCap{max-width:96px;font-size:12px}.fbMi{width:44px;height:44px}.fbMi canvas{width:36px;height:36px}}
-
 @media (max-width:640px){.fbBook{padding:8px;gap:6px}.fbTabs{flex-basis:68px;padding:8px 12px 8px 3px}.fbTab{width:48px;height:48px;flex-basis:48px}.fbTab canvas{width:38px;height:38px}.fbPage{padding:12px}.fbH{font-size:22px}.fbPh canvas{width:76px;height:76px}.fbPh.l canvas{width:92px;height:92px}.fbPh.xl canvas{width:130px;height:130px}.fbRow{gap:12px}.fbLetter{font-size:16px}}
 /* Reisekarte (30.12.) */
 #reise{position:fixed;inset:0;z-index:20;display:none;background:#7a5a3e;touch-action:none;user-select:none;-webkit-user-select:none}#reise.on{display:block}
@@ -8442,29 +8423,6 @@ const FBF=[
   [15,'geroell16',{look:'maus',fur:'schoko',cl:'#5a9a3a'},'Wurzelhüterin Knolle','Alle Wurzelpfleger sind frei. Die Wurzeln des Frühlingsbaums danken dir.'],
   [15,'salam16',{look:'glimma16'},'Salamandermama Glimma','Flämmchen ist wieder bei mir. Er leuchtet heller, seit er dich kennt.']
 ];
-/* ---------- Freundebuch-Steckbrief der Endgegner (Sebastian 1.1., Entwurf „Klassisch“) ----------
-   Was die Endgegner wie in einem echten Freundebuch ausfüllen. Bilder (Emoji) davor, damit auch die Kleine etwas erkennt.
-   wo, farbe [Name, Farbe, Zusatz], essen/kann/mag/spiel/tier/beruf [Bild, Text], gross, kennen. Lustig, kurz, ohne schwere Wörter. */
-const FBS={
-  graf:{wo:'Auf der Hohen Wiese, in meinem Bau unter der großen Eiche',farbe:['Gold','#e8b923','wie meine Krone'],essen:['🌰','Eicheln, am liebsten geröstet'],kann:['💨','ganz schnell rennen'],mag:['🚫','Teilen … aber ich übe!'],spiel:['🙈','Verstecken'],tier:['🐛','Raupen, weil sie so kitzeln'],beruf:['🥖','Bäcker. Dann backe ich Eichelbrot für alle.'],gross:'So lang wie zwei Capys, mit Schwanz',kennen:'Vor meinem Bau, als du die Eicheln zurückgeholt hast.'},
-  kastellan:{wo:'Im Torhaus von Burg Schwarzfels',farbe:['Orange','#f0892a','wie meine Glutschuppen'],essen:['🌶️','Scharfe Chilischoten'],kann:['🔑','jedes Schloss öffnen'],mag:['🌧️','Regen, da wird mein Feuer nass'],spiel:['🔍','Schlüssel suchen'],tier:['🐌','Schnecken, die haben ihr Haus immer dabei'],beruf:['🔒','Schlüsseldienst, aber nur für nette Leute'],gross:'Doppelt so groß wie du',kennen:'Vor dem großen Tor, als du hineinwolltest.'},
-  glutschuppe:{wo:'In der Wachstube von Burg Schwarzfels',farbe:['Rot','#c8362a','wie meine Rüstung'],essen:['🍲','Heiße Suppe, ganz heiß!'],kann:['🛡️','stramm stehen, stundenlang'],mag:['💤','Nachtwache, da werde ich so müde'],spiel:['🎺','Trompete blasen'],tier:['🦎','Eidechsen, das sind meine Vettern'],beruf:['🧁','Kuchenbäcker für die ganze Burg'],gross:'Doppelt so groß wie du',kennen:'Im Burghof, als du die Wache befreit hast.'},
-  glutzahn:{wo:'In meiner Drachenhalle tief in der Burg',farbe:['Feuerrot','#d8321e','wie meine Flammen'],essen:['🔥','Glühende Kohlen mit Honig'],kann:['🔥','Feuer spucken, aber nur noch für Lagerfeuer'],mag:['🥶','Kalte Füße'],spiel:['🪙','Goldmünzen zählen'],tier:['🐉','Drachen natürlich!'],beruf:['🎆','Feuerwerker für große Feste'],gross:'So groß wie ein ganzes Haus',kennen:'In meiner Halle, als du ganz mutig zu mir gekommen bist.'},
-  hermelin:{wo:'In meinem Schloss aus Schnee im Frostwald',farbe:['Schneeweiß','#eef4fa','wie mein Fell'],essen:['🍦','Eis, zum Frühstück, Mittag und Abend'],kann:['⛸️','Schlittschuh fahren'],mag:['☀️','Schwitzen'],spiel:['⛄','Schneemann bauen'],tier:['🐧','Pinguine, die frieren nie'],beruf:['❄️','Schneeflocken-Malerin'],gross:'So lang wie zwei Capys',kennen:'In meinem Schneeschloss, als du den Winter verjagt hast.'},
-  elsterkoenigin:{wo:'Ganz oben im Elsternest auf dem großen Baum',farbe:['Silber','#b8c0cc','wie meine Löffel'],essen:['🍒','Kirschen, die glänzen so schön'],kann:['✨','Glitzerzeug finden, überall'],mag:['🧹','Aufräumen'],spiel:['💎','Schätze sammeln'],tier:['🐦','Elstern. Wir sind die Schönsten!'],beruf:['💍','Schmuckmacherin'],gross:'Mit Flügeln so breit wie zwei Capys',kennen:'Oben in meinem Nest, nachdem du die Leitern hinaufgeklettert bist.'},
-  eiskralle:{wo:'Im Adlerhorst auf der höchsten Felsnadel',farbe:['Himmelblau','#7ab8e8','wie der Himmel über den Wolken'],essen:['🐟','Fisch, eiskalt'],kann:['🦅','höher fliegen als die Wolken'],mag:['🌫️','Nebel, da sehe ich nichts'],spiel:['🎯','Fangen aus der Luft'],tier:['🐑','Schafe, die sehen aus wie Wolken'],beruf:['✉️','Briefträger für die Wolkenstege'],gross:'Mit Flügeln so breit wie drei Capys',kennen:'Ganz oben im Adlerhorst, nach dem langen Weg über die Stege.'},
-  raureif:{wo:'Oben im Glockenturm auf dem Glockenberg',farbe:['Eisblau','#9ad4f0','wie mein Eispanzer'],essen:['🍧','Schneeflocken mit Eiszapfen'],kann:['❄️','alles zu Eis machen'],mag:['🔔','Laute Glocken. Aber jetzt mag ich sie ein bisschen.'],spiel:['🧊','Eisrutschen'],tier:['🐻‍❄️','Eisbären, die sind so kuschelig'],beruf:['🍨','Eisverkäufer beim Frühlingsfest'],gross:'So groß wie ein ganzes Haus',kennen:'Im Glockenturm, als du die Glocke geläutet hast.'},
-  schnappzahn:{wo:'Im Hechtteich mitten im Regenmoor',farbe:['Rot und Orange','#f0602a','die haben so lecker geleuchtet'],essen:['🪱','Würmer mit Seerosenblättern'],kann:['🫧','ganz lange tauchen'],mag:['🎣','Angelhaken. Zum Glück habe ich jetzt keinen mehr.'],spiel:['💦','Wasserspritzen'],tier:['🐸','Frösche, die hüpfen so lustig'],beruf:['🏊','Schwimmlehrer'],gross:'So lang wie zwei Capys',kennen:'Am Hechtteich, als du Rot und Orange zurückgeholt hast.'},
-  wirbelwind:{wo:'Ganz oben in der großen Windmühle',farbe:['Grün','#5aa83a','wie die Hügel der Wetterhöhen'],essen:['🧁','Windbeutel'],kann:['🌀','hundertmal im Kreis drehen'],mag:['😴','Wenn gar kein Wind weht'],spiel:['🪁','Drachen steigen lassen'],tier:['🐦','Schwalben, die sind fast so schnell wie ich'],beruf:['🪁','Drachen-Flug-Lehrer'],gross:'Fast zwei Capys lang',kennen:'In der Windmühle, als sich alles gedreht hat.'},
-  krachschnabel:{wo:'Oben auf dem Rabenfelsen in der Donnerschlucht',farbe:['Blau und Lila','#6a5ac8','die habe ich lange gehütet'],essen:['🫐','Blaubeeren, viele Blaubeeren'],kann:['⚡','so laut krächzen wie der Donner'],mag:['🤫','Leise sein'],spiel:['🥁','Trommeln'],tier:['🦉','Eulen, die sind so klug'],beruf:['🎤','Sänger. Ich übe noch.'],gross:'Mit Flügeln so breit wie zwei Capys',kennen:'Oben auf dem Rabenfelsen, mitten im Gewitter.'},
-  zackenschweif:{wo:'Ganz oben im Blitzturm der Gewitterburg',farbe:['Gelb','#f2d02a','wie meine Blitze'],essen:['⚡','Gewitterwolken mit Funken'],kann:['⚡','Blitze machen'],mag:['⏰','Geweckt werden'],spiel:['🎇','Wunderkerzen schwenken'],tier:['🐝','Bienen, die summen wie ich'],beruf:['💡','Lichtmacher für das Fest'],gross:'So groß wie ein ganzes Haus',kennen:'Oben im Blitzturm, als der Regenbogen wiederkam.'},
-  grimmbart:{wo:'Im Dachsbau mitten im Riesenpilzwald',farbe:['Braun','#8a5a32','wie gute Walderde'],essen:['🍄','Pilzsuppe mit Moos'],kann:['⛏️','tiefe Höhlen graben'],mag:['🧦','Nasse Socken'],spiel:['🃏','Kartenspielen am Feuer'],tier:['🦔','Igel, die sind auch so stachelig wie ich am Morgen'],beruf:['🗺️','Wanderführer, ich kenne jeden Weg'],gross:'So groß wie zwei Capys',kennen:'In meinem Dachsbau, als der Frühlingsbaum zu keimen begann.'},
-  krabbelkrone:{wo:'Ganz unten im Thronsaal des Ameisenbaus',farbe:['Rot','#c83a2a','wie meine Ameisen'],essen:['🍯','Honigtau, süß und klebrig'],kann:['💪','das Zehnfache von mir tragen'],mag:['🐦','Ameisenbären. Brrr!'],spiel:['🧱','Bauklötze, ich baue ganze Burgen'],tier:['🐞','Marienkäfer, die sind so schön rund'],beruf:['🏗️','Baumeisterin'],gross:'So lang wie zwei Capys, mit Krone noch größer',kennen:'Im Thronsaal tief unter der Erde.'},
-  glitzerschlund:{wo:'In der Kristallgrotte',farbe:['Lila','#a85ad8','wie meine Kristalle'],essen:['💎','Kristalle, die knuspern so schön'],kann:['✨','im Dunkeln leuchten'],mag:['🌑','Stockdunkle Nächte ohne Glitzer'],spiel:['🙈','Verstecken in der Kristallwand'],tier:['🦇','Fledermäuse, die kennen sich im Dunkeln aus'],beruf:['🔦','Höhlenlampe für alle, die sich verlaufen'],gross:'So lang wie drei Capys',kennen:'In der Kristallgrotte, als du den Weg zu Grollfels gesucht hast.'},
-  grollfels:{wo:'Tief unten im Herz des Berges',farbe:['Moosgrün','#6a9a3a','wie weiches Moos'],essen:['🪨','Kieselsteinsuppe, schön knackig'],kann:['💤','hundert Jahre schlafen'],mag:['⏰','Wecker'],spiel:['🧱','Steine stapeln'],tier:['🐌','Schnecken, die haben es nie eilig'],beruf:['🌳','Gärtner für den Frühlingsbaum'],gross:'So groß wie ein ganzer Berg … na gut, wie ein Haus',kennen:'Ganz unten in der Herzhöhle, als du mich geweckt hast.'}
-};
-/* Reihenfolge der Fragen */
-const FBQ=[['farbe','Meine Lieblingsfarbe'],['essen','Mein Lieblingsessen'],['kann','Das kann ich gut'],['mag','Das mag ich gar nicht'],['spiel','Mein Lieblingsspiel'],['tier','Mein Lieblingstier'],['beruf','Wenn ich groß bin, werde ich']];
 /* ---------- Das Freundschaftsbuch (Sebastian 29./30.12.) ----------
    Liegt auf dem Lesepult im Trophäenzimmer. Ein Kapitel je Land: Endgegner, Wächter, Gegner und Freunde
    (Figuren aus den Nebenaufgaben). Jeder hat ein Foto eingeklebt und etwas für das Capy geschrieben (52g).
@@ -8495,25 +8453,16 @@ function fbRender(){const h=Math.min(15,hHomeIdx()),tabs=$('fbTabs'),pg=$('fbPag
   tabs.innerHTML=LEVELS.map((l,i)=>i>h?`<button class="fbTab fog" disabled aria-label="Noch nicht erreicht">☁</button>`:`<button class="fbTab${i===FBK.land?' on':''}${fbLandNew(i)?' neu':''}" data-l="${i}" aria-label="${esc(l.name)}"><canvas width="88" height="88" data-k="${l.boss.f}"></canvas></button>`).join('');
   for(const cv of tabs.querySelectorAll('canvas'))try{goalAva(cv,cv.dataset.k)}catch(e){}
   for(const b of tabs.querySelectorAll('.fbTab[data-l]'))b.onclick=()=>{snd('page');FBK.land=+b.dataset.l;FBK.sel=null;fbRender();pg.scrollTop=0};
-  const i=FBK.land,E=fbEntries(i),boss=E[0],others=E.filter(e=>e.role==='mini'||e.role==='foe'),fr=E.filter(e=>e.role==='friend'),sel=FBK.sel?E.find(e=>e.k===FBK.sel):null;
-  const rk=e=>e.n>=50?' gold':e.n>=10?' silber':'';
-  const ph=(e,sz)=>`<button class="fbPh ${sz}${rk(e)}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="${sz==='xl'?240:160}" height="${sz==='xl'?240:160}"></canvas>${e.n?'':'<i class="fbQ">?</i>'}<span class="fbTape"></span>${sz==='xl'&&e.n?`<span class="fbTal" aria-label="${e.n} mal besiegt">${fbTally(e.n)}</span>`:''}${e.role==='friend'?`<span class="fbCap">${e.n?esc(fbName(e)):'?'}</span>`:''}</button>`;
-  const mi=e=>`<button class="fbMi${rk(e)}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="96" height="96"></canvas></button>`;
-  /* Steckbrief wie in einem Freundebuch (Sebastian 1.1., Entwurf „Klassisch“) */
-  const S=FBS[boss.k]||{},met=boss.n>0,ans=(k)=>{const a=S[k];if(!a)return'';return k==='farbe'?`${a[0]}, ${a[2]}`:a[1]};
-  const row=(icon,lab,txt)=>`<div class="fbRw" data-fbs="${esc(lab+': '+(met?txt:''))}"><span class="fbIc">${icon}</span><b>${lab}:</b> <span class="fbHw">${met?esc(txt):''}</span></div>`;
-  const rows=[row('✏️','Ich heiße',fbName(boss)),row('🏠','Ich wohne',S.wo||''),
-    ...FBQ.map(([k,l])=>row(k==='farbe'?`<i class="fbDot" style="background:${met&&S.farbe?S.farbe[1]:'transparent'}"></i>`:(met&&S[k]?S[k][0]:'·'),l,ans(k))),
-    row('📏','So groß bin ich',S.gross||''),row('🤝','So haben wir uns kennengelernt',S.kennen||'')].join('');
+  const i=FBK.land,E=fbEntries(i),boss=E[0],minis=E.filter(e=>e.role==='mini'),foes=E.filter(e=>e.role==='foe'),fr=E.filter(e=>e.role==='friend'),sel=FBK.sel?E.find(e=>e.k===FBK.sel):null;
+  const ph=(e,sz)=>`<button class="fbPh ${sz}${e.n>=50?' gold':e.n>=10?' silber':''}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="${sz==='xl'?220:sz==='l'?160:120}" height="${sz==='xl'?220:sz==='l'?160:120}"></canvas>${e.n?'':'<i class="fbQ">?</i>'}<span class="fbTape"></span>${e.n&&e.role!=='friend'?`<span class="fbTal" aria-label="${e.n} mal besiegt">${fbTally(e.n)}</span>`:''}</button>`;
   pg.innerHTML=`<h2 class="fbH">${esc(LEVELS[i].name)}</h2>
-    <div class="fbSt"><div class="fbStL">${ph(boss,'xl')}<div class="fbSig">${met?esc(fbName(boss)):'???'}</div></div><div class="fbStR">${rows}</div></div>
-    <div class="fbMsg${met?'':' leer'}" data-fbs="${met?esc('Das wollte ich dir noch sagen: '+fbText(boss)+' '+fbName(boss)):''}"><div><b>Das wollte ich dir noch sagen:</b> <span class="fbHw">${met?esc(fbText(boss)):'Hier schreibt bald jemand hinein …'}</span></div><div class="fbPaw">${ico('pfote',30)}<small>mein Pfotenabdruck</small></div></div>
-    ${fr.length?`<h3 class="fbFr">${ico('pfote',22)} Freunde aus diesem Land</h3><div class="fbRow">${fr.map(e=>ph(e,'l')).join('')}</div>`:''}
-    ${others.length?`<h3 class="fbFr fbFo">Die hast du hier auch getroffen</h3><div class="fbMis">${others.map(mi).join('')}</div>`:''}
-    <div class="fbNote${sel?' on':''}" id="fbNote">${sel?(sel.n?`<p>${esc(fbText(sel))}</p><p class="fbSig">${esc(fbName(sel))}${sel.role!=='friend'?` <span class="fbTal">${fbTally(sel.n)}</span>`:''}</p>`:`<p>${sel.role==='friend'?'Hier klebt bald ein Foto. Hilf dieser Figur bei ihrer Aufgabe.':'Hier klebt bald ein Foto. Diesen Gegner hast du noch nicht getroffen.'}</p>`):''}</div>`;
-  for(const b of pg.querySelectorAll('.fbPh,.fbMi')){const e=E.find(x=>x.k===b.dataset.k);fbPhoto(b.querySelector('canvas'),e);
-    b.onclick=()=>{snd('click');if(e===boss){if(met)speak(fbName(boss)+'. '+fbText(boss),b);return}FBK.sel=e.k;fbRender();const n=$('fbNote');if(n&&e.n){speak(fbText(e)+' '+fbName(e),n)}if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}
-  if(met)for(const r of pg.querySelectorAll('.fbRw,.fbMsg'))r.onclick=()=>{if(r.dataset.fbs)speak(r.dataset.fbs,r)};
+    <div class="fbBoss">${ph(boss,'xl')}<div class="fbLetter${boss.n?'':' leer'}" data-k="${boss.k}">${boss.n?`<p>${esc(fbText(boss))}</p><p class="fbSig">${esc(fbName(boss))}</p>`:'<p>Hier schreibt bald jemand hinein …</p>'}</div></div>
+    ${minis.length?`<div class="fbRow">${minis.map(e=>ph(e,'l')).join('')}</div>`:''}
+    ${foes.length?`<div class="fbRow">${foes.map(e=>ph(e,'m')).join('')}</div>`:''}
+    ${fr.length?`<h3 class="fbFr">${ico('pfote',22)} Freunde</h3><div class="fbRow">${fr.map(e=>ph(e,'l')).join('')}</div>`:''}
+    <div class="fbNote${sel?' on':''}" id="fbNote">${sel?(sel.n?`<p>${esc(fbText(sel))}</p><p class="fbSig">${esc(fbName(sel))}</p>`:`<p>${sel.role==='friend'?'Hier klebt bald ein Foto. Hilf dieser Figur bei ihrer Aufgabe.':'Hier klebt bald ein Foto. Diesen Gegner hast du noch nicht getroffen.'}</p>`):''}</div>`;
+  for(const b of pg.querySelectorAll('.fbPh')){const e=E.find(x=>x.k===b.dataset.k);fbPhoto(b.querySelector('canvas'),e);b.onclick=()=>{snd('click');FBK.sel=e.k;fbRender();const n=$('fbNote');if(n&&e.n){speak(fbText(e)+' '+fbName(e),n)}if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  const lt=pg.querySelector('.fbLetter');if(lt&&boss.n)lt.onclick=()=>speak(fbText(boss)+' '+fbName(boss),lt);
   /* gesehen */const P=fbP();let ch=0;for(const e of E)if(e.n&&!P.fbs[e.k]){P.fbs[e.k]=1;ch=1}if(ch)save()}
 function fbTally(n){if(n>=10)return`<b>${n}</b>`;let s='';for(let i=0;i<n;i++)s+='<i'+(i===5?' class="g"':'')+'></i>';return s}
 /* Fotos ganz zeigen (Sebastian 1.1.: Endgegner und Freunde waren am Rand abgeschnitten, weil goalAva nur den Kopf groß zeigt):
