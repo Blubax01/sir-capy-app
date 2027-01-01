@@ -877,10 +877,8 @@ body.app [data-a=fullscreen]{display:none}
 .fbTab{flex:0 0 58px;width:60px;height:58px;box-sizing:border-box;border-radius:12px 4px 4px 12px;border:2px solid #3a1a4a;background:#e8d8f0;padding:2px;cursor:pointer;position:relative}
 .fbTab canvas{width:48px;height:48px}.fbTab.on{background:#fffaf0;transform:translateX(6px);box-shadow:0 0 0 3px #f2c84a}.fbTab.fog{background:#b8a8c8;color:#fff;font-size:24px;opacity:.6;cursor:default}
 .fbTab.neu::after{content:'!';position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#f2c84a;border:1.5px solid #8a6410;font:900 13px/16px "Alegreya Sans",sans-serif;color:#5a3a1e}
-.fbPage{flex:1;overflow-y:auto;background:linear-gradient(90deg,#efe2c4,#fbf3de 6%,#fbf3de 94%,#efe2c4);border-radius:10px;padding:16px 22px 22px;box-sizing:border-box}
+.fbPage{flex:1;overflow-y:auto;background:linear-gradient(90deg,transparent 14px,#eab0aa 14px,#eab0aa 16px,transparent 16px),#fffaf0;border-radius:10px;padding:16px 22px 22px 30px;box-sizing:border-box}
 .fbH{font-family:"Alegreya SC",serif;font-size:28px;margin:0 46px 10px 0;color:#4a2e16}
-.fbBoss{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.fbLetter{flex:1;min-width:220px;background:#fffaf0;border:1.5px dashed #c9a878;border-radius:10px;padding:10px 16px;font-size:18px;line-height:1.4;cursor:pointer;transform:rotate(-.6deg)}.fbLetter p{margin:.3em 0}.fbLetter.leer{opacity:.55;cursor:default}
 .fbSig{text-align:right;font-family:"Alegreya SC",serif;font-weight:700}
 .fbRow{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 14px}
 .fbPh{position:relative;border:none;background:#fff;padding:7px 7px 18px;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer;transform:rotate(-1.5deg)}.fbPh:nth-child(even){transform:rotate(1.4deg)}
@@ -892,6 +890,27 @@ body.app [data-a=fullscreen]{display:none}
 .fbFr{display:flex;align-items:center;gap:6px;font-family:"Alegreya SC",serif;margin:6px 0 0;color:#3f6e1e}
 .fbNote{position:sticky;bottom:0;display:none;background:#fffaf0;border:2px solid #7a3a8a;border-radius:12px;padding:8px 14px;font-size:18px;line-height:1.35;box-shadow:0 -4px 12px rgba(0,0,0,.15)}.fbNote.on{display:block}.fbNote p{margin:.25em 0}
 #fbuch .festX{position:absolute}
+/* Freundebuch-Steckbrief (Sebastian 1.1., Entwurf „Klassisch“): Foto links, Fragen rechts auf Linien, darunter Freunde, Gegner klein */
+.fbSt{display:flex;gap:26px;align-items:flex-start;margin-bottom:6px}
+.fbStL{flex:none;text-align:center;padding-top:10px}.fbStL .fbPh{transform:rotate(-3deg)}.fbStL .fbSig{text-align:center;margin-top:12px;font-size:20px;color:#4a2e16}
+.fbStR{flex:1;min-width:0}
+.fbRw{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0;min-height:34px;padding:3px 0;border-bottom:1.5px solid #d4e0ee;font-size:17px;line-height:1.3;cursor:pointer}
+.fbRw b{color:#4a2e16;font-weight:700}
+.fbIc{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff3d6;border:1.5px solid #dcc08a;font-size:16px;line-height:1}
+.fbDot{display:block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
+.fbHw{color:#2e5aa8;font-weight:500}
+.fbMsg{display:flex;gap:16px;align-items:center;margin:8px 0 4px;padding:6px 0 8px;border-bottom:1.5px solid #d4e0ee;font-size:17px;line-height:1.4;cursor:pointer}.fbMsg>div:first-child{flex:1}.fbMsg b{color:#4a2e16}
+.fbMsg.leer{cursor:default}.fbMsg.leer .fbHw{color:#a89880}
+.fbPaw{flex:none;display:flex;flex-direction:column;align-items:center;color:#8a5a32;opacity:.85}.fbPaw small{font:700 11px "Alegreya Sans",sans-serif;color:#7a5a3e;white-space:nowrap}
+.fbPh .fbCap{display:block;max-width:124px;margin:6px auto 0;font:700 13px/1.15 "Alegreya SC",serif;color:#3f6e1e;text-align:center}
+.fbFr{margin-top:16px}.fbFo{color:#7a5a3e;font-size:16px}
+.fbMis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.fbMi{width:50px;height:50px;border-radius:50%;padding:0;border:1.5px dashed #c9a878;background:rgba(255,255,255,.7);cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.fbMi canvas{width:42px;height:42px;border-radius:50%;opacity:.85}.fbMi.silber{border:3px solid #b8b8c8}.fbMi.gold{border:3px solid #d8a82e}.fbMi.on{outline:3px solid #7a3a8a}
+.fbNote .fbTal{position:static;display:inline-flex;margin-left:8px;vertical-align:middle}
+@media (max-width:640px){.fbPage{padding:12px 12px 16px 20px;background:linear-gradient(90deg,transparent 8px,#eab0aa 8px,#eab0aa 10px,transparent 10px),#fffaf0}.fbSt{flex-direction:column;align-items:stretch;gap:8px}.fbStL{align-self:center}
+ .fbRw{font-size:15px}.fbRw .fbHw{flex-basis:100%;padding-left:36px}.fbMsg{font-size:15px;flex-direction:column;align-items:stretch;gap:2px}.fbPaw{align-self:flex-end;flex-direction:row;gap:6px}.fbPh .fbCap{max-width:96px;font-size:12px}.fbMi{width:44px;height:44px}.fbMi canvas{width:36px;height:36px}}
+
 @media (max-width:640px){.fbBook{padding:8px;gap:6px}.fbTabs{flex-basis:68px;padding:8px 12px 8px 3px}.fbTab{width:48px;height:48px;flex-basis:48px}.fbTab canvas{width:38px;height:38px}.fbPage{padding:12px}.fbH{font-size:22px}.fbPh canvas{width:76px;height:76px}.fbPh.l canvas{width:92px;height:92px}.fbPh.xl canvas{width:130px;height:130px}.fbRow{gap:12px}.fbLetter{font-size:16px}}
 /* Reisekarte (30.12.) */
 #reise{position:fixed;inset:0;z-index:20;display:none;background:#7a5a3e;touch-action:none;user-select:none;-webkit-user-select:none}#reise.on{display:block}
@@ -940,6 +959,11 @@ body.app [data-a=fullscreen]{display:none}
 /* Zu Hause (Sebastian 30.12.): nur, was man dort braucht. Weg sind Wächter-Leiste, Aufgabenbuch, Lagerfeuer, Heilkraut, Licht,
    kleine Karte mit Regenbogen- und Baum-Anzeige und der Haus-Knopf; hinaus geht es über die Moostür. */
 body.zh #goal,body.zh #bQuestL,body.zh #dQuestL,body.zh #bWaitL,body.zh #bKrautL,body.zh #bLightL,body.zh #bHausL,body.zh #bQuest,body.zh #dQuest,body.zh #bWait,body.zh #mini,body.zh #rbB,body.zh #fbB,body.zh #ebB{display:none!important}
+/* Hinweis-Fenster statt kurzer Meldung (Sebastian 1.1.) */
+.card.infoC{width:min(460px,100%)}
+.infoD{text-align:center}.infoD p{font-size:19px;line-height:1.4;margin:.2em 0 .6em}
+.infoPic{display:block;height:110px;max-width:70%;margin:0 auto 6px;object-fit:contain}
+.infoD .row{justify-content:flex-end}.infoOk{min-width:130px}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1546,7 +1570,7 @@ function loadSave(id){try{const s=JSON.parse(fetchS(SAVEK(id))||'null');return s
 function placePlayer(c,r){EP=null;PL.c=c;PL.r=r;PL.seg=null;PL.path=[];PL.act=null;PL.goal=null;reveal(c,r,sightNow());updCtx();INS.at=-1;const p=G.map.top(c,r);CAM.x=p[0];CAM.y=p[1]-camOffY()/CAM.z;CAM.follow=true;clampCam();prebake();MM.dirty=true;hud()}
 function qTip(){setTimeout(()=>{if(G.P&&!G.P.tipQ&&G.L.q&&Object.keys(G.L.q).length&&!panelOpen()&&!K){G.P.tipQ=1;0}},7000)}
 function enterWorld(c,r){qTip();treeEnter(null);spMigrate();hausMigrate();rbUpd();G.sub=null;G.map=G.L.world;placePlayer(c,r);setLoc(G.L.D.name,'Level '+(G.L.idx+1)+' · '+(G.L.bossDown?'Endgegner besiegt':sealTxt()))}
-function enterSub(mk,pos){const L=G.L;if(!L.subs[mk.id]){L.subs[mk.id]=genSub(L,mk);brkApply(L.subs[mk.id].m,(L.brk||{})[mk.id])}G.sub=L.subs[mk.id];bossTorEnsure();G.sub.left=false;G.map=G.sub.m;const p=pos||G.sub.ent;placePlayer(p.c,p.r);setLoc(mk.n,TYPN[mk.t]+(mk.kind==='mini'?' · Wächter':mk.kind==='boss'?' · Endgegner':''));snd('door');if(mk.t==='turm')towerView(mk);treeEnter(mk);if(icy()&&!G.sub.st.fzh){G.sub.st.fzh=1;setTimeout(()=>toast('Brrr, hier drin ist es eisig kalt! Licht und Feuerschalen wärmen dich.'),700)}save()}
+function enterSub(mk,pos){const L=G.L;if(!L.subs[mk.id]){L.subs[mk.id]=genSub(L,mk);brkApply(L.subs[mk.id].m,(L.brk||{})[mk.id])}G.sub=L.subs[mk.id];bossTorEnsure();G.sub.left=false;G.map=G.sub.m;const p=pos||G.sub.ent;placePlayer(p.c,p.r);setLoc(mk.n,TYPN[mk.t]+(mk.kind==='mini'?' · Wächter':mk.kind==='boss'?' · Endgegner':''));snd('door');if(mk.t==='turm')towerView(mk);treeEnter(mk);if(icy()&&!G.sub.st.fzh){G.sub.st.fzh=1;setTimeout(()=>tipOnce('eiskalt','Brrr, hier drin ist es eisig kalt! Licht und Feuerschalen wärmen dich.'),700)}save()}
 function leaveSub(){if(G.sub&&G.sub.home){if(!HAS.on)haOpen('out',()=>homeLeave());return}const mk=G.sub.mk;G.L.ms[mk.id].fog=enc(G.sub.m.fog);enterWorld(mk.c,mk.r);snd('door');save()}
 function prebake(){const m=G.map,z=CAM.z,L=chLod(z),S=L.S,x0=CAM.x-VW/2/z,y0=CAM.y-VH/2/z,J=[];for(let cy=Math.floor(y0/S);cy<=Math.floor((y0+VH/z)/S);cy++)for(let cx=Math.floor(x0/S);cx<=Math.floor((x0+VW/z)/S);cx++)if(cx>=0&&cy>=0&&cx*S<m.pxW&&cy*S<m.pxH)J.push([cx,cy]);CHNEED=Math.max(CHNEED,J.length);for(const[cx,cy]of J)getChunk(m,cx,cy,true,L)}
 
@@ -1562,14 +1586,14 @@ function foeSees(f){const F=FOES[f.kind];if(f.stun>0||f.boss)return false;const 
 function visFoeIds(){const m=G.map;return new Set(curFoes().filter(f=>m.fog[f.r*m.w+f.c]&&litAt(f.c,f.r)).map(f=>f.id))}
 function threat(){const m=G.map;return curFoes().some(f=>m.fog[f.r*m.w+f.c]&&litAt(f.c,f.r)&&(foeSees(f)||!PL.seen.has(f.id)))}
 function goTo(c,r,act){if(EP)return;const blk=!G.map.pass(c,r)||blockedEnt(c,r),sc=PL.seg?PL.seg.tc:PL.c,sr=PL.seg?PL.seg.tr:PL.r;
-  const p=astar(G.map,sc,sr,c,r,costFn,true,9000,.75);if(!p){toast('Da komme ich nicht hin.');snd('miss');return}if(blk)p.pop();
+  const p=astar(G.map,sc,sr,c,r,costFn,true,9000,.75);if(!p){kurz('Da komme ich nicht hin.');snd('miss');return}if(blk)p.pop();
   PL.path=p;PL.act=act||null;PL.goal=[c,r];CAM.follow=true;$('bZen').classList.remove('on');$('ctx').classList.remove('on');
   if(!PL.seg){PL.budget=stats().lauf;PL.seen=visFoeIds();if(p.length)nextSeg();else arrive()}}
 function nextSeg(){const[c,r]=PL.path[0];if(!G.map.pass(c,r)||blockedEnt(c,r)){PL.path=[];endMove();return}const k=moveCost(c,r),full=stats().lauf;
   if(!inHome()&&PL.budget<k-1e-6&&PL.budget<full-1e-6){endMove();return}PL.path.shift();PL.budget-=k;
   const a=G.map.top(PL.c,PL.r),b=G.map.top(c,r);if(b[0]!==a[0])PL.face=b[0]>a[0]?1:-1;PL.seg={fc:PL.c,fr:PL.r,tc:c,tr:r,t:0,d:G.map.T(c,r).k==='path'?.15:.18}}
 function endMove(){const arrived=!PL.path.length;enemyPhase(()=>{if(K)return;
-  if(!arrived){if(threat()){PL.path=[];PL.goal=null;PL.act=null;toast('Achtung! Ein Gegner ist in der Nähe.');snd('alarm');updCtx();return}PL.budget=stats().lauf;PL.seen=visFoeIds();nextSeg()}else arrive()})}
+  if(!arrived){if(threat()){PL.path=[];PL.goal=null;PL.act=null;kurz('Achtung! Ein Gegner ist in der Nähe.');snd('alarm');updCtx();return}PL.budget=stats().lauf;PL.seen=visFoeIds();nextSeg()}else arrive()})}
 /* Zu Hause passiert nichts, also keine Züge: das Capy läuft in einem Rutsch (Sebastian 1.1.) */
 function inHome(){return !!(G.sub&&G.sub.home)}
 function stopWalk(){if(PL.seg){PL.c=PL.seg.tc;PL.r=PL.seg.tr;PL.seg=null}PL.path=[];PL.act=null;PL.goal=null}
@@ -1673,7 +1697,7 @@ function tap(sx,sy){if(!G.map||K||panelOpen())return;const[wx,wy]=s2w(sx,sy),m=G
   if(e&&e.typ==='station')return goTo(c,r,()=>{if(hd(c,r,PL.c,PL.r)<=1)openPuzzle(e)});
   if(e&&e.typ==='tor'&&!e.open)return goTo(c,r,()=>toast('Das Tor ist verschlossen. Löse das Rätsel am Stein!'));
   if(m.T(c,r).k==='eiswand'&&m.fog[r*m.w+c]){if(hd(c,r,PL.c,PL.r)<=1&&!PL.seg)return meltAt(null,c,r);const nb=nbs(c,r).filter(([a,b])=>m.inb(a,b)&&m.pass(a,b)&&!blockedEnt(a,b)).sort((A,B)=>hd(A[0],A[1],PL.c,PL.r)-hd(B[0],B[1],PL.c,PL.r))[0];if(nb)return goTo(nb[0],nb[1],()=>meltAt(null,c,r))}
-  if(!m.pass(c,r)){const k=m.T(c,r).k;toast(k==='water'?'Zu tief zum Schwimmen.':k==='lava'?(m.pal.abyss?m.pal.abyss:m.pal.kalt?'Vorsicht, eine tiefe Gletscherspalte! Such eine Eisbrücke.':'Vorsicht, glühend heiße Lava! Such eine Steinbrücke.'):k==='dfels'?'Da ist fester Fels.':k==='tor'?'Das Tor ist zu. Im Torhaus daneben kann man es öffnen.':k==='mauer'||k==='keep'?'Die Mauer ist zu hoch. Such eine Treppe oder ein Tor.':k==='palisade'?'Die Palisade ist zu hoch. Ihr Tor wird im Torhaus geöffnet.':'Da ist kein Durchkommen.');return}
+  if(!m.pass(c,r)){const k=m.T(c,r).k;tipOnce('pass'+k,k==='water'?'Zu tief zum Schwimmen.':k==='lava'?(m.pal.abyss?m.pal.abyss:m.pal.kalt?'Vorsicht, eine tiefe Gletscherspalte! Such eine Eisbrücke.':'Vorsicht, glühend heiße Lava! Such eine Steinbrücke.'):k==='dfels'?'Da ist fester Fels.':k==='tor'?'Das Tor ist zu. Im Torhaus daneben kann man es öffnen.':k==='mauer'||k==='keep'?'Die Mauer ist zu hoch. Such eine Treppe oder ein Tor.':k==='palisade'?'Die Palisade ist zu hoch. Ihr Tor wird im Torhaus geöffnet.':'Da ist kein Durchkommen.');return}
   goTo(c,r)}
 
 /* ---------- Kontextkarte ---------- */
@@ -2023,7 +2047,17 @@ function flushFly(x0,y0){const q={...QUEUE};QUEUE.k=QUEUE.h=QUEUE.xp=QUEUE.sp=0;
   setTimeout(()=>{if(PEND.k||PEND.h||PEND.xp||PEND.sp){PEND.k=PEND.h=PEND.xp=PEND.sp=0;hud()}},3500)}
 function drawAva(){const c=$('ava'),g=c.getContext('2d'),k=c.width/108;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,108,108);drawMouse(g,44,134,3.6,1,0,false)}
 function setLoc(n,s,quiet){$('locN').textContent=n;$('locS').textContent=s;if(VW<=620&&!quiet&&!panelOpen())toast(n)}
-let toastT=0;function toast(m){const t=$('toast');t.textContent=m;{const bc=document.body.classList;if(!bc.contains('fight')&&!bc.contains('pan')&&!bc.contains('ttl')){const g=$('mini'),w=$('who'),b=Math.max(w?w.getBoundingClientRect().bottom:0,g?g.getBoundingClientRect().bottom:0);t.style.top=Math.round(b+12)+'px'}else t.style.top=''}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2300)}
+/* Hinweise bleiben stehen (Sebastian 1.1.: die kurzen Meldungen waren zu schnell weg, die Kinder können sie nicht lesen):
+   toast() öffnet ein kleines Fenster mit Vorlesen und Okay-Knopf. Kommen mehrere, folgen sie nacheinander.
+   Nur im Kampf, in anderen Fenstern, auf dem Startbildschirm und in eigenen Szenen bleibt es die kurze Meldung oben (kurz).
+   kurz(m): immer kurz (Rückmeldung beim Tippen, z. B. „Da komme ich nicht hin.“).
+   tipOnce(key,m): beim ersten Mal je Capy das Fenster, danach nur noch kurz (für Dinge, die immer wieder passieren, z. B. Hagel, Blitze). */
+const INFQ=[];
+function infoBusy(){const bc=document.body.classList;return !!K||bc.contains('fight')||bc.contains('ttl')||bc.contains('fbOn')||(typeof FEST!=='undefined'&&FEST.on)||(typeof RK!=='undefined'&&RK.on)||(typeof VOR!=='undefined'&&VOR.on)||(typeof GK!=='undefined'&&!!GK)||(()=>{const h=$('hausAus');return!!(h&&h.classList.contains('on'))})()}
+function toast(m,pic){if(!m)return;if(infoBusy())return kurz(m);if(panelOpen()){if(card.querySelector('.infoD')){if(INFQ.length<4&&!INFQ.some(q=>q[0]===m))INFQ.push([m,pic]);return}return kurz(m)}infoOpen(m,pic)}
+function infoOpen(m,pic){SPKNEXT=true;panel(`<h2>Schau mal!</h2><div class="infoD">${pic?`<img class="infoPic" src="${pic}" alt="">`:''}<p>${esc(m)}</p><div class="row"><button class="btn p ib infoOk" data-a="close">${ico('haken',22)} Okay</button></div></div>`,true,()=>{const n=INFQ.shift();if(n)setTimeout(()=>toast(n[0],n[1]),120)});card.classList.add('infoC')}
+function tipOnce(key,m){const P=G.P;if(P){P.fl=P.fl||{};P.fl.tips=P.fl.tips||{};if(!P.fl.tips[key]&&!infoBusy()&&!panelOpen()){P.fl.tips[key]=1;return toast(m)}}kurz(m)}
+let toastT=0;function kurz(m){const t=$('toast');t.textContent=m;{const bc=document.body.classList;if(!bc.contains('fight')&&!bc.contains('pan')&&!bc.contains('ttl')){const g=$('mini'),w=$('who'),b=Math.max(w?w.getBoundingClientRect().bottom:0,g?g.getBoundingClientRect().bottom:0);t.style.top=Math.round(b+12)+'px'}else t.style.top=''}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2300)}
 
 
 /* Zahl im Balken passt immer (Sebastian 28.12.: bei großen Zahlen lief sie aus dem Erfahrungsbalken):
@@ -2045,7 +2079,7 @@ function snd(k){try{SND[k]&&SND[k]()}catch(e){}}
 /* ---------- Fenster ---------- */
 const ov=$('ov'),card=$('card');let onClose=null;
 function panelOpen(){return ov.classList.contains('on')}
-function panel(html,closable=true,cb,noHud){ttsStop();document.body.classList.remove('invOpen');const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');card.classList.remove('delDlg');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+(xb?'':' nx')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
+function panel(html,closable=true,cb,noHud){ttsStop();document.body.classList.remove('invOpen');const spk=SPKNEXT||!!PZ||panelHasText(html);SPKNEXT=false;card.classList.add('spkOn');card.classList.remove('delDlg','infoC');document.body.classList.toggle('pan',!noHud);document.body.classList.toggle('ttl',!!noHud);if(!noHud)requestAnimationFrame(()=>{ov.style.paddingTop=Math.round($('who').getBoundingClientRect().bottom+10)+'px'});else ov.style.paddingTop='';$('toast').classList.remove('on');{const xb=closable?'<button class="x" data-a="close" aria-label="Schließen">×</button>':'',m=/^\s*(<h2[^>]*>[\s\S]*?<\/h2>)/.exec(html);card.innerHTML=m?'<div class="cHead'+(spk?' hs':'')+(xb?'':' nx')+'">'+m[1]+(spk?'<button class="spk" data-a="speak" aria-label="Vorlesen">'+SPKSVG+'</button>':'')+xb+'</div>'+html.slice(m[0].length):(xb?'<div class="cHead cx">'+xb+'</div>':'')+html}ov.classList.add('on');ov.dataset.c=closable?'1':'';card.scrollTop=0;onClose=cb||null;stopWalkSoft()}
 /* Vorlesen in allen Fenstern (Sebastian 26.12.): Antippen geht immer, der Lautsprecher oben erscheint, sobald ein Fenster richtigen Text hat. */
 function panelHasText(html){const b=html.replace(/^\s*<h2[^>]*>[\s\S]*?<\/h2>/,'');return/<p[\s>]|class="[^"]*\bq\b/.test(b)}
 function stopWalkSoft(){if(PL.seg){PL.path=[];PL.act=null}}
@@ -2422,8 +2456,8 @@ ACT.drop=(d,el)=>{const r=el&&el.getBoundingClientRect(),it=G.P.bag.splice(+d.i,
     const i=P.bag.findIndex(x=>x.uid===d.id.slice(4));if(i<0)return;const it=P.bag[i],k=t.dataset.drop;
     if(k===it.slot||k==='maus'){snd('click');ACT.equip({i})}else if(k==='waffe'||k==='ruest'||k==='talis'){snd('miss');toast('Das passt hier nicht. '+it.n+' gehört in das Feld „'+SLOTN[it.slot]+'“.')}})})();
 
-function eatHerb(){const P=G.P,mx=stats().tpMax;if(!P.kraut){toast('Keine Heilkräuter mehr. Es gibt welche in Truhen und beim Krämer.');return false}if(P.tp>=mx){toast('Du bist schon ganz gesund.');return false}
-  P.kraut--;const h=Math.min(healAmt(),mx-P.tp);P.tp+=h;snd('heal');save();hud();bump($('bKrautL'));bump($('hTp').parentNode);toast('Mmh, Heilkraut! +'+h+' TP');return true}
+function eatHerb(){const P=G.P,mx=stats().tpMax;if(!P.kraut){toast('Keine Heilkräuter mehr. Es gibt welche in Truhen und beim Krämer.');return false}if(P.tp>=mx){kurz('Du bist schon ganz gesund.');return false}
+  P.kraut--;const h=Math.min(healAmt(),mx-P.tp);P.tp+=h;snd('heal');save();hud();bump($('bKrautL'));bump($('hTp').parentNode);kurz('Mmh, Heilkraut! +'+h+' TP');return true}
 ACT.useKraut=()=>{if(eatHerb())again(invAgain)};
 /* Heilkraut-Knopf bei Lagerfeuer und Licht (Sebastian 27.12.), vorher oben in der Capy-Anzeige */
 $('bKrautL').innerHTML=ico('kraut',32)+$('bKrautL').innerHTML;
@@ -2764,7 +2798,7 @@ function sealGate(){SPKNEXT=true;const L=G.L,minis=L.markers.filter(m=>m.kind===
   ${minis.map(m=>{const st=L.ms[m.id],done=st&&(L.D.ring?st.gateOpen:st.done),half=L.D.ring&&st&&st.done&&!st.gateOpen;return`<div class="item gRow${done?' ok':''}"><canvas class="gAv" width="72" height="72" data-k="${m.boss}"></canvas><div class="tx"><b>${esc(m.n)}</b>${C&&m.rel?`<small>${esc(m.rel)}</small>`:''}</div>${done?ico('haken',30):half?ico('zahn',30):ico('fahne',30)}</div>`}).join('')}`);
   for(const cv of card.querySelectorAll('canvas.gAv'))goalAva(cv,cv.dataset.k)}
 function askPortal(){if(ausPortal())return;if(G.L.D.biome==='herz'&&(G.P.fb||0)>=4){SPKNEXT=true;panel(`<h2>Das große Frühlingsfest</h2><p>Oben im Wald blüht der Frühlingsbaum! Alle Dörfer feiern ein großes Fest unter seinen Blüten, und die vier Drachen sind eingeladen. Gehst du hin?</p><div class="row"><button class="btn p" data-a="festGo">Zum Fest!</button><button class="btn" data-a="close">Später</button></div>`);return}if(G.L.idx>=LEVELS.length-1){SPKNEXT=true;panel(`<h2>Hinter dem Tor</h2><p>${({moor:'Hinter dem Tor pfeift ein starker Wind über grüne Hügel voller Windmühlen.',wetter:'Hinter dem Tor liegt eine tiefe, dunkle Schlucht. Blitze zucken über den Felsen, und es donnert laut.',donner:'Hoch über der Schlucht schwebt eine schwarze Burg auf einer Gewitterwolke. Dort wohnt der Blitzdrache Zackenschweif.',gewitter:'Der Regenbogen leuchtet, doch die Blumen wachsen nicht richtig. Hinter dem Tor liegt ein Wald aus riesigen Pilzen, und tief in der Erde grollt es.',pilz:'Hinter dem Tor geht es hinab, zwischen dicken Wurzeln hindurch. Dort unten wohnen die Maulwürfe, und es schnarcht immer lauter.',wurzel:'Hinter dem Tor glitzert es in allen Farben: riesige Kristalle in einer stillen Höhle. Dort wohnt Grollfels’ Bote, der Kristallwurm Glitzerschlund.',herz:'Oben im Wald blüht der Frühlingsbaum! Alle Dörfer schmücken ihn mit Laternen und Wimpeln für ein großes Fest, und die Drachen sind eingeladen.',kristall:'Hinter dem Tor wird es warm. Ganz tief unten, im Herz des Berges, schnarcht der Erddrache Grollfels, und von der Decke hängen die Wurzeln des Frühlingsbaums.'})[G.L.D.biome]||'Hinter dem Tor ist es noch neblig.'} Dort geht es bald weiter!</p><div class="row"><button class="btn p" data-a="close">Okay</button></div>`);return}const nx=LEVELS[(G.L.idx+1)%LEVELS.length];panel(`<h2>Weiter nach Level ${G.L.idx+2}</h2><p>${nx.lair?'Hinter dem Thronsaal führt eine steile Treppe hinab in <b>Glutzahns Drachenhalle</b>.':G.L.D.lair?'Glutzahn ist fort, und Burg Schwarzfels ist frei! Das schimmernde Tor führt in den <b>Frostwald</b>. Dort hat die Frostgräfin das Seil der Frühlingsglocke eingefroren.':G.L.D.biome==='winter'?'Das schimmernde Tor führt ins <b>Dornental</b>. Dort hat die Elsterkönigin den Klöppel der Frühlingsglocke versteckt.':G.L.D.biome==='herbst'?'Das schimmernde Tor führt hinauf zu den <b>Wolkenstegen</b>. Über sie kommst du zum Glockenberg.':G.L.D.biome==='kristall'?'Ein glühender Gang führt ganz tief hinab ins <b>Herz des Berges</b>. Dort schläft der Erddrache Grollfels auf dem Samenherz des Frühlingsbaums.':G.L.D.biome==='wurzel'?'Das schimmernde Tor führt in die <b>Kristallhöhlen</b>. Dort glitzert alles, und der Kristallwurm Glitzerschlund bewacht den Weg.':G.L.D.biome==='pilz'?'Das schimmernde Tor führt hinab in die <b>Wurzelgänge</b>. Dort wohnen die Maulwürfe, und tief unten schnarcht Grollfels.':G.L.D.biome==='gewitter'?'Das schimmernde Tor führt in den <b>Riesenpilzwald</b>. Dort steht der alte Frühlingsbaum, und tief unter der Erde grollt es.':G.L.D.biome==='donner'?'Das schimmernde Tor führt hinauf in die <b>Gewitterburg</b> auf der großen Wolke. Dort wartet der Blitzdrache Zackenschweif.':G.L.D.biome==='wetter'?'Das schimmernde Tor führt hinab in die <b>Donnerschlucht</b>. Dort sitzt der Gewitterrabe Krachschnabel und hütet Blau und Lila.':G.L.D.biome==='moor'?'Das schimmernde Tor führt hinauf in die <b>Wetterhöhen</b>. Dort pfeift der Wind, und der Sturmmarder Wirbelwind hütet Gelb und Grün.':G.L.D.biome==='berg'?'Im Süden türmt sich eine schwarze Gewitterwand auf. Das schimmernde Tor führt hinunter ins <b>Regenmoor</b>, wo es seit Wochen regnet.':G.L.D.biome==='wolken'?'Das Tor führt zum <b>Glockenberg</b>. Ganz oben im Glockenturm wartet der Frostdrache Raureif.':nx.castle?'Das Burgtor führt <b>ins Innere der Burg Schwarzfels</b>.':nx.ring?'Das schimmernde Tor führt zur <b>Burg Schwarzfels</b>, wo der Drache Glutzahn wohnt.':'Hinter dem schimmernden Tor wartet <b>'+esc(nx.name)+'</b>.'} Deine Ausrüstung, Kerne und Fähigkeiten nimmst du mit. Zurück geht es nicht.</p><div class="row"><button class="btn p" data-a="nextLvl">Hindurchgehen</button><button class="btn" data-a="close">Noch nicht</button></div>`)}
-ACT.nextLvl=()=>{ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.L=makeLevel(G.L.idx+1,null);OFFERS=[];G.P.shop++;const v=G.L.vil;reveal0();enterWorld(v.c,v.r);snd('win');save();toast('Willkommen: '+G.L.D.name+'!');if(G.L.D.intro)setTimeout(()=>{SPKNEXT=true;panel(G.L.D.intro);ttsAuto()},700)};
+ACT.nextLvl=()=>{ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.L=makeLevel(G.L.idx+1,null);OFFERS=[];G.P.shop++;const v=G.L.vil;reveal0();enterWorld(v.c,v.r);snd('win');save();kurz('Willkommen: '+G.L.D.name+'!');if(G.L.D.intro)setTimeout(()=>{SPKNEXT=true;panel(G.L.D.intro);ttsAuto()},700)};
 function reveal0(){G.map=G.L.world;G.sub=null;const v=G.L.vil;PL.c=v.c;PL.r=v.r;reveal(v.c,v.r,5)}
 
 /* ---------- Truhen und Beute ---------- */
@@ -2834,7 +2868,7 @@ function shootAt(f){const F=foeStats(f),st=stats(),miss=Math.random()*100<st.aus
   const a=G.map.top(f.c,f.r),b=G.map.top(PL.c,PL.r);f.face=b[0]>a[0]?1:-1;SHOTS.push({x0:a[0],y0:a[1]-18,x1:b[0],y1:b[1]-12,t0:performance.now()+SHOTS.length*160,d:430,dmg,miss});tone(900,.06,'triangle',.05,400)}
 function drawShots(g){const now=performance.now();for(let i=SHOTS.length-1;i>=0;i--){const s=SHOTS[i],u=(now-s.t0)/s.d;if(u<0)continue;
     if(u>=1){SHOTS.splice(i,1);if(s.miss){floatTxt(s.x1+10,s.y1-14,'daneben','#f4e9d1');snd('miss')}else if(G.P&&!K){const P=G.P,dm=Math.min(s.dmg,P.tp-1);P.tp-=dm;floatTxt(s.x1-10,s.y1-16,'-'+Math.max(dm,0),'#ff6a4a');snd('ouch');hud();
-      if(P.tp<=1&&!P.tipPfeil){P.tipPfeil=1;toast('Autsch! Geh hinter Heu oder Fässern in Deckung und iss ein Heilkraut.')}}continue}
+      if(P.tp<=1&&!P.tipPfeil){P.tipPfeil=1;tipOnce('schuetze','Autsch! Geh hinter Heu oder Fässern in Deckung und iss ein Heilkraut.')}}continue}
     const x=lerp(s.x0,s.x1,u),y=lerp(s.y0,s.y1,u)-Math.sin(u*Math.PI)*10,ang=Math.atan2(s.y1-s.y0-Math.cos(u*Math.PI)*Math.PI*10,s.x1-s.x0);g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=.8;g.beginPath();g.moveTo(-16,0);g.lineTo(-26,0);g.stroke();
     g.strokeStyle='#6b4a22';g.lineWidth=1.6;g.beginPath();g.moveTo(-11,0);g.lineTo(0,0);g.stroke();g.fillStyle='#cfd4da';g.beginPath();g.moveTo(3,0);g.lineTo(-1,-1.8);g.lineTo(-1,1.8);g.closePath();g.fill();fletch(g,-12,'#e8e0d0',.8);g.restore()}}
 function drawHourglass(g,x,y){g.save();g.translate(x,y);g.fillStyle='rgba(244,233,209,.95)';circ(g,0,0,7.5);g.fill();g.strokeStyle='#5a3c1e';g.lineWidth=1.2;g.stroke();g.fillStyle='#5a3c1e';g.beginPath();g.moveTo(-3.4,-4.6);g.lineTo(3.4,-4.6);g.lineTo(0,0);g.closePath();g.moveTo(-3.4,4.6);g.lineTo(3.4,4.6);g.lineTo(0,0);g.closePath();g.fill();g.restore()}
@@ -2983,7 +3017,7 @@ function baseDark(){return G.sub?(DARKB[G.sub.mk.t]||1):9}
 function lightRad(){if(!G.sub)return 9;const P=G.P,I=lightInv();let r=baseDark();if(I.lat&&!I.latOff)r=Math.max(r,4);if(P.lit&&LIGHT[P.lit.k])r=Math.max(r,LIGHT[P.lit.k].r);return r+Math.min(1,Math.max(0,stats().sicht-SET.sicht))+stats().licht}
 function bowlsLit(){return G.sub?G.sub.ents.filter(e=>e.typ==='schale'&&e.lit):[]}
 function litAt(c,r){if(!G.sub||subHell())return true;if(hd(c,r,PL.c,PL.r)<=lightRad())return true;for(const b of bowlsLit())if(hd(c,r,b.c,b.r)<=3)return true;return false}
-function lightTick(){const P=G.P;if(!P||!G.sub||!P.lit)return;P.lit.t--;if(P.lit.t<=0){const nm=LIGHT[P.lit.k].nm;P.lit=null;snd('bad');toast('Deine '+nm+' ist ausgegangen.')}lightDraw()}
+function lightTick(){const P=G.P;if(!P||!G.sub||!P.lit)return;P.lit.t--;if(P.lit.t<=0){const nm=LIGHT[P.lit.k].nm;P.lit=null;snd('bad');tipOnce('lichtaus','Deine '+nm+' ist ausgegangen.')}lightDraw()}
 let LDS='';
 function lightDraw(){const b=$('bLightL');if(!b||!G.P)return;const on=!!G.sub;document.body.classList.toggle('insub',on);if(!on)return;const P=G.P,I=lightInv();let k,cnt='',cd=0,cls='';
   if(I.lat){k='laterne';cls=I.latOff?'off':'lat'}else if(P.lit){k=P.lit.k;cd=1-P.lit.t/LIGHT[k].n;cls='burn'}else if(P.held){k=P.held.k;cd=1-P.held.t/LIGHT[k].n;cls='held'}else{k=I.fackel>0?'fackel':'kerze';cnt=I[k];if(!I.fackel&&!I.kerze)cls='empty'}
@@ -2999,7 +3033,7 @@ function lightBowl(e){if(e.lit)return;e.lit=true;const st=G.sub.st;(st.lit=st.li
 const MELT={fackel:5,kerze:10},FZN=4;function fzN(){return stats().warm===1?FZN*2:FZN}
 function icy(){return!!G.sub&&icyMk(G.L,G.sub.mk)}
 function warmNow(){const P=G.P,I=lightInv();if(stats().warm>=2)return true;if(P.lit)return true;if(I.lat&&!I.latOff)return true;for(const b of bowlsLit())if(hd(PL.c,PL.r,b.c,b.r)<=3)return true;return false}
-function frostTick(){const P=G.P;if(!P)return;if(!icy()||warmNow()){P.fz=0;return}P.fz=(P.fz||0)+1;if(P.fz<fzN())return;P.fz=0;if(P.tp<=1)return;P.tp--;snd('bad');const[x,y]=G.map.top(PL.c,PL.r);floatTxt(x-12,y-30,'-1 TP','#9fdcff');hud();if(!G.sub.fzT){G.sub.fzT=1;toast('Brrr, dir ist kalt! Zünde Licht an oder stell dich an eine Feuerschale.')}}
+function frostTick(){const P=G.P;if(!P)return;if(!icy()||warmNow()){P.fz=0;return}P.fz=(P.fz||0)+1;if(P.fz<fzN())return;P.fz=0;if(P.tp<=1)return;P.tp--;snd('bad');const[x,y]=G.map.top(PL.c,PL.r);floatTxt(x-12,y-30,'-1 TP','#9fdcff');hud();if(!G.sub.fzT){G.sub.fzT=1;tipOnce('kalt','Brrr, dir ist kalt! Zünde Licht an oder stell dich an eine Feuerschale.')}}
 function drawFrost(g,x,y){const k=(G.P.fz||0)/fzN(),b=Math.sin(TT*3)*1.2;g.save();g.translate(x,y+b);g.fillStyle='rgba(22,48,74,.82)';circ(g,0,0,10);g.fill();g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=2.4;circ(g,0,0,10);g.stroke();if(k>0){g.strokeStyle='#8fd8ff';g.lineCap='round';g.beginPath();g.arc(0,0,10,-Math.PI/2,-Math.PI/2+TAU*k);g.stroke()}
   g.strokeStyle='#fff';g.lineWidth=1.6;g.lineCap='round';for(let i=0;i<6;i++){const a=i*Math.PI/3;const cx=Math.cos(a),cy=Math.sin(a);g.beginPath();g.moveTo(0,0);g.lineTo(cx*6.5,cy*6.5);g.moveTo(cx*4,cy*4);g.lineTo(cx*4+Math.cos(a+.9)*2.3,cy*4+Math.sin(a+.9)*2.3);g.moveTo(cx*4,cy*4);g.lineTo(cx*4+Math.cos(a-.9)*2.3,cy*4+Math.sin(a-.9)*2.3);g.stroke()}g.restore()}
 function drawIceBlock(g,t){g.save();const gr=g.createLinearGradient(-16,-32,16,4);gr.addColorStop(0,'rgba(230,248,255,.6)');gr.addColorStop(1,'rgba(140,200,232,.42)');g.fillStyle=gr;g.strokeStyle='rgba(70,130,170,.9)';g.lineWidth=1.4;g.beginPath();g.moveTo(-17,2);g.lineTo(-18,-22);g.lineTo(-10,-32);g.lineTo(9,-33);g.lineTo(18,-24);g.lineTo(17,2);g.closePath();g.fill();g.stroke();
@@ -3013,7 +3047,7 @@ function meltAt(e,c,r){if(EP||PL.seg||K||panelOpen())return;const m=G.map,P=G.P,
   PL.lunge={c,r,t0:TT};Lt.t-=MELT[Lt.k];tone(880,.18,'sine',.06);setTimeout(()=>tone(660,.25,'triangle',.05),120);
   const[x,y]=m.top(c,r);for(let i=0;i<16;i++){const a=-Math.PI*(.15+.7*Math.random());SPL.push({x:x+(Math.random()-.5)*14,y:y-14,vx:Math.cos(a)*30,vy:Math.sin(a)*(40+Math.random()*50),t0:TT,col:i%3?'#eef8ff':'#8fcfee',r:0,w:0,s:1.3+Math.random()*1.4})}floatTxt(x-14,y-30,'zisch!','#bfeaff');
   if(e){e.ice=0;(st.meltE=st.meltE||[]).push(e.id)}else{const t=m.T(c,r);t.k='floor';t.e=0;t.d=null;(st.melt=st.melt||[]).push(r*m.w+c);m.cache.clear();prebake();MM.dirty=true;reveal(c,r,2)}
-  if(Lt.t<=0){const nm=LIGHT[Lt.k].nm;P.lit=null;setTimeout(()=>toast('Deine '+nm+' ist dabei heruntergebrannt.'),400)}
+  if(Lt.t<=0){const nm=LIGHT[Lt.k].nm;P.lit=null;setTimeout(()=>tipOnce('runter','Deine '+nm+' ist dabei heruntergebrannt.'),400)}
   LDS='';lightDraw();save();PL.seen=visFoeIds();enemyPhase(()=>{updCtx();hud()})}
 const DK=document.createElement('canvas');let HEXD=0;
 function drawDark(ox,oy,z){const m=G.map;if(!HEXD){const a=m.top(0,2),b=m.top(1,2);HEXD=Math.abs(b[0]-a[0])||30}
@@ -3821,7 +3855,7 @@ ACT.openWerk=()=>openWerk();
 /* Stufe beim Sprung: etwa so weit, wie man kommt, wenn man die Länder davor gut erkundet (gemessen 16.12.). */
 function jumpLv(i){return[1,6,10,14,18,22][i]||22+4*(i-5)}
 ACT.jumpGo=d=>{const i=+d.i,P=G.P;if(i>=3)P.rel=Object.assign(P.rel||{},{'Drachenbann-Speer':1,'Feuerfester Schild':1,'Buch der Drachen':1});if(d.up){const t=jumpLv(i);if(P.lv<t){P.sp+=t-P.lv;P.lv=t;P.xp=0}P.kraut=Math.max(P.kraut,5);for(const sl of['waffe','ruest']){const it=makeItem(sl,i+1,0,1);if(score(it)>score(P.eq[sl]))P.eq[sl]=it}fixTp();P.tp=stats().tpMax}
-  ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.sub=null;G.L=makeLevel(i,null);OFFERS=[];reveal0();enterWorld(G.L.vil.c,G.L.vil.r);save();snd('win');toast('Willkommen: '+G.L.D.name+'!');if(G.L.D.intro)setTimeout(()=>{SPKNEXT=true;panel(G.L.D.intro);ttsAuto()},700)};
+  ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.sub=null;G.L=makeLevel(i,null);OFFERS=[];reveal0();enterWorld(G.L.vil.c,G.L.vil.r);save();snd('win');kurz('Willkommen: '+G.L.D.name+'!');if(G.L.D.intro)setTimeout(()=>{SPKNEXT=true;panel(G.L.D.intro);ttsAuto()},700)};
 ACT.newWorld=()=>{SET.seed=(Math.random()*1e9)>>>0;ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.L=makeLevel(G.L.idx,null);OFFERS=[];reveal0();enterWorld(G.L.vil.c,G.L.vil.r);save();toast('Eine neue Karte!')};
 ACT.newGame=()=>{panel(`<h2>Ganz neues Spiel?</h2><p>Das Capy fängt wieder auf Stufe 1 an, und die Karte wird neu gewürfelt. Einstellungen und Notizen bleiben.</p><div class="row"><button class="btn p" data-a="newGameYes">Ja, neu anfangen</button><button class="btn" data-a="close">Abbrechen</button></div>`)};
 ACT.newGameYes=()=>ACT.newMouse();
@@ -3854,7 +3888,7 @@ function dornen(){return!G.sub&&G.L&&G.L.D.biome==='herbst'}
 function leafCheck(){if(!dornen())return false;const m=G.map,t=m.T(PL.c,PL.r);if(!t||t.d!=='laub')return false;
   t.d=null;brkMark(PL.c,PL.r);m.cache.clear();prebake();MM.dirty=true;splinters(PL.c,PL.r,16,pick(['#d8662a','#e8a83a','#b8402a']));snd('click');
   const P=G.P,lv=G.L.idx+1,R=Math.random(),[x,y]=m.top(PL.c,PL.r);
-  if(R<.18){const dm=Math.max(1,Math.min(Math.round(stats().tpMax*.08),P.tp-1));P.tp-=dm;snd('ouch');floatTxt(x-10,y-30,'−'+dm,'#ff8a7a');toast('Autsch! Unter dem Laub war eine Falle.');PL.path=[];PL.goal=null;PL.act=null;hud();save();return true}
+  if(R<.18){const dm=Math.max(1,Math.min(Math.round(stats().tpMax*.08),P.tp-1));P.tp-=dm;snd('ouch');floatTxt(x-10,y-30,'−'+dm,'#ff8a7a');tipOnce('laub','Autsch! Unter dem Laub war eine Falle.');PL.path=[];PL.goal=null;PL.act=null;hud();save();return true}
   if(R<.58){const k=gainKerne((2+Math.floor(Math.random()*4))*lv);setTimeout(()=>lootFly(PL.c,PL.r,m),120)}
   else if(R<.72){lightInv().kerze++;LDS='';floatTxt(x-14,y-24,'+1 Kerze','#ffe38a')}
   else if(R<.8){addH(1);setTimeout(()=>lootFly(PL.c,PL.r,m),120)}
@@ -4209,7 +4243,7 @@ DECO.netz=(g,x,y,n)=>{g.save();g.translate(x,y-3);g.scale(1,.55);g.strokeStyle='
   for(let i=0;i<8;i++){const a=a0+i*Math.PI/4;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.stroke()}
   for(const k of[.3,.58,.86]){g.beginPath();for(let i=0;i<=8;i++){const a=a0+i*Math.PI/4,rr=r*k*(i%2?.9:1);g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.stroke()}g.restore()};
 function webCheck(){if(!G.sub)return false;const m=G.map,t=m.T(PL.c,PL.r);if(!t||t.d!=='netz')return false;
-  t.d=null;brkMark(PL.c,PL.r);m.cache.clear();prebake();MM.dirty=true;PL.web=TT;snd('bad');splinters(PL.c,PL.r,8,'#ece6d4');toast('Klebrig! Das Capy hängt kurz im Netz fest.');
+  t.d=null;brkMark(PL.c,PL.r);m.cache.clear();prebake();MM.dirty=true;PL.web=TT;snd('bad');splinters(PL.c,PL.r,8,'#ece6d4');tipOnce('netz','Klebrig! Das Capy hängt kurz im Netz fest.');
   PL.path=[];PL.goal=null;PL.act=null;save();endMove();return true}
 function drawWebOn(g,x,y,u){const al=u<1.2?1:1-(u-1.2)/.4,w=Math.sin(u*22)*(1-Math.min(1,u))*2;g.save();g.globalAlpha=Math.max(0,al);g.translate(x+w,y);g.strokeStyle='rgba(250,246,232,.95)';g.lineWidth=1.4;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=2;
   for(let i=0;i<8;i++){const a=i*Math.PI/4;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*17,Math.sin(a)*17);g.stroke()}for(const k of[.4,.75,1]){g.beginPath();for(let i=0;i<=8;i++){const a=i*Math.PI/4;g.lineTo(Math.cos(a)*17*k,Math.sin(a)*17*k)}g.stroke()}g.restore()}
@@ -4788,7 +4822,7 @@ function moorPlatsch(){const m=G.map,seen=new Set([PL.r*m.w+PL.c]),q=[[PL.c,PL.r
   for(let h=0;h<q.length&&!to;h++){const[c,r]=q[h];for(const[a,b]of nbs(c,r)){if(!m.inb(a,b)||seen.has(b*m.w+a))continue;seen.add(b*m.w+a);const t=m.T(a,b);
     if(m.pass(a,b)&&t.k!=='seerose'&&!blockedEnt(a,b)&&!markerAt(a,b)&&!curFoes().some(f=>f.c===a&&f.r===b)){to=[a,b];break}if(t.k==='water'||t.k==='seerose')q.push([a,b])}}
   const[x,y]=m.top(PL.c,PL.r);floatTxt(x-20,y-34,'Platsch!','#bfe8ff');tone(260,.2,'sine',.07,110);tone(900,.12,'triangle',.03,400,.05);
-  PL.path=[];PL.goal=null;PL.act=null;if(to){PL.c=to[0];PL.r=to[1];reveal(PL.c,PL.r,sightNow())}toast('Platsch! Das Seerosenblatt ist untergegangen. Dein Capy schwimmt ans Ufer.')}
+  PL.path=[];PL.goal=null;PL.act=null;if(to){PL.c=to[0];PL.r=to[1];reveal(PL.c,PL.r,sightNow())}tipOnce('platsch','Platsch! Das Seerosenblatt ist untergegangen. Dein Capy schwimmt ans Ufer.')}
 /* Seerosen und Glühwürmchen zeichnen (jedes Bild neu, weil sie sich bewegen) */
 function moorDraw(g,r0,r1,c0,c1){if(!inMoor())return;const m=G.map,L=G.L;
   for(const i of L.pads||[]){const c=i%m.w,r=(i/m.w)|0;if(c<c0||c>c1||r<r0||r>r1||!m.fog[i])continue;const t=m.t[i],[x,y]=m.top(c,r),ph=hash(c,r,7)*9;
@@ -4957,7 +4991,7 @@ function qTalk9(e){const L=G.L,B=(x,t)=>`<button class="btn p" data-a="q9" data-
   if(FL&&(e.id==='floss9'||e.id==='floss9b')){if(FL.s<2)return true;const I=FL.isl,to=e.id==='floss9'?I.I:I.dock.land;floatRide(to);return true}
   if(FL&&e.id==='schatz9'){if(e.open){qSay(e,`<p>Die Truhe ist leer.</p>`);return true}if(FL.s<2){qSay(e,`<p>Eine alte Schatztruhe. Sie ist fest verschlossen.</p>`);return true}ACT.q9({x:'flOpen'});return true}
   return false}
-function floatRide(to){const[x,y]=G.map.top(PL.c,PL.r);tone(330,.25,'sine',.05,220);tone(500,.2,'triangle',.03,700,.2);splinters(PL.c,PL.r,8,'#9cc8d8');placePlayer(to[0],to[1]);floatTxt(x-10,y-30,'~','#bfe8ff');save();toast('Das Floß gleitet übers Wasser.')}
+function floatRide(to){const[x,y]=G.map.top(PL.c,PL.r);tone(330,.25,'sine',.05,220);tone(500,.2,'triangle',.03,700,.2);splinters(PL.c,PL.r,8,'#9cc8d8');placePlayer(to[0],to[1]);floatTxt(x-10,y-30,'~','#bfe8ff');save();tipOnce('floss9','Das Floß gleitet übers Wasser.')}
 ACT.q9=d=>{const L=G.L,P=G.P,x=d.x,KK=L.q.kueken,LT=L.q.leuchtturm,FL=L.q.floss,xpOf=b=>Math.round(b*(1+L.idx*.6)),win=(t,txt,xp)=>{snd('win');save();panel(`<h2>${t}</h2>${txt}<div class="row"><button class="btn p" data-a="close">Super!</button></div>`,true,()=>gainXp(xp))};
   if(x==='kkStart'){KK.s=1;for(const e of L.qe)if(e.look==='kueken')e.hide=!!KK.f[e.id];qNew(KK);save();closePanel();toast('Neue Aufgabe: Die verlorenen Küken');return}
   if(x==='kkDone'){KK.s=2;KK.nw=0;const ma=qE(L,'schnatter');if(ma)ma.done=1;P.bag.push({uid:uid(),slot:'talis',rar:1,stufe:0,n:'Gummistiefel',aus:3,neu:true});const xp=xpOf(60),k=gainKerne(30);
@@ -5108,10 +5142,10 @@ const WDIR=[0,-60,-120,180,120,60];
 function wetterTick(){if(!inWetter())return;const L=G.L,m=G.map,P=G.P,X=L.wx||(L.wx={n:0,dir:-1,hail:[]});X.n++;
   if(X.hail.length&&X.hailOn){X.hailOn=0;X.hit=TT;for(const[c,r]of X.hail)splinters(c,r,6,'#eef6ff');tone(1500,.05,'square',.02);tone(1300,.05,'square',.02,0,.05);
     if(X.hail.some(([c,r])=>c===PL.c&&r===PL.r)&&P.eq.talis&&P.eq.talis.n==='Wetterhahnfeder'){const[x,y]=m.top(PL.c,PL.r);floatTxt(x-20,y-34,'Pling!','#ffe27a')}
-    else if(X.hail.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*.06),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');toast('Autsch, Hagel! Geh beim nächsten Mal aus dem Wolkenschatten.');hud()}
+    else if(X.hail.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*.06),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');tipOnce('hagel','Autsch, Hagel! Geh beim nächsten Mal aus dem Wolkenschatten.');hud()}
     X.hailDone=X.hail;X.hail=[]}
   if(X.dir>=0){wetterPush(X.dir);X.dir=-1;X.lastDir=null}
-  if(X.n%WETTER.boe===WETTER.boe-1){X.dir=Math.floor(Math.random()*6);X.warnT=TT;tone(300,.5,'sine',.03,600);if(!P.fl||!P.fl.boe){P.fl=P.fl||{};P.fl.boe=1;toast('Der Wind frischt auf! Siehst du die Streifen? Gleich schiebt dich eine Böe in diese Richtung.')}}
+  if(X.n%WETTER.boe===WETTER.boe-1){X.dir=Math.floor(Math.random()*6);X.warnT=TT;tone(300,.5,'sine',.03,600);if(!P.fl||!P.fl.boe){P.fl=P.fl||{};P.fl.boe=1;tipOnce('wind','Der Wind frischt auf! Siehst du die Streifen? Gleich schiebt dich eine Böe in diese Richtung.')}}
   else if(X.n%WETTER.hagel===2){const pool=[];for(let r=PL.r-3;r<=PL.r+3;r++)for(let c=PL.c-4;c<=PL.c+4;c++)if(m.inb(c,r)&&hd(c,r,PL.c,PL.r)<=3&&m.pass(c,r))pool.push([c,r]);
     pool.sort(()=>Math.random()-.5);X.hail=pool.slice(0,WETTER.hagelN);if(Math.random()<.5&&!X.hail.some(([c,r])=>c===PL.c&&r===PL.r))X.hail[0]=[PL.c,PL.r];X.hailOn=1;X.hailT=TT}}
 function wetterPush(d){if(G.P.eq.ruest&&G.P.eq.ruest.n==='Sturmmantel'){const[x,y]=G.map.top(PL.c,PL.r);floatTxt(x-24,y-34,'Sturmmantel!','#eef6ff');return}const m=G.map,n=Math.random()<.4?2:1;let c=PL.c,r=PL.r,moved=0;
@@ -5415,11 +5449,11 @@ function rodSafe(c,r){const L=G.L;return(L.rods||[]).some(p=>hd(p.c,p.r,c,r)<=DO
 function donnerTick(){if(!inDonner())return;const L=G.L,m=G.map,P=G.P,X=L.dx||(L.dx={n:0,warn:[]});X.n++;
   if(X.warn.length&&X.on){X.on=0;X.hit=TT;X.hitT=X.warn;for(const[c,r]of X.warn){splinters(c,r,8,'#fff3a0');reveal(c,r,2)}snd('crit');tone(80,.5,'sawtooth',.06,40);MM.dirty=true;
     if(X.warn.some(([c,r])=>c===PL.c&&r===PL.r)&&P.eq.talis&&P.eq.talis.n==='Blitzableiter-Anhänger'){const[x,y]=m.top(PL.c,PL.r);floatTxt(x-20,y-34,'Pling!','#ffe27a')}
-    else if(X.warn.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*.08),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');toast('Autsch, ein Blitz! Wo der Boden gelb leuchtet, geh schnell weg.');hud()}
+    else if(X.warn.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*.08),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');tipOnce('blitz','Autsch, ein Blitz! Wo der Boden gelb leuchtet, geh schnell weg.');hud()}
     X.warn=[]}
   if(X.n%(G.L.D.biome==='gewitter'?4:DONNER.blitz)===2){const pool=[];for(let r=PL.r-3;r<=PL.r+3;r++)for(let c=PL.c-4;c<=PL.c+4;c++)if(m.inb(c,r)&&hd(c,r,PL.c,PL.r)<=3&&m.pass(c,r)&&!rodSafe(c,r))pool.push([c,r]);
     pool.sort(()=>Math.random()-.5);X.warn=pool.slice(0,DONNER.blitzN);if(Math.random()<.5&&!rodSafe(PL.c,PL.r)&&!X.warn.some(([c,r])=>c===PL.c&&r===PL.r))X.warn[0]=[PL.c,PL.r];X.on=X.warn.length>0;X.warnT=TT;
-    if(X.on){tone(1200,.08,'square',.02);if(!P.fl||!P.fl.blitz){P.fl=P.fl||{};P.fl.blitz=1;toast('Achtung! Wo der Boden gelb leuchtet, schlägt gleich ein Blitz ein. Im Ring um einen Blitzableiter bist du sicher.')}}}}
+    if(X.on){tone(1200,.08,'square',.02);if(!P.fl||!P.fl.blitz){P.fl=P.fl||{};P.fl.blitz=1;tipOnce('blitzW','Achtung! Wo der Boden gelb leuchtet, schlägt gleich ein Blitz ein. Im Ring um einen Blitzableiter bist du sicher.')}}}}
 /* Boden: Schienen, sichere Ringe, Warnfelder, Einschläge */
 function donnerFlat(g){if(!inDonner())return;const L=G.L,m=G.map,X=L.dx;
   for(const rl of L.rails||[]){g.save();g.strokeStyle='#3e2a18';g.lineWidth=4;g.lineCap='round';for(let i=0;i<rl.p.length-1;i++){const[ax,ay]=m.top(rl.p[i][0],rl.p[i][1]),[bx,by]=m.top(rl.p[i+1][0],rl.p[i+1][1]),dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l*9,ny=dx/l*9;for(const u of[0,.33,.67]){const x=ax+dx*u,y=ay+dy*u;g.beginPath();g.moveTo(x-nx,y-ny);g.lineTo(x+nx,y+ny);g.stroke()}}g.restore();g.save();g.lineCap='round';g.lineJoin='round';for(const[off,col,w]of[[0,'rgba(40,30,20,.35)',12]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();rl.p.forEach(([c,r],i)=>{const[x,y]=m.top(c,r);if(i)g.lineTo(x,y+off);else g.moveTo(x,y+off)});g.stroke()}
@@ -5446,7 +5480,7 @@ function qTalk11(e){if(e.look!=='lore')return qTalk11b(e);const L=G.L,rl=(L.rail
   const start=[PL.c,PL.r];if(hd(start[0],start[1],p[0][0],p[0][1])>0)p=[start,...p];
   PL.ride={from:e.id,p,t0:TT,dur:Math.min(4.5,p.length*.14)};PL.c=to[0];PL.r=to[1];PL.path=[];PL.goal=null;PL.act=null;CAM.follow=true;
   for(const[c,r]of p)reveal(c,r,2);reveal(to[0],to[1],sightNow());updCtx();save();snd('click');
-  for(let i=0;i<6;i++)tone(140+(i%2)*30,.12,'square',.018,0,i*.32);if(!G.P.fl||!G.P.fl.lore){G.P.fl=G.P.fl||{};G.P.fl.lore=1;toast('Rumpel, rumpel! Der Grubenwagen bringt dich ans andere Ende der Schienen.')}return true}
+  for(let i=0;i<6;i++)tone(140+(i%2)*30,.12,'square',.018,0,i*.32);if(!G.P.fl||!G.P.fl.lore){G.P.fl=G.P.fl||{};G.P.fl.lore=1;tipOnce('lore','Rumpel, rumpel! Der Grubenwagen bringt dich ans andere Ende der Schienen.')}return true}
 function rideAt(){const R=PL.ride;if(!R)return null;if(PL.seg){PL.ride=null;return null}const u=(TT-R.t0)/R.dur;if(u>=1){PL.ride=null;return null}
   const e=u<.5?2*u*u:1-2*(1-u)*(1-u),f=e*(R.p.length-1),i=Math.min(R.p.length-2,Math.floor(f)),k=f-i,a=G.map.top(R.p[i][0],R.p[i][1]),b=G.map.top(R.p[i+1][0],R.p[i+1][1]);
   if(R.jump){const v=Math.min(1,u);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-Math.sin(v*Math.PI)*70]}return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-Math.abs(Math.sin(TT*22))*1.5]}
@@ -5981,12 +6015,12 @@ function inPilz(){return!G.sub&&!!G.L&&G.L.D.biome==='pilz'}
 function pilzTick(){if(!inPilz())return;const L=G.L;if(L.sporT>0)L.sporT--}
 /* nach jedem Schritt: Leuchtpilze und Sporenwolken */
 function pilzStep(){if(!inPilz())return;const L=G.L,m=G.map,P=G.P;P.fl=P.fl||{};
-  for(const[c,r]of[[PL.c,PL.r],...nbs(PL.c,PL.r)]){if(!m.inb(c,r))continue;const t=m.T(c,r);if(t.d==='leuchtpilz'){L.litp=L.litp||{};const k=r*m.w+c;if(!L.litp[k]){L.litp[k]=1;reveal(c,r,PILZ.light);MM.dirty=true;tone(1320,.15,'sine',.03);if(!P.fl.lpz){P.fl.lpz=1;toast('Die Leuchtpilze machen es hell!')}}}}
-  if((L.spores||[]).some(p=>hd(p.c,p.r,PL.c,PL.r)<=PILZ.sporR)){if(!(L.sporT>0)){const[x,y]=m.top(PL.c,PL.r);floatTxt(x-20,y-36,'Hatschi!','#e8d0ff');tone(600,.15,'sawtooth',.03,300);if(!P.fl.spor){P.fl.spor=1;toast('Hatschi! In der Sporenwolke musst du niesen und siehst nicht so weit.')}}L.sporT=PILZ.sporT}}
+  for(const[c,r]of[[PL.c,PL.r],...nbs(PL.c,PL.r)]){if(!m.inb(c,r))continue;const t=m.T(c,r);if(t.d==='leuchtpilz'){L.litp=L.litp||{};const k=r*m.w+c;if(!L.litp[k]){L.litp[k]=1;reveal(c,r,PILZ.light);MM.dirty=true;tone(1320,.15,'sine',.03);if(!P.fl.lpz){P.fl.lpz=1;tipOnce('leuchtpilz','Die Leuchtpilze machen es hell!')}}}}
+  if((L.spores||[]).some(p=>hd(p.c,p.r,PL.c,PL.r)<=PILZ.sporR)){if(!(L.sporT>0)){const[x,y]=m.top(PL.c,PL.r);floatTxt(x-20,y-36,'Hatschi!','#e8d0ff');tone(600,.15,'sawtooth',.03,300);if(!P.fl.spor){P.fl.spor=1;tipOnce('hatschi','Hatschi! In der Sporenwolke musst du niesen und siehst nicht so weit.')}}L.sporT=PILZ.sporT}}
 /* am Ziel: Hüpfpilz */
 function hopCheck(){if(!inPilz())return false;const L=G.L,h=(L.hops||[]).find(o=>(o.a[0]===PL.c&&o.a[1]===PL.r)||(o.b[0]===PL.c&&o.b[1]===PL.r));if(!h)return false;
   const from=[PL.c,PL.r],to=h.a[0]===PL.c&&h.a[1]===PL.r?h.b:h.a;L.hopT={k:from.join(','),t:TT};PL.ride={p:[from,to],t0:TT,dur:.8,jump:1};PL.c=to[0];PL.r=to[1];PL.path=[];PL.goal=null;CAM.follow=true;
-  reveal(to[0],to[1],sightNow());tone(220,.15,'sine',.06,660);tone(880,.2,'sine',.04,0,.6);MM.dirty=true;updCtx();save();const P=G.P;P.fl=P.fl||{};if(!P.fl.hop){P.fl.hop=1;toast('Boing! Der Hüpfpilz schleudert dich durch die Luft.')}return true}
+  reveal(to[0],to[1],sightNow());tone(220,.15,'sine',.06,660);tone(880,.2,'sine',.04,0,.6);MM.dirty=true;updCtx();save();const P=G.P;P.fl=P.fl||{};if(!P.fl.hop){P.fl.hop=1;tipOnce('hops','Boing! Der Hüpfpilz schleudert dich durch die Luft.')}return true}
 /* Boden: Sporenwolken-Schleier und Ringe um Hüpfpilze */
 function pilzFlat(g){if(!inPilz())return;const L=G.L,m=G.map;
   for(const p of L.spores||[]){if(!m.fog[p.r*m.w+p.c])continue;const[x,y]=m.top(p.c,p.r),k=.8+.2*Math.sin(TT*1.3+p.c);g.save();const gr=g.createRadialGradient(x,y,4,x,y,R*1.9*PILZ.sporR);gr.addColorStop(0,`rgba(180,120,230,${.6*k})`);gr.addColorStop(.6,`rgba(190,150,230,${.38*k})`);gr.addColorStop(1,'rgba(170,200,140,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,R*1.9*PILZ.sporR,R*1.05*PILZ.sporR,0,0,TAU);g.fill();g.restore()}
@@ -6359,11 +6393,11 @@ function wurzelGen(L){const m=L.world,W=m.w,H=m.h,S=m.seed,v=L.vil,I=(c,r)=>r*W+
 /* Grollfels schnarcht: Steine fallen auf markierte Felder */
 function wurzelTick(){if(!inSchnarch())return;const L=G.L,m=G.map,P=G.P,X=L.wz||(L.wz={n:0,st:[]});X.n++;
   if(X.on){X.on=0;X.hit=TT;X.done=X.st;for(const[c,r]of X.st)splinters(c,r,8,'#8a8a90');tone(90,.3,'sawtooth',.05,50);tone(140,.12,'square',.03,0,.08);
-    if(X.st.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*WURZEL.dmg),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');toast('Autsch, ein Stein! Geh beim nächsten Mal aus dem Schatten.');hud()}
+    if(X.st.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*WURZEL.dmg),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');tipOnce('stein','Autsch, ein Stein! Geh beim nächsten Mal aus dem Schatten.');hud()}
     X.st=[];return}
   if(X.n%WURZEL.snore===WURZEL.snore-1){const v=L.vil,pool=[];for(let r=PL.r-3;r<=PL.r+3;r++)for(let c=PL.c-4;c<=PL.c+4;c++)if(m.inb(c,r)&&hd(c,r,PL.c,PL.r)<=3&&m.pass(c,r)&&hd(c,r,v.c,v.r)>3&&!m.T(c,r).b)pool.push([c,r]);
     if(!pool.length)return;pool.sort(()=>Math.random()-.5);X.st=pool.slice(0,WURZEL.stones);if(Math.random()<.5&&hd(PL.c,PL.r,v.c,v.r)>3&&!X.st.some(([c,r])=>c===PL.c&&r===PL.r))X.st[0]=[PL.c,PL.r];X.on=1;X.warnT=TT;
-    tone(55,.9,'sawtooth',.05,40);tone(70,.7,'sine',.04,45,.3);P.fl=P.fl||{};if(!P.fl.snore){P.fl.snore=1;toast('Chrrr … Grollfels schnarcht! Die Erde bebt. Wo Schatten sind, fallen gleich Steine herunter.')}}}
+    tone(55,.9,'sawtooth',.05,40);tone(70,.7,'sine',.04,45,.3);P.fl=P.fl||{};if(!P.fl.snore){P.fl.snore=1;tipOnce('schnarch','Chrrr … Grollfels schnarcht! Die Erde bebt. Wo Schatten sind, fallen gleich Steine herunter.')}}}
 function wurzelFlat(g){if(!inSchnarch())return;const L=G.L,m=G.map,X=L.wz;if(!X)return;
   if(X.on)for(const[c,r]of X.st){const[x,y]=m.top(c,r),k=.75+.25*Math.sin(TT*6+c);g.fillStyle=`rgba(10,6,2,${.55*k})`;g.beginPath();g.ellipse(x,y,R*.75,R*.4,0,0,TAU);g.fill();
     g.strokeStyle=`rgba(255,220,150,${.5*k})`;g.lineWidth=2;g.setLineDash([4,4]);g.beginPath();g.ellipse(x,y,R*.85,R*.47,0,0,TAU);g.stroke();g.setLineDash([]);
@@ -6667,7 +6701,7 @@ function kristallGen(L){const m=L.world,W=m.w,H=m.h,S=m.seed,v=L.vil,T=(c,r)=>m.
 function kristallSetup(L){(L.ferries||[]).forEach((f,i)=>{for(const[k,p,o]of[['a',f.a,f.aL],['b',f.b,f.bL]]){L.qe.push({id:'fa'+i+k,typ:'qobj',look:'faehre15',line:i,end:k,n:'Floß',c:p[0],r:p[1]});L.foes=L.foes.filter(x=>x.q||hd(x.c,x.r,o[0],o[1])>1)}})}
 function kristallRide(e){const L=G.L,f=(L.ferries||[])[e.line];if(!f)return true;const fw=e.end==='a'?[f.aL,...f.w,f.bL]:[f.bL,...f.w.slice().reverse(),f.aL];let p=fw;const start=[PL.c,PL.r];if(hd(start[0],start[1],p[0][0],p[0][1])>0)p=[start,...p];const to=p[p.length-1];
   PL.ride={from:e.id,p,t0:TT,dur:Math.min(6,p.length*.4),boat:1};PL.c=to[0];PL.r=to[1];PL.path=[];PL.goal=null;PL.act=null;CAM.follow=true;for(const[c,r]of p)reveal(c,r,2);reveal(to[0],to[1],sightNow());updCtx();save();snd('click');
-  for(let i=0;i<4;i++)tone(300+(i%2)*60,.25,'sine',.02,0,i*.5);if(!G.P.fl||!G.P.fl.floss){G.P.fl=G.P.fl||{};G.P.fl.floss=1;toast('Plätscher, plätscher! Das Floß bringt dich über den See.')}return true}
+  for(let i=0;i<4;i++)tone(300+(i%2)*60,.25,'sine',.02,0,i*.5);if(!G.P.fl||!G.P.fl.floss){G.P.fl=G.P.fl||{};G.P.fl.floss=1;tipOnce('floss15','Plätscher, plätscher! Das Floß bringt dich über den See.')}return true}
 const Q15L={faehre15:1};
 function qTalk15(e){if(e.look==='faehre15')return kristallRide(e);return qTalk15b(e)}
 function drawQE15(g,e,x,y){if(e.look==='faehre15'){if(PL.ride&&PL.ride.from===e.id&&rideAt())return;g.save();g.translate(x,y+4);g.scale(1.5,1.5);drawFloss15(g,Math.sin(TT*2+e.line)*1.2);g.restore()}else drawQE15b(g,e,x,y)}
@@ -6677,14 +6711,14 @@ function drawFloss15(g,b){g.save();g.translate(0,b);g.fillStyle='rgba(0,0,0,.25)
 
 /* ---------- Leuchtkristalle, Tropfsteine ---------- */
 function kristallStep(){if(!inKristall())return;const L=G.L,m=G.map,P=G.P;L.lk=L.lk||{};
-  for(const[c,r]of[[PL.c,PL.r],...nbs(PL.c,PL.r)]){if(!m.inb(c,r))continue;const t=m.T(c,r),k=r*m.w+c;if(t.d==='leuchtkristall'&&!L.lk[k]){L.lk[k]=TT;reveal(c,r,KRIST.light);MM.dirty=true;for(let i=0;i<3;i++)tone(1320+i*330,.18,'sine',.03,0,i*.08);P.fl=P.fl||{};if(!P.fl.lkr){P.fl.lkr=1;toast('Der Kristall leuchtet! Jetzt siehst du die Höhle ringsum.')}}}}
+  for(const[c,r]of[[PL.c,PL.r],...nbs(PL.c,PL.r)]){if(!m.inb(c,r))continue;const t=m.T(c,r),k=r*m.w+c;if(t.d==='leuchtkristall'&&!L.lk[k]){L.lk[k]=TT;reveal(c,r,KRIST.light);MM.dirty=true;for(let i=0;i<3;i++)tone(1320+i*330,.18,'sine',.03,0,i*.08);P.fl=P.fl||{};if(!P.fl.lkr){P.fl.lkr=1;tipOnce('kristall','Der Kristall leuchtet! Jetzt siehst du die Höhle ringsum.')}}}}
 function kristallTick(){if(!inKristall())return;const L=G.L,m=G.map,P=G.P,X=L.kx||(L.kx={n:0,st:[]});X.n++;
   if(X.on){X.on=0;X.hit=TT;X.done=X.st;for(const[c,r]of X.st)splinters(c,r,8,'#a8a4c0');tone(1600,.06,'square',.03);tone(900,.12,'triangle',.03,0,.06);
-    if(X.st.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*KRIST.dmg),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');toast('Autsch, ein Tropfstein! Wo es tropft, geh lieber weg.');hud()}
+    if(X.st.some(([c,r])=>c===PL.c&&r===PL.r)&&P.tp>1){const dm=SET.god?0:Math.max(1,Math.min(Math.round(stats().tpMax*KRIST.dmg),P.tp-1));P.tp-=dm;snd('ouch');const[x,y]=m.top(PL.c,PL.r);floatTxt(x-10,y-34,'−'+dm,'#ff8a7a');tipOnce('tropf','Autsch, ein Tropfstein! Wo es tropft, geh lieber weg.');hud()}
     X.st=[];return}
   if(X.n%KRIST.drip===KRIST.drip-1){const v=L.vil,pool=[];for(let r=PL.r-3;r<=PL.r+3;r++)for(let c=PL.c-4;c<=PL.c+4;c++)if(m.inb(c,r)&&hd(c,r,PL.c,PL.r)<=3&&m.pass(c,r)&&m.T(c,r).k!=='water'&&hd(c,r,v.c,v.r)>3&&!m.T(c,r).b)pool.push([c,r]);
     if(!pool.length)return;pool.sort(()=>Math.random()-.5);X.st=pool.slice(0,KRIST.dripN);if(Math.random()<.5&&hd(PL.c,PL.r,v.c,v.r)>3&&!X.st.some(([c,r])=>c===PL.c&&r===PL.r))X.st[0]=[PL.c,PL.r];X.on=1;X.warnT=TT;tone(1200,.08,'sine',.03);tone(1000,.08,'sine',.03,0,.3);
-    P.fl=P.fl||{};if(!P.fl.tropf){P.fl.tropf=1;toast('Tropf, tropf! Wo die blauen Tropfen fallen, kommt gleich ein Tropfstein herunter.')}}}
+    P.fl=P.fl||{};if(!P.fl.tropf){P.fl.tropf=1;tipOnce('tropfW','Tropf, tropf! Wo die blauen Tropfen fallen, kommt gleich ein Tropfstein herunter.')}}}
 function kristallFlat(g){if(!inKristall())return;const L=G.L,m=G.map;
   for(const k in L.lk||{}){const i=+k,c=i%m.w,r=(i/m.w)|0;if(!m.fog[i])continue;const[x,y]=m.top(c,r),u=Math.min(1,(TT-L.lk[k])/.8),p=.85+.15*Math.sin(TT*2+c);const gl=g.createRadialGradient(x,y-6,2,x,y-6,R*3.2);gl.addColorStop(0,`rgba(200,170,255,${.45*u*p})`);gl.addColorStop(1,'rgba(200,170,255,0)');g.fillStyle=gl;g.beginPath();g.arc(x,y-6,R*3.2,0,TAU);g.fill()}
   const X=L.kx;if(!X)return;
@@ -6878,7 +6912,7 @@ function qTalk15b(e){const L=G.L,B=(x,t)=>`<button class="btn p" data-a="q15" da
     else if(EC.s===1)qSay(e,`<p>„Die Grotte ist offen! Schnell, geh hinein!“</p>${picRow15([[{look:'grotte15'}]])}`);
     else qSay(e,`<p>„Hallo, hallo, hallo …“ Widerhall kichert.</p>`);return true}
   if(EC&&e.look==='echo15'){if(EC.s!==1){qSay(e,`<p>Ein großer, runder Stein mit Wellen-Zeichen.</p>`);return true}
-    kfHallo(e);if(e.ok){toast('Hallo … hallo … hallo …');return true}
+    kfHallo(e);if(e.ok){kurz('Hallo … hallo … hallo …');return true}
     EC.f[e.id]=1;e.ok=1;qNew(EC);reveal(e.c,e.r,4);MM.dirty=true;save();const n=nPre15(EC,'ec');
     if(n>=3){EC.f.auf=1;const gr=qE(L,'grotte15');if(gr){gr.hide=false;reveal(gr.c,gr.r,3);MM.dirty=true}setTimeout(()=>{tone(90,.6,'sawtooth',.05,40);splinters(e.c,e.r,14,'#9ff0ff')},900);save();toast('Rumms! Irgendwo hat sich eine verborgene Grotte geöffnet!')}
     else toast('Hallo … hallo … hallo! ('+n+' von 3)');return true}
@@ -7162,7 +7196,7 @@ function qTalk16(e){const L=G.L;if(!L.q)return false;const B=(x,t)=>`<button cla
     if(GE.s!==1){qSay(e,`<p>Ein großer Haufen Steine. Dahinter ruft jemand ganz leise: „Hilfe!“</p>`);return true}
     const k=GE.f[e.id]=Math.min(3,(GE.f[e.id]||0)+1);e.t=TT;tone(150,.12,'square',.05,90);tone(110,.1,'square',.04,0,.08);splinters(e.c,e.r,12,'#9a8a78');
     if(k>=3){e.ok=1;e.n='Wurzelpfleger';qNew(GE);setTimeout(()=>{snd('coin');tone(660,.12,'sine',.04);tone(990,.16,'sine',.04,0,.12)},250);save();toast('Frei! ('+nFrei16(GE)+' von 3)')}
-    else{save();toast('Klopf, klopf!')}return true}
+    else{save();kurz('Klopf, klopf!')}return true}
   if(SA&&e.id==='glimma'){
     if(SA.s===0)qSay(e,`<p>„Mein kleines <b>Flämmchen</b> ist weggekrabbelt! Es liebt warme Steine und sitzt bestimmt irgendwo an der Glut.“</p><p>„Bringst du es mir zurück? Es krabbelt dir sicher hinterher.“</p>${picRow16([[{look:'flaemmchen16'}]])}`,B('saStart','Ich suche es!')+later);
     else if(SA.s===1&&!SA.f.kid)qSay(e,`<p>„Hast du mein Flämmchen schon gesehen?“</p>${picRow16([[{look:'flaemmchen16'},false]])}`);
@@ -8181,7 +8215,7 @@ function hausPos(){const hz=$('bHausL'),mi=$('mini');if(!hz||!mi)return;const r=
   for(const id of['rbB','fbB']){const e=$(id);if(e&&e.classList.contains('on')){const q=e.getBoundingClientRect();if(q.height)y=Math.max(y,q.bottom)}}
   const lb=$('bQuestL'),m=lb?lb.getBoundingClientRect().left:12;hz.style.left=Math.round(innerWidth-m-bw)+'px';/* gleicher Abstand zum Rand wie die Knöpfe links */hz.style.top=Math.round(y+12)+'px'}
 function hausBtnUpd(){try{hausPos()}catch(e){}const b=$('bHausL');if(!b||!G.P)return;const w=hausBlock();b.classList.toggle('blk',w==='gegner');b.classList.toggle('neu',!G.P.fl||!G.P.fl.haus)}
-function hausGo(){if(!G.P||HAUS.on||HAUS.door||HAS.on)return;audio();if(HOME.on){if(PL.seg||PL.ride){toast('Warte, bis du angekommen bist.');return}closePanel();haOpen('out',()=>homeLeave());return}const w=hausBlock();
+function hausGo(){if(!G.P||HAUS.on||HAUS.door||HAS.on)return;audio();if(HOME.on){if(PL.seg||PL.ride){kurz('Warte, bis du angekommen bist.');return}closePanel();haOpen('out',()=>homeLeave());return}const w=hausBlock();
   if(w==='gegner'){snd('miss');toast('Ein Gegner ist zu nah. Lauf erst ein Stück weg, dann kannst du nach Hause.');return}
   if(w){toast(w==='kampf'?'Im Kampf geht das nicht.':'Warte, bis du angekommen bist.');return}
   G.P.fl=G.P.fl||{};G.P.fl.haus=1;closePanel();HAUS.door={t:performance.now()/1000,dir:1};snd('door');tone(392,.15,'triangle',.05);tone(523,.15,'triangle',.05,0,.15);tone(659,.3,'triangle',.05,0,.3);
@@ -8408,6 +8442,29 @@ const FBF=[
   [15,'geroell16',{look:'maus',fur:'schoko',cl:'#5a9a3a'},'Wurzelhüterin Knolle','Alle Wurzelpfleger sind frei. Die Wurzeln des Frühlingsbaums danken dir.'],
   [15,'salam16',{look:'glimma16'},'Salamandermama Glimma','Flämmchen ist wieder bei mir. Er leuchtet heller, seit er dich kennt.']
 ];
+/* ---------- Freundebuch-Steckbrief der Endgegner (Sebastian 1.1., Entwurf „Klassisch“) ----------
+   Was die Endgegner wie in einem echten Freundebuch ausfüllen. Bilder (Emoji) davor, damit auch die Kleine etwas erkennt.
+   wo, farbe [Name, Farbe, Zusatz], essen/kann/mag/spiel/tier/beruf [Bild, Text], gross, kennen. Lustig, kurz, ohne schwere Wörter. */
+const FBS={
+  graf:{wo:'Auf der Hohen Wiese, in meinem Bau unter der großen Eiche',farbe:['Gold','#e8b923','wie meine Krone'],essen:['🌰','Eicheln, am liebsten geröstet'],kann:['💨','ganz schnell rennen'],mag:['🚫','Teilen … aber ich übe!'],spiel:['🙈','Verstecken'],tier:['🐛','Raupen, weil sie so kitzeln'],beruf:['🥖','Bäcker. Dann backe ich Eichelbrot für alle.'],gross:'So lang wie zwei Capys, mit Schwanz',kennen:'Vor meinem Bau, als du die Eicheln zurückgeholt hast.'},
+  kastellan:{wo:'Im Torhaus von Burg Schwarzfels',farbe:['Orange','#f0892a','wie meine Glutschuppen'],essen:['🌶️','Scharfe Chilischoten'],kann:['🔑','jedes Schloss öffnen'],mag:['🌧️','Regen, da wird mein Feuer nass'],spiel:['🔍','Schlüssel suchen'],tier:['🐌','Schnecken, die haben ihr Haus immer dabei'],beruf:['🔒','Schlüsseldienst, aber nur für nette Leute'],gross:'Doppelt so groß wie du',kennen:'Vor dem großen Tor, als du hineinwolltest.'},
+  glutschuppe:{wo:'In der Wachstube von Burg Schwarzfels',farbe:['Rot','#c8362a','wie meine Rüstung'],essen:['🍲','Heiße Suppe, ganz heiß!'],kann:['🛡️','stramm stehen, stundenlang'],mag:['💤','Nachtwache, da werde ich so müde'],spiel:['🎺','Trompete blasen'],tier:['🦎','Eidechsen, das sind meine Vettern'],beruf:['🧁','Kuchenbäcker für die ganze Burg'],gross:'Doppelt so groß wie du',kennen:'Im Burghof, als du die Wache befreit hast.'},
+  glutzahn:{wo:'In meiner Drachenhalle tief in der Burg',farbe:['Feuerrot','#d8321e','wie meine Flammen'],essen:['🔥','Glühende Kohlen mit Honig'],kann:['🔥','Feuer spucken, aber nur noch für Lagerfeuer'],mag:['🥶','Kalte Füße'],spiel:['🪙','Goldmünzen zählen'],tier:['🐉','Drachen natürlich!'],beruf:['🎆','Feuerwerker für große Feste'],gross:'So groß wie ein ganzes Haus',kennen:'In meiner Halle, als du ganz mutig zu mir gekommen bist.'},
+  hermelin:{wo:'In meinem Schloss aus Schnee im Frostwald',farbe:['Schneeweiß','#eef4fa','wie mein Fell'],essen:['🍦','Eis, zum Frühstück, Mittag und Abend'],kann:['⛸️','Schlittschuh fahren'],mag:['☀️','Schwitzen'],spiel:['⛄','Schneemann bauen'],tier:['🐧','Pinguine, die frieren nie'],beruf:['❄️','Schneeflocken-Malerin'],gross:'So lang wie zwei Capys',kennen:'In meinem Schneeschloss, als du den Winter verjagt hast.'},
+  elsterkoenigin:{wo:'Ganz oben im Elsternest auf dem großen Baum',farbe:['Silber','#b8c0cc','wie meine Löffel'],essen:['🍒','Kirschen, die glänzen so schön'],kann:['✨','Glitzerzeug finden, überall'],mag:['🧹','Aufräumen'],spiel:['💎','Schätze sammeln'],tier:['🐦','Elstern. Wir sind die Schönsten!'],beruf:['💍','Schmuckmacherin'],gross:'Mit Flügeln so breit wie zwei Capys',kennen:'Oben in meinem Nest, nachdem du die Leitern hinaufgeklettert bist.'},
+  eiskralle:{wo:'Im Adlerhorst auf der höchsten Felsnadel',farbe:['Himmelblau','#7ab8e8','wie der Himmel über den Wolken'],essen:['🐟','Fisch, eiskalt'],kann:['🦅','höher fliegen als die Wolken'],mag:['🌫️','Nebel, da sehe ich nichts'],spiel:['🎯','Fangen aus der Luft'],tier:['🐑','Schafe, die sehen aus wie Wolken'],beruf:['✉️','Briefträger für die Wolkenstege'],gross:'Mit Flügeln so breit wie drei Capys',kennen:'Ganz oben im Adlerhorst, nach dem langen Weg über die Stege.'},
+  raureif:{wo:'Oben im Glockenturm auf dem Glockenberg',farbe:['Eisblau','#9ad4f0','wie mein Eispanzer'],essen:['🍧','Schneeflocken mit Eiszapfen'],kann:['❄️','alles zu Eis machen'],mag:['🔔','Laute Glocken. Aber jetzt mag ich sie ein bisschen.'],spiel:['🧊','Eisrutschen'],tier:['🐻‍❄️','Eisbären, die sind so kuschelig'],beruf:['🍨','Eisverkäufer beim Frühlingsfest'],gross:'So groß wie ein ganzes Haus',kennen:'Im Glockenturm, als du die Glocke geläutet hast.'},
+  schnappzahn:{wo:'Im Hechtteich mitten im Regenmoor',farbe:['Rot und Orange','#f0602a','die haben so lecker geleuchtet'],essen:['🪱','Würmer mit Seerosenblättern'],kann:['🫧','ganz lange tauchen'],mag:['🎣','Angelhaken. Zum Glück habe ich jetzt keinen mehr.'],spiel:['💦','Wasserspritzen'],tier:['🐸','Frösche, die hüpfen so lustig'],beruf:['🏊','Schwimmlehrer'],gross:'So lang wie zwei Capys',kennen:'Am Hechtteich, als du Rot und Orange zurückgeholt hast.'},
+  wirbelwind:{wo:'Ganz oben in der großen Windmühle',farbe:['Grün','#5aa83a','wie die Hügel der Wetterhöhen'],essen:['🧁','Windbeutel'],kann:['🌀','hundertmal im Kreis drehen'],mag:['😴','Wenn gar kein Wind weht'],spiel:['🪁','Drachen steigen lassen'],tier:['🐦','Schwalben, die sind fast so schnell wie ich'],beruf:['🪁','Drachen-Flug-Lehrer'],gross:'Fast zwei Capys lang',kennen:'In der Windmühle, als sich alles gedreht hat.'},
+  krachschnabel:{wo:'Oben auf dem Rabenfelsen in der Donnerschlucht',farbe:['Blau und Lila','#6a5ac8','die habe ich lange gehütet'],essen:['🫐','Blaubeeren, viele Blaubeeren'],kann:['⚡','so laut krächzen wie der Donner'],mag:['🤫','Leise sein'],spiel:['🥁','Trommeln'],tier:['🦉','Eulen, die sind so klug'],beruf:['🎤','Sänger. Ich übe noch.'],gross:'Mit Flügeln so breit wie zwei Capys',kennen:'Oben auf dem Rabenfelsen, mitten im Gewitter.'},
+  zackenschweif:{wo:'Ganz oben im Blitzturm der Gewitterburg',farbe:['Gelb','#f2d02a','wie meine Blitze'],essen:['⚡','Gewitterwolken mit Funken'],kann:['⚡','Blitze machen'],mag:['⏰','Geweckt werden'],spiel:['🎇','Wunderkerzen schwenken'],tier:['🐝','Bienen, die summen wie ich'],beruf:['💡','Lichtmacher für das Fest'],gross:'So groß wie ein ganzes Haus',kennen:'Oben im Blitzturm, als der Regenbogen wiederkam.'},
+  grimmbart:{wo:'Im Dachsbau mitten im Riesenpilzwald',farbe:['Braun','#8a5a32','wie gute Walderde'],essen:['🍄','Pilzsuppe mit Moos'],kann:['⛏️','tiefe Höhlen graben'],mag:['🧦','Nasse Socken'],spiel:['🃏','Kartenspielen am Feuer'],tier:['🦔','Igel, die sind auch so stachelig wie ich am Morgen'],beruf:['🗺️','Wanderführer, ich kenne jeden Weg'],gross:'So groß wie zwei Capys',kennen:'In meinem Dachsbau, als der Frühlingsbaum zu keimen begann.'},
+  krabbelkrone:{wo:'Ganz unten im Thronsaal des Ameisenbaus',farbe:['Rot','#c83a2a','wie meine Ameisen'],essen:['🍯','Honigtau, süß und klebrig'],kann:['💪','das Zehnfache von mir tragen'],mag:['🐦','Ameisenbären. Brrr!'],spiel:['🧱','Bauklötze, ich baue ganze Burgen'],tier:['🐞','Marienkäfer, die sind so schön rund'],beruf:['🏗️','Baumeisterin'],gross:'So lang wie zwei Capys, mit Krone noch größer',kennen:'Im Thronsaal tief unter der Erde.'},
+  glitzerschlund:{wo:'In der Kristallgrotte',farbe:['Lila','#a85ad8','wie meine Kristalle'],essen:['💎','Kristalle, die knuspern so schön'],kann:['✨','im Dunkeln leuchten'],mag:['🌑','Stockdunkle Nächte ohne Glitzer'],spiel:['🙈','Verstecken in der Kristallwand'],tier:['🦇','Fledermäuse, die kennen sich im Dunkeln aus'],beruf:['🔦','Höhlenlampe für alle, die sich verlaufen'],gross:'So lang wie drei Capys',kennen:'In der Kristallgrotte, als du den Weg zu Grollfels gesucht hast.'},
+  grollfels:{wo:'Tief unten im Herz des Berges',farbe:['Moosgrün','#6a9a3a','wie weiches Moos'],essen:['🪨','Kieselsteinsuppe, schön knackig'],kann:['💤','hundert Jahre schlafen'],mag:['⏰','Wecker'],spiel:['🧱','Steine stapeln'],tier:['🐌','Schnecken, die haben es nie eilig'],beruf:['🌳','Gärtner für den Frühlingsbaum'],gross:'So groß wie ein ganzer Berg … na gut, wie ein Haus',kennen:'Ganz unten in der Herzhöhle, als du mich geweckt hast.'}
+};
+/* Reihenfolge der Fragen */
+const FBQ=[['farbe','Meine Lieblingsfarbe'],['essen','Mein Lieblingsessen'],['kann','Das kann ich gut'],['mag','Das mag ich gar nicht'],['spiel','Mein Lieblingsspiel'],['tier','Mein Lieblingstier'],['beruf','Wenn ich groß bin, werde ich']];
 /* ---------- Das Freundschaftsbuch (Sebastian 29./30.12.) ----------
    Liegt auf dem Lesepult im Trophäenzimmer. Ein Kapitel je Land: Endgegner, Wächter, Gegner und Freunde
    (Figuren aus den Nebenaufgaben). Jeder hat ein Foto eingeklebt und etwas für das Capy geschrieben (52g).
@@ -8438,16 +8495,25 @@ function fbRender(){const h=Math.min(15,hHomeIdx()),tabs=$('fbTabs'),pg=$('fbPag
   tabs.innerHTML=LEVELS.map((l,i)=>i>h?`<button class="fbTab fog" disabled aria-label="Noch nicht erreicht">☁</button>`:`<button class="fbTab${i===FBK.land?' on':''}${fbLandNew(i)?' neu':''}" data-l="${i}" aria-label="${esc(l.name)}"><canvas width="88" height="88" data-k="${l.boss.f}"></canvas></button>`).join('');
   for(const cv of tabs.querySelectorAll('canvas'))try{goalAva(cv,cv.dataset.k)}catch(e){}
   for(const b of tabs.querySelectorAll('.fbTab[data-l]'))b.onclick=()=>{snd('page');FBK.land=+b.dataset.l;FBK.sel=null;fbRender();pg.scrollTop=0};
-  const i=FBK.land,E=fbEntries(i),boss=E[0],minis=E.filter(e=>e.role==='mini'),foes=E.filter(e=>e.role==='foe'),fr=E.filter(e=>e.role==='friend'),sel=FBK.sel?E.find(e=>e.k===FBK.sel):null;
-  const ph=(e,sz)=>`<button class="fbPh ${sz}${e.n>=50?' gold':e.n>=10?' silber':''}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="${sz==='xl'?220:sz==='l'?160:120}" height="${sz==='xl'?220:sz==='l'?160:120}"></canvas>${e.n?'':'<i class="fbQ">?</i>'}<span class="fbTape"></span>${e.n&&e.role!=='friend'?`<span class="fbTal" aria-label="${e.n} mal besiegt">${fbTally(e.n)}</span>`:''}</button>`;
+  const i=FBK.land,E=fbEntries(i),boss=E[0],others=E.filter(e=>e.role==='mini'||e.role==='foe'),fr=E.filter(e=>e.role==='friend'),sel=FBK.sel?E.find(e=>e.k===FBK.sel):null;
+  const rk=e=>e.n>=50?' gold':e.n>=10?' silber':'';
+  const ph=(e,sz)=>`<button class="fbPh ${sz}${rk(e)}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="${sz==='xl'?240:160}" height="${sz==='xl'?240:160}"></canvas>${e.n?'':'<i class="fbQ">?</i>'}<span class="fbTape"></span>${sz==='xl'&&e.n?`<span class="fbTal" aria-label="${e.n} mal besiegt">${fbTally(e.n)}</span>`:''}${e.role==='friend'?`<span class="fbCap">${e.n?esc(fbName(e)):'?'}</span>`:''}</button>`;
+  const mi=e=>`<button class="fbMi${rk(e)}${e.n?'':' leer'}${sel===e?' on':''}" data-k="${e.k}" aria-label="${e.n?esc(fbName(e)):'Noch nicht getroffen'}"><canvas width="96" height="96"></canvas></button>`;
+  /* Steckbrief wie in einem Freundebuch (Sebastian 1.1., Entwurf „Klassisch“) */
+  const S=FBS[boss.k]||{},met=boss.n>0,ans=(k)=>{const a=S[k];if(!a)return'';return k==='farbe'?`${a[0]}, ${a[2]}`:a[1]};
+  const row=(icon,lab,txt)=>`<div class="fbRw" data-fbs="${esc(lab+': '+(met?txt:''))}"><span class="fbIc">${icon}</span><b>${lab}:</b> <span class="fbHw">${met?esc(txt):''}</span></div>`;
+  const rows=[row('✏️','Ich heiße',fbName(boss)),row('🏠','Ich wohne',S.wo||''),
+    ...FBQ.map(([k,l])=>row(k==='farbe'?`<i class="fbDot" style="background:${met&&S.farbe?S.farbe[1]:'transparent'}"></i>`:(met&&S[k]?S[k][0]:'·'),l,ans(k))),
+    row('📏','So groß bin ich',S.gross||''),row('🤝','So haben wir uns kennengelernt',S.kennen||'')].join('');
   pg.innerHTML=`<h2 class="fbH">${esc(LEVELS[i].name)}</h2>
-    <div class="fbBoss">${ph(boss,'xl')}<div class="fbLetter${boss.n?'':' leer'}" data-k="${boss.k}">${boss.n?`<p>${esc(fbText(boss))}</p><p class="fbSig">${esc(fbName(boss))}</p>`:'<p>Hier schreibt bald jemand hinein …</p>'}</div></div>
-    ${minis.length?`<div class="fbRow">${minis.map(e=>ph(e,'l')).join('')}</div>`:''}
-    ${foes.length?`<div class="fbRow">${foes.map(e=>ph(e,'m')).join('')}</div>`:''}
-    ${fr.length?`<h3 class="fbFr">${ico('pfote',22)} Freunde</h3><div class="fbRow">${fr.map(e=>ph(e,'l')).join('')}</div>`:''}
-    <div class="fbNote${sel?' on':''}" id="fbNote">${sel?(sel.n?`<p>${esc(fbText(sel))}</p><p class="fbSig">${esc(fbName(sel))}</p>`:`<p>${sel.role==='friend'?'Hier klebt bald ein Foto. Hilf dieser Figur bei ihrer Aufgabe.':'Hier klebt bald ein Foto. Diesen Gegner hast du noch nicht getroffen.'}</p>`):''}</div>`;
-  for(const b of pg.querySelectorAll('.fbPh')){const e=E.find(x=>x.k===b.dataset.k);fbPhoto(b.querySelector('canvas'),e);b.onclick=()=>{snd('click');FBK.sel=e.k;fbRender();const n=$('fbNote');if(n&&e.n){speak(fbText(e)+' '+fbName(e),n)}if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}
-  const lt=pg.querySelector('.fbLetter');if(lt&&boss.n)lt.onclick=()=>speak(fbText(boss)+' '+fbName(boss),lt);
+    <div class="fbSt"><div class="fbStL">${ph(boss,'xl')}<div class="fbSig">${met?esc(fbName(boss)):'???'}</div></div><div class="fbStR">${rows}</div></div>
+    <div class="fbMsg${met?'':' leer'}" data-fbs="${met?esc('Das wollte ich dir noch sagen: '+fbText(boss)+' '+fbName(boss)):''}"><div><b>Das wollte ich dir noch sagen:</b> <span class="fbHw">${met?esc(fbText(boss)):'Hier schreibt bald jemand hinein …'}</span></div><div class="fbPaw">${ico('pfote',30)}<small>mein Pfotenabdruck</small></div></div>
+    ${fr.length?`<h3 class="fbFr">${ico('pfote',22)} Freunde aus diesem Land</h3><div class="fbRow">${fr.map(e=>ph(e,'l')).join('')}</div>`:''}
+    ${others.length?`<h3 class="fbFr fbFo">Die hast du hier auch getroffen</h3><div class="fbMis">${others.map(mi).join('')}</div>`:''}
+    <div class="fbNote${sel?' on':''}" id="fbNote">${sel?(sel.n?`<p>${esc(fbText(sel))}</p><p class="fbSig">${esc(fbName(sel))}${sel.role!=='friend'?` <span class="fbTal">${fbTally(sel.n)}</span>`:''}</p>`:`<p>${sel.role==='friend'?'Hier klebt bald ein Foto. Hilf dieser Figur bei ihrer Aufgabe.':'Hier klebt bald ein Foto. Diesen Gegner hast du noch nicht getroffen.'}</p>`):''}</div>`;
+  for(const b of pg.querySelectorAll('.fbPh,.fbMi')){const e=E.find(x=>x.k===b.dataset.k);fbPhoto(b.querySelector('canvas'),e);
+    b.onclick=()=>{snd('click');if(e===boss){if(met)speak(fbName(boss)+'. '+fbText(boss),b);return}FBK.sel=e.k;fbRender();const n=$('fbNote');if(n&&e.n){speak(fbText(e)+' '+fbName(e),n)}if(n)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  if(met)for(const r of pg.querySelectorAll('.fbRw,.fbMsg'))r.onclick=()=>{if(r.dataset.fbs)speak(r.dataset.fbs,r)};
   /* gesehen */const P=fbP();let ch=0;for(const e of E)if(e.n&&!P.fbs[e.k]){P.fbs[e.k]=1;ch=1}if(ch)save()}
 function fbTally(n){if(n>=10)return`<b>${n}</b>`;let s='';for(let i=0;i<n;i++)s+='<i'+(i===5?' class="g"':'')+'></i>';return s}
 /* Fotos ganz zeigen (Sebastian 1.1.: Endgegner und Freunde waren am Rand abgeschnitten, weil goalAva nur den Kopf groß zeigt):
@@ -8480,7 +8546,7 @@ function hkSetup(L){L.hk=[];try{const ids=hkIds(L.idx);if(!ids.length||!L.vil||!
       const p=qSpot(L,rnd,(c,r)=>dv(c,r)>=7&&far(c,r)&&!m.T(c,r).d,RS)||qSpot(L,rnd,(c,r)=>dv(c,r)>=5&&far(c,r),RS);if(p)L.hk.push({id,c:p[0],r:p[1]})}}catch(e){L.hk=[]}}
 function hkStep(){const L=G.L;if(!L||G.sub||!L.hk||G.map!==L.world)return;const h=L.hk.find(x=>x.c===PL.c&&x.r===PL.r);if(!h||G.P.moebel&&G.P.moebel.includes(h.id))return;hP();G.P.moebel.push(h.id);
   const it=HZB.it[h.id],[x,y]=L.world.top(h.c,h.r);snd('win');tone(784,.12,'triangle',.05);tone(1046,.2,'triangle',.05,0,.12);floatTxt(x-20,y-40,'Für dein Zuhause!','#c8ffb0');
-  const H=hP();{const sl=hxFreeSlot(it.slot);if(sl)H.s[sl]=h.id}save();toast('Eine Truhe mit Haus-Zeichen! Darin: '+it.n+'. Es wartet in deinem Zuhause auf dich.')}
+  const H=hP();{const sl=hxFreeSlot(it.slot);if(sl)H.s[sl]=h.id}save();toast('Du hast etwas für dein Zuhause gefunden: '+it.n+'! Es wartet zu Hause auf dich.',hurl(h.id))}
 function hkDraw(D){const L=G.L;if(!L||G.sub||!L.hk||G.map!==L.world)return;const m=L.world,P=G.P;for(const h of L.hk){if(P.moebel&&P.moebel.includes(h.id))continue;if(!m.fog[h.r*m.w+h.c])continue;const[x,y]=m.top(h.c,h.r);
     D.push([y,()=>{const g=ctx,b=Math.sin(TT*3+h.c)*1.5;g.save();g.translate(x,y);const gl=g.createRadialGradient(0,-10,2,0,-10,26);gl.addColorStop(0,'rgba(200,255,170,.55)');gl.addColorStop(1,'rgba(200,255,170,0)');g.fillStyle=gl;circ(g,0,-10,26);g.fill();
       g.fillStyle='rgba(0,0,0,.25)';ell(g,0,2,14,4);g.fill();g.lineJoin='round';g.strokeStyle='#3b2412';g.lineWidth=1.6;g.fillStyle='#8a5a32';g.fillRect(-13,-14,26,14);g.strokeRect(-13,-14,26,14);
@@ -8517,7 +8583,7 @@ function reiseOpen(){let el=$('reise');if(!el){el=document.createElement('div');
   el.classList.add('on');RK.on=1;RK.t0=performance.now()/1000;RK.sel=null;{const t=$('toast');if(t)t.classList.remove('on')}snd('page');rkDraw(0)}
 function reiseClose(){RK.on=0;const el=$('reise');if(el)el.classList.remove('on')}
 function rkFound(i){const M=G.P.moebel||[];return hkIds(i).filter(id=>M.includes(id)).length}
-function rkDraw(keep){const sc=$('rkSc');if(!sc)return;const st=sc.scrollTop,{W,sz,ih,pos}=rkGeom(),h=Math.min(hHomeIdx(),15),path=(a,col)=>`<path d="${a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>`;
+function rkDraw(keep){const sc=$('rkSc');if(!sc)return;const st=sc.scrollTop,{W,sz,ih,pos}=rkGeom(),h=Math.min(hHomeIdx(),15),path=(a,col)=>a.length<2?'':`<path d="${a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>`;
   let md='';for(let i=0;i<16;i++){const[x,y]=pos[i],fog=i>h,cls=(i<h?'done':i===h?'cur':'fog')+(RK.sel===i?' sel':'');
     md+=`<div class="rkMd ${cls}" data-i="${i}" style="left:${x}px;top:${y}px"><div class="rkC" style="width:${sz}px;height:${sz}px"><img src="${rkIco(i)}" alt="">${fog?`<i class="rkCl" style="background-image:url('${rkCloudUrl()}')"></i>`:''}</div>${i===h?`<canvas class="rkCapy" width="120" height="132" style="width:${sz*.62}px"></canvas>`:''}<b class="rkNm">${esc(rkName(i))}</b>${fog?'':rkHs(i)}</div>`}
   sc.innerHTML=`<div class="rkIn" style="height:${ih+8}px"><div class="rkParch" style="height:${ih}px"></div><svg class="rkPath" width="${W}" height="${ih}">${path(pos.slice(0,h+1),'#c84a2e')}${path(pos.slice(h),'rgba(120,100,80,.35)')}</svg>${md}</div>`;
@@ -8590,7 +8656,7 @@ function homeEnter(){if(HOME.on||!G.P)return;hP();const L=G.L;
   if(G.sub){try{L.ms[G.sub.mk.id].fog=enc(G.sub.m.fog)}catch(e){}}
   HOME.ret={sub:G.sub,c:PL.c,r:PL.r};HOME.on=1;document.body.classList.add('zh');setTimeout(bookPos,0);G.sub=genHome();G.map=G.sub.m;placePlayer(HXSPAWN[0],HXSPAWN[1]);G.sub.left=true;
   setLoc('Dein Zuhause',hHomeIdx()>0?'Andenken, Freundschaftsbuch und Reisekarte':'Richte es ein, wie du magst');snd('door');tone(523,.2,'triangle',.04);tone(784,.3,'triangle',.04,0,.2);
-  if(!(G.P.fl&&G.P.fl.hx)){G.P.fl=G.P.fl||{};G.P.fl.hx=1;setTimeout(()=>{if(HOME.on)toast('Willkommen zu Hause! Tipp etwas an, dann läuft das Capy hin.')},700)}
+  if(!(G.P.fl&&G.P.fl.hx)){G.P.fl=G.P.fl||{};G.P.fl.hx=1;setTimeout(()=>{if(HOME.on)tipOnce('zuhause','Willkommen zu Hause! Tipp etwas an, dann läuft das Capy hin.')},700)}
   try{hud()}catch(e){}save()}
 function homeLeave(quiet){if(!HOME.on)return;HXU.e=null;const R=HOME.ret;HOME.on=0;document.body.classList.remove('zh');setTimeout(bookPos,0);HOME.ret=null;closePanel();
   if(!quiet&&typeof AUS!=='undefined'&&AUS.on){ausEnd();HAUS.door={t:performance.now()/1000,dir:-1};setTimeout(()=>{HAUS.door=null},1100);return}
@@ -8607,8 +8673,8 @@ function hobjUse(e){audio();const P=G.P;
   if(e.k==='slot'){const id=hItemFor(e.sl);
     /* Benutzen (Sebastian 30.12.): ins Bett legen, in den Sessel setzen; nochmal antippen = Möbel aussuchen */
     if(id&&(e.sl==='bett'||hxBS(e.sl)==='sessel')&&HXU.e!==e){HXU.e=e;HXU.t=TT;
-      if(e.sl==='bett'){const st=stats();e.zz=TT;snd('click');tone(392,.3,'sine',.04);tone(330,.4,'sine',.04,0,.3);if(P.tp<st.tpMax){P.tp=st.tpMax;snd('heal');toast('Ausgeschlafen! Du bist wieder ganz gesund.')}else toast('Ein kurzes Nickerchen … Tipp nochmal aufs Bett, dann kannst du ein anderes aussuchen.');save();hud()}
-      else{snd('click');tone(523,.12,'triangle',.04);toast('Gemütlich! Tipp nochmal auf den Sessel, dann kannst du einen anderen aussuchen.')}return}
+      if(e.sl==='bett'){const st=stats();e.zz=TT;snd('click');tone(392,.3,'sine',.04);tone(330,.4,'sine',.04,0,.3);if(P.tp<st.tpMax){P.tp=st.tpMax;snd('heal');toast('Ausgeschlafen! Du bist wieder ganz gesund.')}else tipOnce('nickerchen','Ein kurzes Nickerchen … Tipp nochmal aufs Bett, dann kannst du ein anderes aussuchen.');save();hud()}
+      else{snd('click');tone(523,.12,'triangle',.04);tipOnce('sessel','Gemütlich! Tipp nochmal auf den Sessel, dann kannst du einen anderen aussuchen.')}return}
     HXU.e=null;hxPick(e.sl);return}
   if(e.k==='buch'){snd('click');fbuchOpen();return}
   if(e.k==='karte'){snd('click');P.fl=P.fl||{};P.fl.reise=1;reiseOpen();return}
@@ -8976,7 +9042,7 @@ function titleCard(){migrateOld();const slots=slotsGet().sort((a,b)=>b.t-a.t);
   <details style="text-align:left;margin-top:12px"><summary style="font-weight:800;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px">${ico('frage',22)} So wird gespielt</summary><div class="howto"><div><b>1</b><span>Tippe auf ein Feld, und dein Capy läuft hin. Pro Zug kommt es so weit wie die hellen Felder, danach ziehen die Gegner.</span></div><div><b>!</b><span>Rot schraffiert heißt: Dort sieht dich ein Gegner. Die Punkte unter einem Gegner zeigen, wie gefährlich er ist.</span></div><div><b>2</b><span>Ziehe mit dem Finger, um dich umzusehen. Mit zwei Fingern zoomen.</span></div><div><b>3</b><span>Lauf auf Höhlen und Häuser und tippe „Hineingehen“.</span></div><div><b>4</b><span>Besiege die drei Wächter mit roter Fahne. Ihre Siegelsteine öffnen das Tor zum Endgegner.</span></div></div></details>${bkHtml()}</div>`,false,null,true);
   const rd=()=>{for(const cv2 of card.querySelectorAll('.sAva')){const g2=cv2.getContext('2d');g2.clearRect(0,0,cv2.width,cv2.height);drawMouse(g2,37,118,3.1,1,0,false,null,slots[+cv2.dataset.si])}};rd();CAPYCB.clear();CAPYCB.add(rd)}
 ACT.play=d=>{const s=loadSave(d.id);if(!s){toast('Dieser Spielstand ist leider kaputt.');return}ov.classList.remove('on');document.body.classList.remove('pan','ttl');SLOT=d.id;SAVEREV=revNow(d.id);STALE=false;s.P.fur=s.P.fur||'braun';s.P.cloak=s.P.cloak||'rot';G.P=s.P;OFFERS=[];G.L=makeLevel(s.idx,s.lv);reveal0();
-  if(s.at!=='world'){const mk=G.L.markers.find(m=>m.id===s.at)||treeMkId(s.at);if(mk){enterSub(mk,{c:s.c,r:s.r});return}}enterWorld(s.c,s.r);toast('Willkommen zurück, '+G.P.nm+'!')};
+  if(s.at!=='world'){const mk=G.L.markers.find(m=>m.id===s.at)||treeMkId(s.at);if(mk){enterSub(mk,{c:s.c,r:s.r});return}}enterWorld(s.c,s.r);kurz('Willkommen zurück, '+G.P.nm+'!')};
 /* Capy löschen (Sebastian 26.12.): durchgestrichenes Capy, grüner Behalten-Knopf, Löschen nur nach 3 Sekunden Festhalten. */
 const DELHOLD=3000,DELHEART='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20Z" fill="#fff" stroke="#7a1e12" stroke-width="1.6"/></svg>',DELTRASH='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
 ACT.delSlot=d=>{const x=slotsGet().find(y=>y.id===d.id);if(!x)return;
