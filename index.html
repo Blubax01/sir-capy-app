@@ -1210,11 +1210,11 @@ function drawTile(g,m,c,r){
    (willReadFrequently) und etwas kleiner (BAKE 1,25 statt 1,5). Umschalten in der Werkstatt (Schlüssel capy-gfx: auto, spar, voll). */
 const GFXM=(()=>{try{return localStorage.getItem('capy-gfx')||'auto'}catch(e){return'auto'}})();
 const GFXLOW=/Android/i.test(navigator.userAgent)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
-const SPAR=GFXM==='spar'||GFXM==='bild'||(GFXM==='auto'&&GFXLOW);
+const SPAR=GFXM==='spar'||GFXM==='bild';/* Sebastian 1.1.: „sparsam“ und „als Bild“ halfen nicht und machten das Spiel langsam, deshalb nur noch von Hand in der Werkstatt */
 /* Kartenstücke als Bild (Sebastian 1.1., zweiter Versuch: auch mit „sparsam“ war der Boden bunter Salat, die Möbel-Bilder daneben
    aber immer richtig). Jedes fertig gemalte Stück wird in ein Bild (PNG) umgewandelt und dann wie die Möbel als Bild gezeichnet.
    Bis das Bild fertig ist, gilt das Stück als fehlend (das andere Format oder die Grundfarbe springt ein). */
-const CHIMG=GFXM==='bild'||(GFXM==='auto'&&GFXLOW);
+const CHIMG=GFXM==='bild';
 function chToImg(ch){try{ch.cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ch.im=im;const c=ch.cv;ch.cv=im;try{c.width=c.height=1}catch(e){}};im.onerror=()=>{URL.revokeObjectURL(u);ch.im=ch.cv};im.src=u},'image/png')}catch(e){ch.im=ch.cv}}
 const CH2D=SPAR?{willReadFrequently:true}:undefined;
 const CH=512,BAKE=Math.min(SPAR?1.25:1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[],CHLOST=0;
@@ -3862,7 +3862,7 @@ function openWerk(){const segS=['S','M','L'].map(k=>`<button class="${SET.size==
   <div class="set"><label>Reichweite zeigen</label><button class="tg ${SET.reach?'on':''}" data-a="tg" data-k="reach" aria-label="Reichweite zeigen"></button><small>Hell gefüllt: so weit kommt das Capy in diesem Zug. Gepunktet: so weit sieht es.</small></div>
   <div class="set"><label>Gegner-Sicht zeigen</label><button class="tg ${SET.zone?'on':''}" data-a="tg" data-k="zone" aria-label="Gegner-Sicht zeigen"></button><small>Rot schraffiert: hier entdecken dich Gegner und kommen auf dich zu.</small></div>
   <div class="set"><label>Gegner-Absicht zeigen</label><button class="tg ${SET.intent?'on':''}" data-a="tg" data-k="intent" aria-label="Gegner-Absicht zeigen"></button><small>Im Kampf steht über dem Gegner, was er als Nächstes tut.</small></div>
-  <div class="set"><label>Grafik</label><div class="seg">${[['auto','Automatisch'],['bild','Als Bild'],['spar','Sparsam'],['voll','Voll']].map(([k,n])=>`<button class="${GFXM===k?'on':''}" data-a="setGfx" data-v="${k}">${n}</button>`).join('')}</div><small>Gegen bunte Streifen auf schwachen Tablets: „Als Bild“ wandelt jedes Kartenstück in ein Bild um, „Sparsam“ malt es nur im Hauptspeicher. Automatisch heißt auf Android „Als Bild“. Gerade: ${CHIMG?'als Bild':SPAR?'sparsam':'voll'}. Wirkt nach dem Neuladen.</small></div>
+  <div class="set"><label>Grafik</label><div class="seg">${[['auto','Automatisch'],['bild','Als Bild'],['spar','Sparsam'],['voll','Voll']].map(([k,n])=>`<button class="${GFXM===k?'on':''}" data-a="setGfx" data-v="${k}">${n}</button>`).join('')}</div><small>Gegen bunte Streifen auf schwachen Tablets: „Als Bild“ wandelt jedes Kartenstück in ein Bild um, „Sparsam“ malt es nur im Hauptspeicher. Automatisch ist wie Voll. Gerade: ${CHIMG?'als Bild':SPAR?'sparsam':'voll'}. Wirkt nach dem Neuladen.</small></div>
   <div class="set"><label>Kartengröße</label><div class="seg">${segS}</div><small>S 40×30, M 56×40, L 72×52 Felder</small></div>
   <div class="set"><label>Nebel</label><button class="tg ${SET.fog?'on':''}" data-a="tg" data-k="fog" aria-label="Nebel"></button></div>
   <div class="set"><label>Unverwundbar</label><button class="tg ${SET.god?'on':''}" data-a="tg" data-k="god" aria-label="Unverwundbar"></button></div>
@@ -9162,7 +9162,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='442A';
+const CAPYVER='0ACB';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
@@ -9170,15 +9170,15 @@ function cvFree(c){if(c&&(c.width>1||c.height>1)){c.width=1;c.height=1}}
 /* Kartenstücke wegwerfen: beim Wechsel auf eine andere Karte die der alten, beim Zurückkommen in die App (Android kann die Grafik im
    Hintergrund verlieren) und wenn der Browser meldet, dass eine Zeichenfläche verloren ging, alle. Sie werden neu gemalt. */
 let CHMAP=null;function chPurge(all){const keep=all?null:G.map;ALLCH=ALLCH.filter(([m,k])=>{if(m===keep)return true;if(m&&m.cache)m.cache.delete(k);return false});if(all)try{for(const m of[G.map])if(m&&m.cache)m.cache.clear()}catch(e){}}
-function chWatch(){if(DK.width>1&&frameNo-DKU>90)cvFree(DK);if(CHLOST){CHLOST=0;chPurge(true)}if(G.map!==CHMAP){CHMAP=G.map;chPurge(false)}}
+function chWatch(){if(DK.width>1&&frameNo-DKU>90)cvFree(DK);if(CHLOST){CHLOST=0;chPurge(true)}}/* Kartenwechsel wirft die Stücke nicht mehr weg (Sebastian 1.1.: Hinaus und Hinein wurden dadurch langsam) */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chPurge(true);try{arenaC={}}catch(e){}try{if(G.map&&!K&&!coverOn())prebake()}catch(e){}}});
 function coverOn(){return (typeof RK!=='undefined'&&RK.on)||(typeof FEST!=='undefined'&&FEST.on)||document.body.classList.contains('fbOn')}
 /* Speicher frei machen, solange Reisekarte, Freundschaftsbuch oder Fest alles abdecken (Sebastian 1.1.: auf dem Tablet fehlten Teile
    der Reisekarte, das Spiel stürzte ab; Verdacht: Grafikspeicher voll). Die vorgemalten Kartenstücke, die Kampfplätze und die große
    Zeichenfläche werden freigegeben und beim Schließen neu angelegt (Stücke malt die Karte nach, bis dahin springt die Notlösung ein). */
 let COVF=0;function coverFree(on){if(on===!!COVF)return;COVF=on?1:0;
-  if(on){for(const[m,k]of ALLCH)if(m&&m.cache)m.cache.delete(k);ALLCH=[];try{arenaC={}}catch(e){}cv.width=cv.height=1}
-  else{resize();try{if(G.map&&!K)prebake()}catch(e){}}}
+  if(on){cv.width=cv.height=1}/* Kartenstücke bleiben (Sebastian 1.1.: nach dem Freundebuch füllte sich der Boden sonst langsam) */
+  else{resize()}}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;TT+=dt;frameNo++;baked=0;
   try{if(G.map){if(!K&&!panelOpen()){updatePlayer(dt);hdTick(dt);if(!K)updateEP(dt);animFoes(dt)}if(CAM.follow){const[px,py]=plPos(),k=Math.min(1,dt*6);const ty=py-camOffY()/CAM.z;CAM.x+=(px-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}clampCam();chWatch();coverFree(!K&&coverOn());if(!K&&!coverOn())render();updateFX(dt);
     if(K)drawKampf(dt);if(MM.dirty&&now-MM.last>250){buildMini();MM.last=now}if(!K&&!coverOn())drawMiniTo($('mini'),false);if(frameNo%30===0)drawAva();if(!K&&!panelOpen())drawQArrow()}}catch(err){console.error(err)}
