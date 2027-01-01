@@ -8561,7 +8561,7 @@ function hxFreeSlot(base){for(const sl of[base,...Object.keys(HXEX).filter(k=>HX
 function hxSlotBuilt(sl){return hxBuilt(HXSR[sl]||'halle')}
 /* Ältere Häuser: wer schon die Stube eingerichtet oder ein Zimmer gebaut hat, hat das Wohnzimmer schon */
 function hxMig(){const H=hP();if(H.r.wohn)return;if(H.r.schlaf||H.r.kueche||['kamin','sessel','teppich','bildW'].some(sl=>H.s[sl]))H.r.wohn=1}
-const HXDEKO=[{k:'fenster',p:[0,7],room:'halle',dir:'r'},{k:'fenster',p:[24,7],room:'halle',dir:'l'},
+const HXDEKO=[{k:'fenster',p:[0,8],room:'halle',dir:'r'},{k:'fenster',p:[24,8],room:'halle',dir:'l'},
   {k:'topf',p:[10,9],room:'halle'},{k:'topf',p:[14,9],room:'halle'},
   {k:'fenster',p:[6,0],room:'wohn',dir:'d'},{k:'fenster',p:[13,0],room:'schlaf',dir:'d'},{k:'fenster',p:[22,0],room:'kueche',dir:'d'},{k:'topf',p:[23,5],room:'kueche'}];
 const HXDSAY={fenster:'Ein rundes Fenster. Die Sonne scheint herein.',pilzlampe:'Ein Leuchtpilz. Er macht es schön gemütlich.',topf:'Ein Blumentopf mit Farn.'};
