@@ -4697,7 +4697,7 @@ function spBossDrop(F){const k=Object.keys(SPELLS).find(x=>SPELLS[x].boss===F.ki
 const SNOWSVG='<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g stroke="#2f6fa8" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></svg>';
 function spChips(k){const c=(i,t)=>chip(i,t),x=(svg,t)=>`<span class="chip">${svg}<b>${t}</b></span>`;
   const m={feuer:[c('schaden','stark'),x(SNOWSVG,'schmilzt Eis')],sonne:[c('schaden','stark'),x(SNOWSVG,'schmilzt Eis')],
-    frost:[c('schaden','klein'),c('sanduhr','friert ein')],blitz:[c('schaden','oft'),c('schutz','geht durch')],stein:[c('schaden','mittel'),c('schutz','bricht Panzer')]};
+    frost:[c('schaden','klein'),c('sanduhr','friert ein')],blitz:[c('schaden','mehrfach'),c('schutz','geht durch')],stein:[c('schaden','mittel'),c('schutz','bricht Panzer')]};
   return`<span class="petCh">${(m[k]||[]).join('')}</span>`}
 function spRow(){const P=G.P;spInit();if(!P.spells.length)return'';const S=SPELLS[P.spell];
   return`<h3>Zauber</h3><div class="spRow">${P.spells.map(k=>`<button class="spPick${P.spell===k?' sel':''}" data-a="spSel" data-k="${k}" aria-label="${esc(SPELLS[k].n)}">${spIcon(k,40)}<small>${esc(SPELLS[k].n)}</small>${spChips(k)}</button>`).join('')}</div>${S&&S.d?`<p class="spInfo">${spIcon(P.spell,22)} <span><b>${esc(S.n)}:</b> ${esc(S.d)} Je mehr Zauberfunken du fängst, desto stärker wird er.</span></p>`:''}`}
@@ -9179,7 +9179,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='8B81';
+const CAPYVER='3AC1';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
