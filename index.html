@@ -873,10 +873,10 @@ body.app [data-a=fullscreen]{display:none}
 /* Freundschaftsbuch (30.12.) */
 #fbuch{position:fixed;inset:0;z-index:21;display:none;background:rgba(40,24,12,.72);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box}#fbuch.on{display:flex;align-items:center;justify-content:center}
 .fbBook{position:relative;display:flex;width:min(1060px,100%);height:min(760px,100%);background:#7a3a8a;border:3px solid #3a1a4a;border-radius:18px;padding:12px;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.5);gap:10px}
-.fbTabs{display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex:0 0 64px;padding-right:2px}
-.fbTab{flex:0 0 56px;width:58px;height:56px;border-radius:12px 4px 4px 12px;border:2px solid #3a1a4a;background:#e8d8f0;padding:2px;cursor:pointer;position:relative}
+.fbTabs{display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:hidden;flex:0 0 84px;padding:8px 14px 8px 4px;box-sizing:border-box}
+.fbTab{flex:0 0 58px;width:60px;height:58px;box-sizing:border-box;border-radius:12px 4px 4px 12px;border:2px solid #3a1a4a;background:#e8d8f0;padding:2px;cursor:pointer;position:relative}
 .fbTab canvas{width:48px;height:48px}.fbTab.on{background:#fffaf0;transform:translateX(6px);box-shadow:0 0 0 3px #f2c84a}.fbTab.fog{background:#b8a8c8;color:#fff;font-size:24px;opacity:.6;cursor:default}
-.fbTab.neu::after{content:'!';position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#f2c84a;border:1.5px solid #8a6410;font:900 13px/16px "Alegreya Sans",sans-serif;color:#5a3a1e}
+.fbTab.neu::after{content:'!';position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#f2c84a;border:1.5px solid #8a6410;font:900 13px/16px "Alegreya Sans",sans-serif;color:#5a3a1e}
 .fbPage{flex:1;overflow-y:auto;background:linear-gradient(90deg,#efe2c4,#fbf3de 6%,#fbf3de 94%,#efe2c4);border-radius:10px;padding:16px 22px 22px;box-sizing:border-box}
 .fbH{font-family:"Alegreya SC",serif;font-size:28px;margin:0 46px 10px 0;color:#4a2e16}
 .fbBoss{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
@@ -892,7 +892,7 @@ body.app [data-a=fullscreen]{display:none}
 .fbFr{display:flex;align-items:center;gap:6px;font-family:"Alegreya SC",serif;margin:6px 0 0;color:#3f6e1e}
 .fbNote{position:sticky;bottom:0;display:none;background:#fffaf0;border:2px solid #7a3a8a;border-radius:12px;padding:8px 14px;font-size:18px;line-height:1.35;box-shadow:0 -4px 12px rgba(0,0,0,.15)}.fbNote.on{display:block}.fbNote p{margin:.25em 0}
 #fbuch .festX{position:absolute}
-@media (max-width:640px){.fbBook{padding:8px;gap:6px}.fbTabs{flex-basis:50px}.fbTab{width:46px;height:46px;flex-basis:46px}.fbTab canvas{width:38px;height:38px}.fbPage{padding:12px}.fbH{font-size:22px}.fbPh canvas{width:76px;height:76px}.fbPh.l canvas{width:92px;height:92px}.fbPh.xl canvas{width:130px;height:130px}.fbRow{gap:12px}.fbLetter{font-size:16px}}
+@media (max-width:640px){.fbBook{padding:8px;gap:6px}.fbTabs{flex-basis:68px;padding:8px 12px 8px 3px}.fbTab{width:48px;height:48px;flex-basis:48px}.fbTab canvas{width:38px;height:38px}.fbPage{padding:12px}.fbH{font-size:22px}.fbPh canvas{width:76px;height:76px}.fbPh.l canvas{width:92px;height:92px}.fbPh.xl canvas{width:130px;height:130px}.fbRow{gap:12px}.fbLetter{font-size:16px}}
 /* Reisekarte (30.12.) */
 #reise{position:fixed;inset:0;z-index:20;display:none;background:#7a5a3e;touch-action:none;user-select:none;-webkit-user-select:none}#reise.on{display:block}
 /* Reisekarte (Entwurf 4, 31.12.) */
@@ -8447,9 +8447,19 @@ function fbRender(){const h=Math.min(15,hHomeIdx()),tabs=$('fbTabs'),pg=$('fbPag
   const lt=pg.querySelector('.fbLetter');if(lt&&boss.n)lt.onclick=()=>speak(fbText(boss)+' '+fbName(boss),lt);
   /* gesehen */const P=fbP();let ch=0;for(const e of E)if(e.n&&!P.fbs[e.k]){P.fbs[e.k]=1;ch=1}if(ch)save()}
 function fbTally(n){if(n>=10)return`<b>${n}</b>`;let s='';for(let i=0;i<n;i++)s+='<i'+(i===5?' class="g"':'')+'></i>';return s}
+/* Fotos ganz zeigen (Sebastian 1.1.: Endgegner und Freunde waren am Rand abgeschnitten, weil goalAva nur den Kopf groß zeigt):
+   Figur groß auf eine Hilfsfläche malen, den wirklich bemalten Bereich suchen und ihn mit Rand ins Foto einpassen. Ergebnis wird gemerkt. */
+const FBIMG={};
+function fbFit(key,draw){if(FBIMG[key])return FBIMG[key];const S=360,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');try{draw(g,S)}catch(er){}
+  let x0=S,y0=S,x1=-1,y1=-1;try{const d=g.getImageData(0,0,S,S).data;for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2)if(d[(y*S+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}catch(er){}
+  if(x1<0){x0=0;y0=0;x1=S;y1=S}return FBIMG[key]={c,b:[x0,y0,x1+2,y1+2]}}
+/* Capy-Bilder laden erst nach und nach: dann Fotos der Freunde neu malen (sonst bleibt ein grauer Umriss gemerkt) */
+function fbCapyCb(){for(const k in FBIMG)if(k.startsWith('q:'))delete FBIMG[k];const el=$('fbuch');if(el&&el.classList.contains('on'))for(const b of document.querySelectorAll('#fbPage .fbPh[data-k^="q:"]')){const e=fbEntries(FBK.land).find(x=>x.k===b.dataset.k);if(e)fbPhoto(b.querySelector('canvas'),e)}}
+function fbFigure(e){if(e.role==='friend')CAPYCB.add(fbCapyCb);return fbFit(e.k,(g,S)=>{if(e.role==='friend'){g.translate(S/2,S*.78);g.scale(3.2,3.2);const f=e.f[2],ent=Object.assign({typ:'npc',n:e.f[3],c:0,r:0},f);if(f.look==='maus')drawMouse(g,0,0,1.25,1,0,false,f.cl,{npc:1,fur:f.fur||'braun',cloak:f.cl});else drawQE(g,ent,0,0,true)}
+  else{const F=Object.assign({},FOES[e.k],{kind:e.k});drawFoe(g,F,S/2,S*.78,5.5/(F.size||1),-1,0)}})}
 function fbPhoto(cv,e){const g=cv.getContext('2d'),W=cv.width;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.fillStyle=e.role==='friend'?'#e4f2d4':'#f4e6c8';g.fillRect(0,0,W,W);
-  if(e.role==='friend'){g.save();if(!e.n)g.filter='grayscale(1) brightness(.35) opacity(.55)';g.translate(W/2,W*.78);const s=W/100;g.scale(s*2.2,s*2.2);try{const f=e.f[2],ent=Object.assign({typ:'npc',n:e.f[3],c:0,r:0},f);if(f.look==='maus')drawMouse(g,0,0,1.25,1,0,false,f.cl,{npc:1,fur:f.fur||'braun',cloak:f.cl});else drawQE(g,ent,0,0,true)}catch(er){}g.restore();return}
-  const c2=document.createElement('canvas');c2.width=c2.height=W;try{goalAva(c2,e.k)}catch(er){}g.save();if(!e.n)g.filter='grayscale(1) brightness(.3) opacity(.5)';g.drawImage(c2,0,0);g.restore()}
+  const I=fbFigure(e),[x0,y0,x1,y1]=I.b,bw=x1-x0,bh=y1-y0,pad=W*.08,k=Math.min((W-2*pad)/bw,(W-2*pad)/bh),dw=bw*k,dh=bh*k;
+  g.save();if(!e.n)g.filter=e.role==='friend'?'grayscale(1) brightness(.35) opacity(.55)':'grayscale(1) brightness(.3) opacity(.5)';g.drawImage(I.c,x0,y0,bw,bh,(W-dw)/2,W-pad-dh,dw,dh);g.restore()}
 /* ---------- Fundtruhen, Reisekarte und Ausflüge (Sebastian 30.12.) ----------
    Fundtruhen: In jedem Land liegen 3 Truhen mit Haus-Zeichen (L.hk, bei jedem Laden gleich). Darüberlaufen = ein Möbelstück,
    das es nur dort gibt (HZB.it mit fund:1). Gefunden heißt: es steht in P.moebel.
