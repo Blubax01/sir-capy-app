@@ -965,6 +965,7 @@ body.zh #goal,body.zh #bQuestL,body.zh #dQuestL,body.zh #bWaitL,body.zh #bKrautL
 .infoD{text-align:center}.infoD p{font-size:19px;line-height:1.4;margin:.2em 0 .6em}
 .infoPic{display:block;height:110px;max-width:70%;margin:0 auto 6px;object-fit:contain}
 .infoD .row{justify-content:flex-end}.infoOk{min-width:130px}
+.capyVer{margin-top:10px;text-align:right;font:700 12px "Alegreya Sans",sans-serif;color:#9a7e5a;opacity:.85;user-select:text;-webkit-user-select:text}
 </style>
 <div class="ov la" id="ovK">
   <canvas id="kcv"></canvas>
@@ -1201,13 +1202,13 @@ function drawTile(g,m,c,r){
   g.strokeStyle=shade(P.top,-.6);g.globalAlpha=.75;g.lineWidth=1.3;g.lineJoin='round';g.beginPath();hexPath(g,x,y,ri);g.stroke();if(d>0){g.beginPath();g.moveTo(x+ri*CO[0][0],y+ri*CO[0][1]+d);g.lineTo(x+ri*CO[1][0],y+ri*CO[1][1]+d);g.lineTo(x+ri*CO[2][0],y+ri*CO[2][1]+d);g.stroke()}g.globalAlpha=1;
   if(P.obj)OBJ[P.obj](g,x,y,n,P);else if(T.d&&DECO[T.d])DECO[T.d](g,x+(n()-.5)*10,y+4+(n()-.5)*6,n);
 }
-const CH=512,BAKE=Math.min(1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[];
+const CH=512,BAKE=Math.min(1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[],CHLOST=0;
 /* Weit herausgezoomt (Sebastian 26.12.: dunkle Rechtecke auf dem Tablet): Es waren mehr Kartenstücke sichtbar, als im Speicher Platz hatten.
    Jedes Bild wurden Stücke weggeworfen und neu gemalt, dazwischen blieben Löcher. Jetzt: ab Zoom FARZ große Stücke (CHF) in kleinerer Auflösung,
    der Speicher wächst mit der Zahl sichtbarer Stücke, und was gerade zu sehen ist, wird nie weggeworfen. */
 const CHF=1024,FARZ=.62,LOD0={S:CH,sc:BAKE,p:''},LODF={S:CHF,sc:BAKE*.62,p:'F'};
 function chLod(z){return z<FARZ?LODF:LOD0}
-function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d');g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
+function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');try{cv.addEventListener('contextlost',()=>{CHLOST=1})}catch(e){}cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d');g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
   const r0=Math.max(0,Math.floor((Y0-PAD-R*2-5*EH)/VS)-1),r1=Math.min(m.h-1,Math.ceil((Y0+S-PAD+R*3.2)/VS)+1),c0=Math.max(0,Math.floor((X0-PAD-HW*1.5)/HW)-1),c1=Math.min(m.w-1,Math.ceil((X0+S-PAD)/HW)+1);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)drawTile(g,m,c,r);return cv}
 function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return ch.cv}if(!force&&baked>=2)return null;baked+=L.p?2:1;ch={cv:bake(m,cx,cy,L.S,L.sc),u:frameNo};m.cache.set(k,ch);ALLCH.push([m,k]);
@@ -3783,7 +3784,7 @@ function victoryDlg(){if(!K||K.end==='win')return;kPopFade();const F=K.F,L=G.L,P
 function defeat(){if(finStart('lose')){snd('bad');setTimeout(defeatDlg,1700)}}
 function defeatDlg(){if(!K)return;kPopFade();K.end='lose';const P=G.P,lost=Math.floor(P.kerne/4);$('kEndC').innerHTML=`<h2 class="endT">Ohnmächtig&nbsp;…</h2><p>${esc(nm(K.F))} war zu stark. Freundliche Capys tragen dich zurück ins Dorf.</p><div class="rwds">${rwT(FLYI.k,'−'+lost,'neg')}</div><p>Deine Ausrüstung behältst du.</p>${K.F.boss?`<p><b>Gut zu wissen:</b> ${esc(nm(K.F))} behält seine Wunden${(K.F.weak||0)<30?' und ist beim nächsten Mal etwas schwächer':''}. Jeder Versuch hilft!</p>`:''}<div class="endBtn"><button class="btn p ib" id="kWeiter">${ico('bett',26)} Im Dorf aufwachen</button></div>`;
   $('kEnd').classList.add('on');$('kWeiter').onclick=()=>{P.kerne-=lost;P.tp=stats().tpMax;endFight();const v=G.L.vil;if(G.sub){G.L.ms[G.sub.mk.id].fog=enc(G.sub.m.fog)}enterWorld(v.c,v.r);PL.imm=1;save()};updK()}
-function endFight(){if(!K)return;fsEnd();const e=K.e;if(K.end!=='win'&&K.F.boss){const m=bossMem(e,true);if(m){m.hurt=Math.max(0,(K.max-K.hp)/K.max-.1);if(K.end==='lose')m.loss=(m.loss||0)+1}save()}if(K.end==='flee'){PL.imm=1;e.stun=2}$('kBell').classList.remove('on');$('kRod').classList.remove('on','set');ovK.classList.remove('on');ovK.querySelectorAll('.parryNow').forEach(b=>b.classList.remove('parryNow'));ovK.querySelectorAll('.tRing').forEach(r=>r.remove());ovK.querySelectorAll('.mudB,.loreB,.gwB').forEach(r=>r.remove());document.body.classList.remove('fight');K=null;hud();updCtx();const v=document.createElement('div');v.className='kVeil';document.body.appendChild(v);setTimeout(()=>v.remove(),500)}
+function endFight(){if(!K)return;fsEnd();cvFree(kcv);const e=K.e;if(K.end!=='win'&&K.F.boss){const m=bossMem(e,true);if(m){m.hurt=Math.max(0,(K.max-K.hp)/K.max-.1);if(K.end==='lose')m.loss=(m.loss||0)+1}save()}if(K.end==='flee'){PL.imm=1;e.stun=2}$('kBell').classList.remove('on');$('kRod').classList.remove('on','set');ovK.classList.remove('on');ovK.querySelectorAll('.parryNow').forEach(b=>b.classList.remove('parryNow'));ovK.querySelectorAll('.tRing').forEach(r=>r.remove());ovK.querySelectorAll('.mudB,.loreB,.gwB').forEach(r=>r.remove());document.body.classList.remove('fight');K=null;hud();updCtx();const v=document.createElement('div');v.className='kVeil';document.body.appendChild(v);setTimeout(()=>v.remove(),500)}
 let arenaC={};
 function drawSparks(g,x0,y0,x1,y1,p,s,seed,N,Z){N=N||14;Z=Z||1;g.save();for(let i=0;i<N;i++){const d=i*(.49/N),u=(p-d)/.6;if(u<0||u>1.1)continue;const j=Math.sin(seed+i*12.9898)*.5,k=Math.sin(seed*1.7+i*78.233)*.5,uu=Math.min(1,u),x=x0+(x1-x0)*uu+j*14*s*uu,y=y0+(y1-y0)*uu-Math.sin(uu*Math.PI)*(10+k*14)*s,al=u>1?Math.max(0,1-(u-1)*10):1,r=(2.2+(i%3))*s*Z*(1-uu*.35);
     const gr=g.createRadialGradient(x,y,0,x,y,r*3);gr.addColorStop(0,`rgba(255,236,150,${al})`);gr.addColorStop(.3,`rgba(255,150,30,${al*.9})`);gr.addColorStop(.65,`rgba(220,60,10,${al*.55})`);gr.addColorStop(1,'rgba(200,40,0,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r*3,0,TAU);g.fill();
@@ -7301,7 +7302,7 @@ function festOpen(){if(FEST.on)return;closePanel();let el=$('fest');if(!el){el=d
   festCap('Das große Frühlingsfest! Alle sind gekommen. Tipp die Drachen an!');$('festNext').classList.remove('on');
   festBell();tone(523,.25,'triangle',.05,0,.5);tone(659,.25,'triangle',.05,0,.75);tone(784,.25,'triangle',.05,0,1);tone(1046,.5,'triangle',.05,0,1.25);
   requestAnimationFrame(festLoop)}
-function festClose(){FEST.on=0;const el=$('fest');if(el)el.classList.remove('on');document.body.classList.remove('fest');try{hud()}catch(e){}}
+function festClose(){FEST.on=0;cvFree($('festCv'));const el=$('fest');if(el)el.classList.remove('on');document.body.classList.remove('fest');try{hud()}catch(e){}}
 function festCap(t){FEST.cap=t;const c=$('festCap');if(c){c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 function festLay(){const W=innerWidth,H=innerHeight,L=W>=H*1.05?FLAND:FPORT,k=Math.min(W/L.LW,H/L.LH);return{W,H,L,k,ox:(W-L.LW*k)/2,oy:(H-L.LH*k)/2}}
 function festBell(){FEST.bellT=performance.now()/1000;tone(784,1.4,'sine',.07);tone(1568,1,'sine',.03,0,.02);tone(1175,1.2,'sine',.04,0,.05);FEST.rings.push({w:'bell',t:FEST.bellT})}
@@ -7779,7 +7780,7 @@ function vorOpen(o){o=o||{};if(VOR.on)return;let el=$('vor');
   Object.assign(VOR,{on:1,P:o.pages||VORP,end:o.onEnd||null,mode:o.open?'page':'cover',i:0,mT:0,pT:now+.3,said:0,nextT:0,t0:now,shake:0,shk:0,frz:0,cvs:VOR.cvs||[]});if(o.open)setTimeout(()=>{if(VOR.on&&VOR.mode==='page'&&VOR.i===0)vorMotif(VOR.P[0].m)},350);
   el.style.transitionDuration='';el.classList.add('on');document.body.classList.add('vorOn');void el.offsetWidth;el.classList.add('vis');requestAnimationFrame(vorLoop)}
 function vorOut(d){if(!VOR.on||VOR.mode==='out')return;VOR.mode='out';try{ttsStop()}catch(e){}const el=$('vor');el.style.transitionDuration=d+'s';el.classList.remove('vis');setTimeout(vorClose,d*1000+30)}
-function vorClose(){VOR.on=0;const el=$('vor');if(el){el.classList.remove('on','vis');el.style.transitionDuration=''}document.body.classList.remove('vorOn');const f=VOR.end;VOR.end=null;if(f)try{f()}catch(e){console.error(e)}}
+function vorClose(){VOR.on=0;cvFree($('vorCv'));const el=$('vor');if(el){el.classList.remove('on','vis');el.style.transitionDuration=''}document.body.classList.remove('vorOn');const f=VOR.end;VOR.end=null;if(f)try{f()}catch(e){console.error(e)}}
 function vorTap(ev){if(!VOR.on)return;const now=performance.now()/1000;audio();
   if(VOR.mode==='cover'){VOR.mode='open';VOR.mT=now;vorRustle();[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'sine',.035,0,.1+i*.12));return}
   if(VOR.mode!=='page')return;
@@ -9047,7 +9048,7 @@ function haLoop(){if(!HAS.on)return;requestAnimationFrame(haLoop);const now=perf
   if(HAS.ca>0&&HAS.cs>0){g.save();g.globalAlpha=HAS.ca;g.translate(HAS.x,HAFL+4);g.scale(HAS.cs,HAS.cs);drawCapy(g,0,0,3.4,HAS.face,now,!!HAS.walk);g.restore()}
   haSparkles(g,now);g.restore();
   if(HAS.fade>0){g.fillStyle='rgba(20,12,6,'+HAS.fade+')';g.fillRect(0,0,W,H)}}
-function haClose(){HAS.on=0;const el=$('hausAus');if(el)el.classList.remove('on');document.body.classList.remove('hausAus')}
+function haClose(){HAS.on=0;cvFree($('haCv'));const el=$('hausAus');if(el)el.classList.remove('on');document.body.classList.remove('hausAus')}
 /* Auf der Karte: Portal neben dem Capy, das Capy springt hinein (dir 1) oder kommt heraus (dir -1); aus hausMapDraw */
 function haMapPortal(D,d,px,py){const t=performance.now()/1000-d.t,x=px+30,y=py-14,open=d.dir>0?Math.min(1,t/.35):Math.max(0,1-Math.max(0,t-.55)/.35);
   HAUS.plS=d.dir>0?(t<.4?1:Math.max(0,1-(t-.4)/.4)):Math.min(1,t/.45);HAUS.plX=d.dir>0?Math.max(0,(t-.4)/.4)*30:(1-Math.min(1,t/.45))*30;
@@ -9087,7 +9088,7 @@ const NAMES_M=['Holunder','Haselnuss','Kiesel','Distel','Fingerhut','Wacholder',
 function titleCard(){migrateOld();const slots=slotsGet().sort((a,b)=>b.t-a.t);
   panel(`<div class="title"><div class="logo"><h2>Capyland</h2><div class="ribbon">Ein Ritter-Abenteuer</div></div>
   ${slots.length?`<h3 style="text-align:left">Deine Capys${CLOUD.db?' <small style="font-weight:600;color:#6a8a4a">☁ gesichert</small>':''}</h3>${slots.map(x=>`<div class="item"><canvas class="sAva" width="92" height="92" data-si="${slots.indexOf(x)}"></canvas><div class="tx" style="text-align:left"><b>${esc(x.nm)}</b><small>Stufe ${x.lv||1} · ${esc(LEVELS[(x.idx||0)%LEVELS.length].name)}${x.idx?' (Level '+(x.idx+1)+')':''}</small></div><div class="row" style="margin:0;flex-direction:column;gap:6px"><button class="btn s p" data-a="play" data-id="${esc(x.id)}">Spielen</button><button class="btn s" data-a="delSlot" data-id="${esc(x.id)}">Löschen</button></div></div>`).join('')}`:`<p class="sub">Ein kleiner Spiel-Prototyp: große Hexkarte, Höhlen und Häuser, Rätsel, Kämpfe, Wächter und ein Endgegner.</p>`}
-  <div class="row" style="justify-content:center"><button class="btn ${slots.length?'':'p'}" data-a="newMouse">Neues Capy</button><button class="btn ib" data-a="fullscreen" aria-label="Vollbild">${ico('vollbild',26)}</button><button class="btn ib" data-a="vorspann" aria-label="Geschichte ansehen">${VORBOOK}</button></div>
+  <div class="row" style="justify-content:center"><button class="btn ${slots.length?'':'p'}" data-a="newMouse">Neues Capy</button><button class="btn ib" data-a="fullscreen" aria-label="Vollbild">${ico('vollbild',26)}</button><button class="btn ib" data-a="vorspann" aria-label="Geschichte ansehen">${VORBOOK}</button></div><div class="capyVer">Version ${CAPYVER}</div>
   <details style="text-align:left;margin-top:12px"><summary style="font-weight:800;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px">${ico('frage',22)} So wird gespielt</summary><div class="howto"><div><b>1</b><span>Tippe auf ein Feld, und dein Capy läuft hin. Pro Zug kommt es so weit wie die hellen Felder, danach ziehen die Gegner.</span></div><div><b>!</b><span>Rot schraffiert heißt: Dort sieht dich ein Gegner. Die Punkte unter einem Gegner zeigen, wie gefährlich er ist.</span></div><div><b>2</b><span>Ziehe mit dem Finger, um dich umzusehen. Mit zwei Fingern zoomen.</span></div><div><b>3</b><span>Lauf auf Höhlen und Häuser und tippe „Hineingehen“.</span></div><div><b>4</b><span>Besiege die drei Wächter mit roter Fahne. Ihre Siegelsteine öffnen das Tor zum Endgegner.</span></div></div></details>${bkHtml()}</div>`,false,null,true);
   const rd=()=>{for(const cv2 of card.querySelectorAll('.sAva')){const g2=cv2.getContext('2d');g2.clearRect(0,0,cv2.width,cv2.height);drawMouse(g2,37,118,3.1,1,0,false,null,slots[+cv2.dataset.si])}};rd();CAPYCB.clear();CAPYCB.add(rd)}
 ACT.play=d=>{const s=loadSave(d.id);if(!s){toast('Dieser Spielstand ist leider kaputt.');return}ov.classList.remove('on');document.body.classList.remove('pan','ttl');SLOT=d.id;SAVEREV=revNow(d.id);STALE=false;s.P.fur=s.P.fur||'braun';s.P.cloak=s.P.cloak||'rot';G.P=s.P;OFFERS=[];G.L=makeLevel(s.idx,s.lv);reveal0();
@@ -9135,6 +9136,16 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
+const CAPYVER='CC5A';
+/* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
+   bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
+   behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
+function cvFree(c){if(c&&(c.width>1||c.height>1)){c.width=1;c.height=1}}
+/* Kartenstücke wegwerfen: beim Wechsel auf eine andere Karte die der alten, beim Zurückkommen in die App (Android kann die Grafik im
+   Hintergrund verlieren) und wenn der Browser meldet, dass eine Zeichenfläche verloren ging, alle. Sie werden neu gemalt. */
+let CHMAP=null;function chPurge(all){const keep=all?null:G.map;ALLCH=ALLCH.filter(([m,k])=>{if(m===keep)return true;if(m&&m.cache)m.cache.delete(k);return false});if(all)try{for(const m of[G.map])if(m&&m.cache)m.cache.clear()}catch(e){}}
+function chWatch(){if(CHLOST){CHLOST=0;chPurge(true)}if(G.map!==CHMAP){CHMAP=G.map;chPurge(false)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chPurge(true);try{arenaC={}}catch(e){}try{if(G.map&&!K&&!coverOn())prebake()}catch(e){}}});
 function coverOn(){return (typeof RK!=='undefined'&&RK.on)||(typeof FEST!=='undefined'&&FEST.on)||document.body.classList.contains('fbOn')}
 /* Speicher frei machen, solange Reisekarte, Freundschaftsbuch oder Fest alles abdecken (Sebastian 1.1.: auf dem Tablet fehlten Teile
    der Reisekarte, das Spiel stürzte ab; Verdacht: Grafikspeicher voll). Die vorgemalten Kartenstücke, die Kampfplätze und die große
@@ -9143,7 +9154,7 @@ let COVF=0;function coverFree(on){if(on===!!COVF)return;COVF=on?1:0;
   if(on){for(const[m,k]of ALLCH)if(m&&m.cache)m.cache.delete(k);ALLCH=[];try{arenaC={}}catch(e){}cv.width=cv.height=1}
   else{resize();try{if(G.map&&!K)prebake()}catch(e){}}}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;TT+=dt;frameNo++;baked=0;
-  try{if(G.map){if(!K&&!panelOpen()){updatePlayer(dt);hdTick(dt);if(!K)updateEP(dt);animFoes(dt)}if(CAM.follow){const[px,py]=plPos(),k=Math.min(1,dt*6);const ty=py-camOffY()/CAM.z;CAM.x+=(px-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}clampCam();coverFree(!K&&coverOn());if(!K&&!coverOn())render();updateFX(dt);
+  try{if(G.map){if(!K&&!panelOpen()){updatePlayer(dt);hdTick(dt);if(!K)updateEP(dt);animFoes(dt)}if(CAM.follow){const[px,py]=plPos(),k=Math.min(1,dt*6);const ty=py-camOffY()/CAM.z;CAM.x+=(px-CAM.x)*k;CAM.y+=(ty-CAM.y)*k}clampCam();chWatch();coverFree(!K&&coverOn());if(!K&&!coverOn())render();updateFX(dt);
     if(K)drawKampf(dt);if(MM.dirty&&now-MM.last>250){buildMini();MM.last=now}if(!K&&!coverOn())drawMiniTo($('mini'),false);if(frameNo%30===0)drawAva();if(!K&&!panelOpen())drawQArrow()}}catch(err){console.error(err)}
   requestAnimationFrame(frame)}
 try{const gs=JSON.parse(fetchS(SETK)||'null');if(gs){Object.assign(SET,gs.set||{});NOTES=gs.notes||''}}catch(e){}
