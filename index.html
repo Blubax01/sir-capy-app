@@ -7806,7 +7806,7 @@ function vorOpen(o){o=o||{};if(VOR.on)return;let el=$('vor');
   Object.assign(VOR,{on:1,P:o.pages||VORP,end:o.onEnd||null,mode:o.open?'page':'cover',i:0,mT:0,pT:now+.3,said:0,nextT:0,t0:now,shake:0,shk:0,frz:0,cvs:VOR.cvs||[]});if(o.open)setTimeout(()=>{if(VOR.on&&VOR.mode==='page'&&VOR.i===0)vorMotif(VOR.P[0].m)},350);
   el.style.transitionDuration='';el.classList.add('on');document.body.classList.add('vorOn');void el.offsetWidth;el.classList.add('vis');requestAnimationFrame(vorLoop)}
 function vorOut(d){if(!VOR.on||VOR.mode==='out')return;VOR.mode='out';try{ttsStop()}catch(e){}const el=$('vor');el.style.transitionDuration=d+'s';el.classList.remove('vis');setTimeout(vorClose,d*1000+30)}
-function vorClose(){VOR.on=0;cvFree($('vorCv'));const el=$('vor');if(el){el.classList.remove('on','vis');el.style.transitionDuration=''}document.body.classList.remove('vorOn');const f=VOR.end;VOR.end=null;if(f)try{f()}catch(e){console.error(e)}}
+function vorClose(){VOR.on=0;cvFree($('vorCv'));for(const k in VOR.cvs||{})cvFree(VOR.cvs[k]);VOR.cvs=[];const el=$('vor');if(el){el.classList.remove('on','vis');el.style.transitionDuration=''}document.body.classList.remove('vorOn');const f=VOR.end;VOR.end=null;if(f)try{f()}catch(e){console.error(e)}}
 function vorTap(ev){if(!VOR.on)return;const now=performance.now()/1000;audio();
   if(VOR.mode==='cover'){VOR.mode='open';VOR.mT=now;vorRustle();[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'sine',.035,0,.1+i*.12));return}
   if(VOR.mode!=='page')return;
@@ -8228,7 +8228,15 @@ const HIMG={};
 IC.saege='<path d="M3 15l11-11 3 3-11 11H3z" fill="#c8ccd4" stroke="#2a1a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 16l1 1M7 14l1 1M9 12l1 1M11 10l1 1M13 8l1 1" stroke="#2a1a10" stroke-width="1"/><path d="M14 4l3-1 4 4-1 3-3-3z" fill="#a8743a" stroke="#2a1a10" stroke-width="1.2" stroke-linejoin="round"/>';
 IC.haus='<path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#2a1a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="#a8743a" stroke="#2a1a10" stroke-width="1.4"/><path d="M4 11.5Q12 2.5 20 11.5" fill="#79b84a" stroke="#3f6e1e" stroke-width="1.4"/><path d="M10 20v-5a2 2 0 0 1 4 0v5z" fill="#6fae3c" stroke="#2a1a10" stroke-width="1.2"/>';
 function hP(){const P=G.P;if(!P.haus)P.haus={r:{},s:{}};P.haus.r=P.haus.r||{};P.haus.s=P.haus.s||{};if(!P.moebel)P.moebel=[];return P.haus}
-function himg(k,s){return HIMG[k]||(HIMG[k]=(()=>{const im=new Image();im.onload=()=>{im.ok=1};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return im})())}
+function himg(k,s){return HIMG[k]||(HIMG[k]=(()=>{const im=new Image();im.onload=()=>{im.ok=1;hBake(im)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return im})())}
+/* Jedes Haus-Bild wird einmal in ein festes Bild umgewandelt (Sebastian 1.1.: bei einem voll eingerichteten Haus kam auf dem Tablet
+   bunter Salat, bei einem fast leeren nicht). Vorher wurde jedes Bild bei jedem Zoom neu aus der Vektorgrafik gemalt. */
+function hBake(im){try{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)return;const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  if(window.createImageBitmap)createImageBitmap(c).then(b=>{im.bm=b;c.width=c.height=1}).catch(()=>{im.bm=c});else im.bm=c}catch(e){}}
+/* Für Tests: Haus voll einrichten wie bei einem Capy, das fast alles geschafft hat */
+function hausFull(){const P=G.P,h=hP();G.L=makeLevel(15,null);G.map=G.L.world;G.L.bossDown=true;h.r={wohn:1,schlaf:1,kueche:1};P.moebel=Object.keys(HZB.it);P.ward=P.ward||{};P.ward.pet=['schnecke','marienkaefer','spatz','igel','gluehwurm','eichhoernchen'];
+  for(const s of Object.keys(HSLOT)){const b=typeof hxBS==='function'?hxBS(s):s,ids=Object.keys(HZB.it).filter(k=>HZB.it[k].slot===b);if(ids.length)h.s[s]=ids[ids.length-1]}return Object.keys(h.s).length}
+function himgDbg(){const v=Object.values(HIMG);return{n:v.length,ok:v.filter(i=>i.ok).length,bm:v.filter(i=>i.bm).length}}
 const HURL={};
 function hurl(id){if(HURL[id])return HURL[id];const it=HZB.it[id];try{HURL[id]=URL.createObjectURL(new Blob([it.svg],{type:'image/svg+xml'}))}catch(e){HURL[id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(it.svg)}return HURL[id]}
 /* Das „eigentliche“ Land: während eines Ausflugs das, in dem das Capy wirklich steht */
@@ -8259,7 +8267,7 @@ function hausMapDraw(D){try{hkDraw(D)}catch(e){}HAUS.plS=null;HAUS.plX=0;const d
     g.restore();g.fillStyle='rgba(255,250,190,'+k+')';for(let i=0;i<5;i++){const a=TT*2+i*1.3;circ(g,x+Math.cos(a)*24,y-20+Math.sin(a)*20,1.8);g.fill()}}])}
 function hausClose(noRet){if(HOME.on)homeLeave(!!noRet)}
 const HROOMN={stube:'Die Stube',wohn:'Das Wohnzimmer',schlaf:'Das Schlafzimmer',kueche:'Die Küche',troph:'Das Trophäenzimmer'};
-function hDraw(g,key,svg,at,box){const im=himg(key,svg);if(im.ok)g.drawImage(im,at[0]+box[0],at[1]+box[1],box[2],box[3]);return im.ok}
+function hDraw(g,key,svg,at,box){const im=himg(key,svg);if(im.ok)g.drawImage(im.bm||im,at[0]+box[0],at[1]+box[1],box[2],box[3]);return im.ok}
 function hGlow(g,x,y,r,now,col){const p=.75+.25*Math.sin(now*3+x*.05),gl=g.createRadialGradient(x,y,1,x,y,r*1.8);gl.addColorStop(0,'rgba(255,243,176,'+(.55*p)+')');gl.addColorStop(1,'rgba(255,243,176,0)');g.fillStyle=gl;circ(g,x,y,r*1.8);g.fill();
   g.fillStyle='#fff8d6';g.strokeStyle=col||'#e0b030';g.lineWidth=2.5;g.setLineDash([4,3]);circ(g,x,y,r);g.fill();g.stroke();g.setLineDash([]);g.strokeStyle='#c9962e';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x-r*.45,y);g.lineTo(x+r*.45,y);g.moveTo(x,y-r*.45);g.lineTo(x,y+r*.45);g.stroke()}
 function hMark(g,x,y,now){const yy=y+Math.sin(now*4)*4;g.fillStyle='#f2c84a';g.strokeStyle='#8a6410';g.lineWidth=2.5;circ(g,x,yy,12);g.fill();g.stroke();g.fillStyle='#5a3a1e';g.font='900 17px "Alegreya Sans",sans-serif';g.textAlign='center';g.fillText('!',x,yy+6);g.textAlign='left'}
@@ -8521,7 +8529,7 @@ function fbText(e){return e.role==='friend'?e.f[4]:FBT[e.k]||'Schön, dass wir u
 function fbuchOpen(){if(!G.P)return;fbSyncQ();let el=$('fbuch');if(!el){el=document.createElement('div');el.id='fbuch';el.innerHTML='<div class="fbBook"><div class="fbTabs" id="fbTabs"></div><div class="fbPage" id="fbPage"></div></div><button class="festX" id="fbX" aria-label="Buch zuklappen">×</button>';document.body.appendChild(el);
     $('fbX').addEventListener('click',()=>{snd('click');fbuchClose()})}
   el.classList.add('on');document.body.classList.add('fbOn');FBK.land=Math.min(15,hHomeIdx());FBK.sel=null;tone(392,.15,'triangle',.04);fbRender()}
-function fbuchClose(){const el=$('fbuch');if(el)el.classList.remove('on');document.body.classList.remove('fbOn');ttsStop();save()}
+function fbuchClose(){const el=$('fbuch');if(el)el.classList.remove('on');document.body.classList.remove('fbOn');ttsStop();fbFree();save()}
 function fbRender(){const h=Math.min(15,hHomeIdx()),tabs=$('fbTabs'),pg=$('fbPage');
   tabs.innerHTML=LEVELS.map((l,i)=>i>h?`<button class="fbTab fog" disabled aria-label="Noch nicht erreicht">☁</button>`:`<button class="fbTab${i===FBK.land?' on':''}${fbLandNew(i)?' neu':''}" data-l="${i}" aria-label="${esc(l.name)}"><canvas width="88" height="88" data-k="${l.boss.f}"></canvas></button>`).join('');
   for(const cv of tabs.querySelectorAll('canvas'))try{goalAva(cv,cv.dataset.k)}catch(e){}
@@ -8550,9 +8558,18 @@ function fbTally(n){if(n>=10)return`<b>${n}</b>`;let s='';for(let i=0;i<n;i++)s+
 /* Fotos ganz zeigen (Sebastian 1.1.: Endgegner und Freunde waren am Rand abgeschnitten, weil goalAva nur den Kopf groß zeigt):
    Figur groß auf eine Hilfsfläche malen, den wirklich bemalten Bereich suchen und ihn mit Rand ins Foto einpassen. Ergebnis wird gemerkt. */
 const FBIMG={};
-function fbFit(key,draw){if(FBIMG[key])return FBIMG[key];const S=360,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');try{draw(g,S)}catch(er){}
+/* Gemalt wird auf einer Hilfsfläche im Hauptspeicher; gemerkt wird nur der ausgeschnittene, verkleinerte Teil (höchstens 240 px).
+   Vorher blieb für jede Figur eine Fläche von 360 × 360 stehen, bei einem Capy, das fast alle kennt, rund 100 MB (Sebastian 1.1.: Salat auf dem Tablet). */
+let FBTMP=null;
+function fbFit(key,draw){if(FBIMG[key])return FBIMG[key];const S=360;if(!FBTMP){FBTMP=document.createElement('canvas');FBTMP.width=FBTMP.height=S}
+  const g=FBTMP.getContext('2d',{willReadFrequently:true});g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S,S);try{draw(g,S)}catch(er){}g.setTransform(1,0,0,1,0,0);
   let x0=S,y0=S,x1=-1,y1=-1;try{const d=g.getImageData(0,0,S,S).data;for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2)if(d[(y*S+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}catch(er){}
-  if(x1<0){x0=0;y0=0;x1=S;y1=S}return FBIMG[key]={c,b:[x0,y0,x1+2,y1+2]}}
+  if(x1<0){x0=0;y0=0;x1=S-2;y1=S-2}x1=Math.min(S,x1+2);y1=Math.min(S,y1+2);const bw=x1-x0,bh=y1-y0,k=Math.min(1,240/Math.max(bw,bh)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(bw*k));c.height=Math.max(1,Math.round(bh*k));c.getContext('2d').drawImage(FBTMP,x0,y0,bw,bh,0,0,c.width,c.height);
+  return FBIMG[key]={c,b:[0,0,c.width,c.height]}}
+/* Beim Schließen alles Gemalte wieder freigeben */
+function fbFree(){for(const k in FBIMG){try{FBIMG[k].c.width=FBIMG[k].c.height=1}catch(e){}delete FBIMG[k]}if(FBTMP){FBTMP.width=FBTMP.height=1;FBTMP=null}
+  for(const id of['fbTabs','fbPage']){const el=$(id);if(!el)continue;for(const c of el.querySelectorAll('canvas'))c.width=c.height=1;el.innerHTML=''}}
 /* Capy-Bilder laden erst nach und nach: dann Fotos der Freunde neu malen (sonst bleibt ein grauer Umriss gemerkt) */
 function fbCapyCb(){for(const k in FBIMG)if(k.startsWith('q:'))delete FBIMG[k];const el=$('fbuch');if(el&&el.classList.contains('on'))for(const b of document.querySelectorAll('#fbPage .fbPh[data-k^="q:"]')){const e=fbEntries(FBK.land).find(x=>x.k===b.dataset.k);if(e)fbPhoto(b.querySelector('canvas'),e)}}
 function fbFigure(e){if(e.role==='friend')CAPYCB.add(fbCapyCb);return fbFit(e.k,(g,S)=>{if(e.role==='friend'){g.translate(S/2,S*.78);g.scale(3.2,3.2);const f=e.f[2],ent=Object.assign({typ:'npc',n:e.f[3],c:0,r:0},f);if(f.look==='maus')drawMouse(g,0,0,1.25,1,0,false,f.cl,{npc:1,fur:f.fur||'braun',cloak:f.cl});else drawQE(g,ent,0,0,true)}
@@ -8851,7 +8868,7 @@ function homeOver(g){if(!(G.sub&&G.sub.home))return;hxDoorDraw(g);hxSwapDraw(g);
   for(let i=0;i<9;i++){const ph=i*2.3,x=x0+((Math.sin(t*.13+ph)+1)/2)*(x1-x0),y=y0-20+((Math.sin(t*.17+ph*1.7)+1)/2)*(y1-y0),f=.5+.5*Math.sin(t*3+ph);
     const gl=g.createRadialGradient(x,y,.5,x,y,7);gl.addColorStop(0,'rgba(255,236,150,'+(.8*f)+')');gl.addColorStop(1,'rgba(255,236,150,0)');g.fillStyle=gl;g.beginPath();g.arc(x,y,7,0,7);g.fill()}}
 /* ---------- zeichnen (aus drawEnt) ---------- */
-function hxImg(g,key,svg,x,y,box,f){const im=himg(key,svg);if(im.ok)g.drawImage(im,x+box[0]*f,y+box[1]*f,box[2]*f,box[3]*f);return im.ok}
+function hxImg(g,key,svg,x,y,box,f){const im=himg(key,svg);if(im.ok)g.drawImage(im.bm||im,x+box[0]*f,y+box[1]*f,box[2]*f,box[3]*f);return im.ok}
 /* Sockel für die Andenken (Sebastian 30.12.: auf der Wand sah es merkwürdig aus): Holzsäule mit goldenem Rand und Samtkissen */
 function hxUseDraw(g,e,id,x,by,S,t){const f=PL.face||1;
   if(hxBS(e.sl)==='sessel'){g.save();g.translate(x,by-8);g.scale(1,.86);drawMouse(g,0,0,.92,1,t,false);g.restore()}
@@ -9162,7 +9179,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='0ACB';
+const CAPYVER='E19A';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
