@@ -1202,13 +1202,19 @@ function drawTile(g,m,c,r){
   g.strokeStyle=shade(P.top,-.6);g.globalAlpha=.75;g.lineWidth=1.3;g.lineJoin='round';g.beginPath();hexPath(g,x,y,ri);g.stroke();if(d>0){g.beginPath();g.moveTo(x+ri*CO[0][0],y+ri*CO[0][1]+d);g.lineTo(x+ri*CO[1][0],y+ri*CO[1][1]+d);g.lineTo(x+ri*CO[2][0],y+ri*CO[2][1]+d);g.stroke()}g.globalAlpha=1;
   if(P.obj)OBJ[P.obj](g,x,y,n,P);else if(T.d&&DECO[T.d])DECO[T.d](g,x+(n()-.5)*10,y+4+(n()-.5)*6,n);
 }
-const CH=512,BAKE=Math.min(1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[],CHLOST=0;
+/* Sparsame Grafik (Sebastian 1.1., Galaxy Tab A8 mit Mali-G52 und 3 GB: der Boden im Zuhause und die Reisekarte waren bunter Salat).
+   Auf Android und Geräten mit wenig Speicher werden die Kartenstücke im Hauptspeicher gemalt statt auf der Grafikkarte
+   (willReadFrequently) und etwas kleiner (BAKE 1,25 statt 1,5). Umschalten in der Werkstatt (Schlüssel capy-gfx: auto, spar, voll). */
+const GFXM=(()=>{try{return localStorage.getItem('capy-gfx')||'auto'}catch(e){return'auto'}})();
+const SPAR=GFXM==='spar'||(GFXM!=='voll'&&(/Android/i.test(navigator.userAgent)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4)));
+const CH2D=SPAR?{willReadFrequently:true}:undefined;
+const CH=512,BAKE=Math.min(SPAR?1.25:1.5,window.devicePixelRatio||1);let baked=0,frameNo=0,CHNEED=0,ALLCH=[],CHLOST=0;
 /* Weit herausgezoomt (Sebastian 26.12.: dunkle Rechtecke auf dem Tablet): Es waren mehr Kartenstücke sichtbar, als im Speicher Platz hatten.
    Jedes Bild wurden Stücke weggeworfen und neu gemalt, dazwischen blieben Löcher. Jetzt: ab Zoom FARZ große Stücke (CHF) in kleinerer Auflösung,
    der Speicher wächst mit der Zahl sichtbarer Stücke, und was gerade zu sehen ist, wird nie weggeworfen. */
 const CHF=1024,FARZ=.62,LOD0={S:CH,sc:BAKE,p:''},LODF={S:CHF,sc:BAKE*.62,p:'F'};
 function chLod(z){return z<FARZ?LODF:LOD0}
-function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');try{cv.addEventListener('contextlost',()=>{CHLOST=1})}catch(e){}cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d');g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
+function bake(m,cx,cy,S=CH,sc=BAKE){const cv=document.createElement('canvas');try{cv.addEventListener('contextlost',()=>{CHLOST=1})}catch(e){}cv.width=cv.height=Math.ceil(S*sc);const g=cv.getContext('2d',CH2D);g.setTransform(sc,0,0,sc,-cx*S*sc,-cy*S*sc);const X0=cx*S,Y0=cy*S;g.fillStyle=m.pal.gap;g.fillRect(X0,Y0,S,S);
   const r0=Math.max(0,Math.floor((Y0-PAD-R*2-5*EH)/VS)-1),r1=Math.min(m.h-1,Math.ceil((Y0+S-PAD+R*3.2)/VS)+1),c0=Math.max(0,Math.floor((X0-PAD-HW*1.5)/HW)-1),c1=Math.min(m.w-1,Math.ceil((X0+S-PAD)/HW)+1);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)drawTile(g,m,c,r);return cv}
 function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cache.get(k);if(ch){ch.u=frameNo;return ch.cv}if(!force&&baked>=2)return null;baked+=L.p?2:1;ch={cv:bake(m,cx,cy,L.S,L.sc),u:frameNo};m.cache.set(k,ch);ALLCH.push([m,k]);
@@ -1217,7 +1223,7 @@ function getChunk(m,cx,cy,force,L){L=L||LOD0;const k=L.p+cx+','+cy;let ch=m.cach
 /* Fehlt ein Stück noch, wird solange das andere Format gezeigt, wenn es schon gemalt ist */
 function chunkFallback(m,cx,cy,L,ox,oy,z){if(L.p){for(let j=0;j<2;j++)for(let i=0;i<2;i++){const c=m.cache.get((cx*2+i)+','+(cy*2+j));if(c){c.u=frameNo;ctx.drawImage(c.cv,ox+(cx*2+i)*CH*z,oy+(cy*2+j)*CH*z,CH*z+.6,CH*z+.6)}}return}
   const fx=Math.floor(cx/2),fy=Math.floor(cy/2),c=m.cache.get('F'+fx+','+fy);if(!c)return;c.u=frameNo;const q=CH*LODF.sc;ctx.drawImage(c.cv,(cx-fx*2)*q,(cy-fy*2)*q,q,q,ox+cx*CH*z,oy+cy*CH*z,CH*z+.6,CH*z+.6)}
-function bakeAll(m){const cv=document.createElement('canvas'),s=2;cv.width=Math.ceil(m.pxW*s);cv.height=Math.ceil(m.pxH*s);const g=cv.getContext('2d');g.setTransform(s,0,0,s,0,0);g.fillStyle=m.pal.gap;g.fillRect(0,0,m.pxW,m.pxH);for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)drawTile(g,m,c,r);return{cv,w:m.pxW,h:m.pxH}}
+function bakeAll(m){const cv=document.createElement('canvas'),s=SPAR?1.5:2;cv.width=Math.ceil(m.pxW*s);cv.height=Math.ceil(m.pxH*s);const g=cv.getContext('2d',CH2D);g.setTransform(s,0,0,s,0,0);g.fillStyle=m.pal.gap;g.fillRect(0,0,m.pxW,m.pxH);for(let r=0;r<m.h;r++)for(let c=0;c<m.w;c++)drawTile(g,m,c,r);return{cv,w:m.pxW,h:m.pxH}}
 
 /* ---------- Wegfindung ---------- */
 function astar(m,sc,sr,gc,gr,cost,allowGoal,maxN=8000,hmin=1){
@@ -3054,8 +3060,8 @@ function meltAt(e,c,r){if(EP||PL.seg||K||panelOpen())return;const m=G.map,P=G.P,
   if(e){e.ice=0;(st.meltE=st.meltE||[]).push(e.id)}else{const t=m.T(c,r);t.k='floor';t.e=0;t.d=null;(st.melt=st.melt||[]).push(r*m.w+c);m.cache.clear();prebake();MM.dirty=true;reveal(c,r,2)}
   if(Lt.t<=0){const nm=LIGHT[Lt.k].nm;P.lit=null;setTimeout(()=>tipOnce('runter','Deine '+nm+' ist dabei heruntergebrannt.'),400)}
   LDS='';lightDraw();save();PL.seen=visFoeIds();enemyPhase(()=>{updCtx();hud()})}
-const DK=document.createElement('canvas');let HEXD=0;
-function drawDark(ox,oy,z){const m=G.map;if(!HEXD){const a=m.top(0,2),b=m.top(1,2);HEXD=Math.abs(b[0]-a[0])||30}
+const DK=document.createElement('canvas');let HEXD=0,DKU=0;
+function drawDark(ox,oy,z){DKU=frameNo;const m=G.map;if(!HEXD){const a=m.top(0,2),b=m.top(1,2);HEXD=Math.abs(b[0]-a[0])||30}
   const W=Math.ceil(VW*DPR),H=Math.ceil(VH*DPR);if(DK.width!==W||DK.height!==H){DK.width=W;DK.height=H}const g=DK.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle='rgba(6,4,12,.74)';g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';
   const hole=(x,y,rw,fl)=>{const sx=(x*z+ox)*DPR,sy=(y*z+oy)*DPR,R1=rw*z*DPR*(1+fl);const gr=g.createRadialGradient(sx,sy,R1*.15,sx,sy,R1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.72,'rgba(0,0,0,.97)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(sx-R1,sy-R1,R1*2,R1*2)};
   const P=G.P,pp=plPos(),fl=P.lit?Math.sin(TT*9)*.02+Math.sin(TT*23)*.012:0;hole(pp[0],pp[1]-6,(lightRad()+.75)*HEXD,fl);
@@ -3837,6 +3843,7 @@ function openWerk(){const segS=['S','M','L'].map(k=>`<button class="${SET.size==
   <div class="set"><label>Reichweite zeigen</label><button class="tg ${SET.reach?'on':''}" data-a="tg" data-k="reach" aria-label="Reichweite zeigen"></button><small>Hell gefüllt: so weit kommt das Capy in diesem Zug. Gepunktet: so weit sieht es.</small></div>
   <div class="set"><label>Gegner-Sicht zeigen</label><button class="tg ${SET.zone?'on':''}" data-a="tg" data-k="zone" aria-label="Gegner-Sicht zeigen"></button><small>Rot schraffiert: hier entdecken dich Gegner und kommen auf dich zu.</small></div>
   <div class="set"><label>Gegner-Absicht zeigen</label><button class="tg ${SET.intent?'on':''}" data-a="tg" data-k="intent" aria-label="Gegner-Absicht zeigen"></button><small>Im Kampf steht über dem Gegner, was er als Nächstes tut.</small></div>
+  <div class="set"><label>Grafik</label><div class="seg">${[['auto','Automatisch'],['spar','Sparsam'],['voll','Voll']].map(([k,n])=>`<button class="${GFXM===k?'on':''}" data-a="setGfx" data-v="${k}">${n}</button>`).join('')}</div><small>Sparsam malt die Karte im Hauptspeicher (gegen bunte Streifen auf schwachen Tablets). Gerade: ${SPAR?'sparsam':'voll'}. Wirkt nach dem Neuladen.</small></div>
   <div class="set"><label>Kartengröße</label><div class="seg">${segS}</div><small>S 40×30, M 56×40, L 72×52 Felder</small></div>
   <div class="set"><label>Nebel</label><button class="tg ${SET.fog?'on':''}" data-a="tg" data-k="fog" aria-label="Nebel"></button></div>
   <div class="set"><label>Unverwundbar</label><button class="tg ${SET.god?'on':''}" data-a="tg" data-k="god" aria-label="Unverwundbar"></button></div>
@@ -3864,7 +3871,7 @@ ACT.jumpGo=d=>{const i=+d.i,P=G.P;if(i>=3)P.rel=Object.assign(P.rel||{},{'Drache
 ACT.newWorld=()=>{SET.seed=(Math.random()*1e9)>>>0;ov.classList.remove('on');document.body.classList.remove('pan','ttl');G.L=makeLevel(G.L.idx,null);OFFERS=[];reveal0();enterWorld(G.L.vil.c,G.L.vil.r);save();toast('Eine neue Karte!')};
 ACT.newGame=()=>{panel(`<h2>Ganz neues Spiel?</h2><p>Das Capy fängt wieder auf Stufe 1 an, und die Karte wird neu gewürfelt. Einstellungen und Notizen bleiben.</p><div class="row"><button class="btn p" data-a="newGameYes">Ja, neu anfangen</button><button class="btn" data-a="close">Abbrechen</button></div>`)};
 ACT.newGameYes=()=>ACT.newMouse();
-
+ACT.setGfx=d=>{try{localStorage.setItem('capy-gfx',d.v)}catch(e){}snd('click');try{if(G.P)save()}catch(e){}setTimeout(()=>{try{location.reload()}catch(e){}},150)};
 /* ---------- Dornental (Level 6): Dornenranken, Laubhaufen und diebische Elstern ----------
    Dornenranken versperren Wege und Orte. Man schneidet sie frei wie eine Kiste (antippen, 2 Schläge).
    Laubhaufen decken sich beim Hineinlaufen auf: Kerne, eine Kerze, ein Heilkraut, nichts oder eine kleine Falle.
@@ -9136,7 +9143,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='CC5A';
+const CAPYVER='5870';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
@@ -9144,7 +9151,7 @@ function cvFree(c){if(c&&(c.width>1||c.height>1)){c.width=1;c.height=1}}
 /* Kartenstücke wegwerfen: beim Wechsel auf eine andere Karte die der alten, beim Zurückkommen in die App (Android kann die Grafik im
    Hintergrund verlieren) und wenn der Browser meldet, dass eine Zeichenfläche verloren ging, alle. Sie werden neu gemalt. */
 let CHMAP=null;function chPurge(all){const keep=all?null:G.map;ALLCH=ALLCH.filter(([m,k])=>{if(m===keep)return true;if(m&&m.cache)m.cache.delete(k);return false});if(all)try{for(const m of[G.map])if(m&&m.cache)m.cache.clear()}catch(e){}}
-function chWatch(){if(CHLOST){CHLOST=0;chPurge(true)}if(G.map!==CHMAP){CHMAP=G.map;chPurge(false)}}
+function chWatch(){if(DK.width>1&&frameNo-DKU>90)cvFree(DK);if(CHLOST){CHLOST=0;chPurge(true)}if(G.map!==CHMAP){CHMAP=G.map;chPurge(false)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chPurge(true);try{arenaC={}}catch(e){}try{if(G.map&&!K&&!coverOn())prebake()}catch(e){}}});
 function coverOn(){return (typeof RK!=='undefined'&&RK.on)||(typeof FEST!=='undefined'&&FEST.on)||document.body.classList.contains('fbOn')}
 /* Speicher frei machen, solange Reisekarte, Freundschaftsbuch oder Fest alles abdecken (Sebastian 1.1.: auf dem Tablet fehlten Teile
