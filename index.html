@@ -1317,7 +1317,28 @@ const RAETSEL=[
   {q:'Was gehört dir, wird aber von anderen viel öfter benutzt als von dir?',a:['Dein Name','Dein Schwert','Dein Käse','Dein Bett']},
   {q:'NAME_MUTTER',a:['NAME','Pep','Pap','Pop']},
   {q:'Was läuft, hat aber keine Beine?',a:['Die Nase, wenn du Schnupfen hast','Ein Hase','Eine Ameise','Ein Tisch']},
-  {q:'Was fällt, ohne sich je wehzutun?',a:['Der Regen','Ein Glas','Ein Ritter','Ein Capy']}
+  {q:'Was fällt, ohne sich je wehzutun?',a:['Der Regen','Ein Glas','Ein Ritter','Ein Capy']},
+  /* neu (Sebastian 2.1.: die Rätsel wiederholten sich; ausgesucht aus einer Liste, schwere mit Buchstaben und Zahlen bewusst weggelassen) */
+  {q:'Welches Tier trägt sein Haus immer mit sich?',a:['Die Schnecke','Der Igel','Die Ente','Der Frosch']},
+  {q:'Es ist weiß, fällt vom Himmel und wird im Warmen zu Wasser. Was ist das?',a:['Schnee','Zucker','Mehl','Watte']},
+  {q:'Was läuft dir immer hinterher, wenn die Sonne scheint?',a:['Dein Schatten','Dein Begleiter','Ein Käfer','Der Wind']},
+  {q:'Was hat vier Beine und kann trotzdem nicht laufen?',a:['Ein Tisch','Ein Hund','Ein Capy','Ein Käfer']},
+  {q:'Es summt, hat Flügel und macht Honig. Wer ist das?',a:['Die Biene','Die Fliege','Der Schmetterling','Die Ameise']},
+  {q:'Ein Capy findet 2 Eicheln und dann noch 3. Wie viele hat es jetzt?',a:['5','4','6','3']},
+  {q:'Was hat viele Blätter, ist aber kein Baum?',a:['Ein Buch','Ein Busch','Ein Salat','Ein Kleeblatt']},
+  {q:'Was ist rund, hat kein Ende, und man trägt es am Finger?',a:['Ein Ring','Ein Handschuh','Ein Knopf','Ein Pflaster']},
+  {q:'Welcher Hahn kräht nie?',a:['Der Wasserhahn','Der Wetterhahn','Der Gockel','Der Haushahn']},
+  {q:'Welche Birne kann man nicht essen?',a:['Die Glühbirne','Die Gartenbirne','Die Kochbirne','Die Saftbirne']},
+  {q:'Mit welchem Schlüssel kann man keine Tür aufschließen?',a:['Mit dem Schraubenschlüssel','Mit dem Haustürschlüssel','Mit dem Burgschlüssel','Mit dem Kellerschlüssel']},
+  {q:'Was hat einen Hut, aber keinen Kopf, und einen Fuß, aber keinen Schuh?',a:['Ein Pilz','Ein Zwerg','Ein Capy','Ein Zauberer']},
+  {q:'Was hat eine Krone, ist aber kein König?',a:['Ein Baum','Ein Prinz','Ein Drache','Ein Hahn']},
+  {q:'Was hat einen Bart, aber kein Gesicht?',a:['Ein Schlüssel','Ein Opa','Ein Zwerg','Eine Ziege']},
+  {q:'Es hängt an der Wand und gibt jedem die Hand. Was ist das?',a:['Das Handtuch','Das Bild','Die Uhr','Der Spiegel']},
+  {q:'Es fliegt ohne Flügel und weint ohne Augen. Was ist das?',a:['Eine Wolke','Ein Vogel','Ein Drachen','Ein Blatt']},
+  {q:'Wer antwortet dir immer, spricht aber nie zuerst?',a:['Das Echo','Der Papagei','Der Wind','Die Eule']},
+  {q:'Was kann man fangen, aber nicht werfen?',a:['Einen Schnupfen','Einen Ball','Einen Fisch','Eine Nuss']},
+  {q:'Klein und rund mit einem Hütchen, und aus mir wächst ein großer Baum. Was bin ich?',a:['Eine Eichel','Ein Kieselstein','Ein Pilz','Eine Beere']},
+  {q:'Was hat ein Öhr, kann aber nicht hören?',a:['Eine Nähnadel','Ein Hase','Ein Eimer','Ein Schild']}
 ];
 const RUNES=[
   {c:'#ffcf4a',p:'<circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/>'},
@@ -2884,7 +2905,7 @@ function latDraw(){const P=PZ;panel(`<h2>Glühwürmchen-Laternen</h2><p>Bring al
 ACT.lan=d=>{if(!PZ||PZ.t!=='lat'||PZ.done)return;for(const j of LADJ[+d.i])PZ.on[j]=!PZ.on[j];PZ.moves++;tone(500+(+d.i)*60,.12,'sine',.07);if(PZ.on.every(Boolean)){PZ.done=true;latDraw();solved()}else latDraw()};
 ACT.latReset=()=>{if(PZ){PZ.on=PZ.start.slice();PZ.moves=0;latDraw()}};
 function puzRaetsel(keep){const need=2+(G.L.idx>0?1:0);if(!keep||!PZ||PZ.t!=='rae')PZ={t:'rae',need,ok:0,used:[]};const Z=PZ;
-  let pool=RAETSEL.filter(r=>!Z.used.includes(r));if(!pool.length){Z.used=[];pool=RAETSEL.slice()}const r=pick(pool);Z.used.push(r);Z.r=r;
+  /* Jedes Capy merkt sich gestellte Rätsel (P.rq), eins kommt erst wieder, wenn alle anderen dran waren (Sebastian 2.1.) */const PQ=G.P.rq||(G.P.rq=[]);let pool=RAETSEL.filter(r=>!Z.used.includes(r)&&!PQ.includes(r.q));if(!pool.length){PQ.length=0;pool=RAETSEL.filter(r=>!Z.used.includes(r))}if(!pool.length){Z.used=[];pool=RAETSEL.slice()}const r=pick(pool);Z.used.push(r);PQ.push(r.q);Z.r=r;
   const nm=G.P.nm,q=r.q==='NAME_MUTTER'?`${nm}s Mutter hat vier Kinder. Drei heißen Pep, Pap und Pop. Wie heißt das vierte Kind?`:r.q;
   const ans=r.a.map((a,i)=>({a:a==='NAME'?nm:a,ok:!i})).sort(()=>Math.random()-.5);
   panel(`<h2>Der sprechende Stein</h2><p>Eine tiefe Stimme brummt: „Beantworte ${need} Rätsel hintereinander richtig, dann öffne ich das Tor.“</p><div class="seqd">${Array.from({length:need},(_,i)=>`<i class="${i<Z.ok?'on':''}"></i>`).join('')}</div><div class="q" style="margin-top:10px">${esc(q)}</div><div class="ans">${ans.map(x=>`<button class="btn" data-a="ans" data-ok="${x.ok?1:0}">${esc(x.a)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="close">Später</button></div>`)}
@@ -9179,7 +9200,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='FD00';
+const CAPYVER='84BA';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
