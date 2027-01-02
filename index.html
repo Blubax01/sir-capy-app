@@ -1338,7 +1338,7 @@ const RAETSEL=[
   {q:'Wer antwortet dir immer, spricht aber nie zuerst?',a:['Das Echo','Der Papagei','Der Wind','Die Eule']},
   {q:'Was kann man fangen, aber nicht werfen?',a:['Einen Schnupfen','Einen Ball','Einen Fisch','Eine Nuss']},
   {q:'Klein und rund mit einem Hütchen, und aus mir wächst ein großer Baum. Was bin ich?',a:['Eine Eichel','Ein Kieselstein','Ein Pilz','Eine Beere']},
-  {q:'Was hat ein Öhr, kann aber nicht hören?',a:['Eine Nähnadel','Ein Hase','Ein Eimer','Ein Schild']}
+  {q:'Welcher Bär ist süß und hat gar kein Fell?',a:['Der Gummibär','Der Eisbär','Der Braunbär','Der Teddybär']}
 ];
 const RUNES=[
   {c:'#ffcf4a',p:'<circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/>'},
@@ -4744,7 +4744,7 @@ function spSpark(){const T=SPT;if(!T)return;if(T.n>=5){setTimeout(()=>spCast(T.h
   const s=document.createElement('button');s.className='spSpk';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--c',T.col);s.style.setProperty('--d',life+'ms');s.setAttribute('aria-label','Funke');s.innerHTML='<i></i>';
   let done=false;const fin=hit=>{if(done)return;done=true;const dot=T.o.querySelectorAll('.spDots i')[T.n];if(dot)dot.className=hit?'ok':'no';T.n++;if(hit){T.hit++;s.classList.add('pop');tone(880+T.hit*120,.12,'sine',.06)}else{s.classList.add('gone');tone(220,.08,'sine',.03)}setTimeout(()=>s.remove(),300);setTimeout(spSpark,hit?220:160)};
   s.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();fin(true)});T.o.appendChild(s);setTimeout(()=>fin(false),life)}
-function spCast(hits){const P=G.P,T=SPT;SPT=null;if(T)T.o.remove();if(!K||K.end)return;const k=P.spell,S=SPELLS[k],F=K.F,st=stats();
+function spCast(hits){const P=G.P,T=SPT;SPT=null;if(T)T.o.remove();if(!K||K.end)return;const k=P.spell,S=SPELLS[k],F=K.F,st=stats();if(!S&&k!=='blitz'&&k!=='stein')return;/* kein Zauber mehr ausgerüstet (kam im Smoke-Test vor, der den Zauber nach 7 Sekunden zurücksetzt) */
   if(k==='blitz'){spBlitzCast(hits);return}if(k==='stein'){spSteinCast(hits);return}
   const fr=k==='frost';let n=Math.round((dice(2,st.die)+st.bon)*(fr?.3+.2*hits:.5+.35*hits)*spPow());const eff=F.frost&&(k==='feuer'||k==='sonne');if(eff)n=Math.round(n*1.5);n=Math.max(1,n);
   P.spCd=spCdMax();K.spFx={k,t0:performance.now(),hits};snd(hits>=4?'crit':'hit');[523,659,784,1046].slice(0,1+Math.min(3,hits)).forEach((f,i)=>tone(f,.25,'triangle',.05,0,i*.08));
@@ -9200,7 +9200,7 @@ $('bQuest').onclick=$('bQuestL').onclick=()=>{snd('click');openQuests()};$('bWai
 
 let last=performance.now();
 /* Reisekarte und Freundschaftsbuch decken den ganzen Bildschirm ab: dann die Karte darunter nicht malen (spart Grafikspeicher auf dem Tablet, Sebastian 1.1.) */
-const CAPYVER='84BA';
+const CAPYVER='C3D2';
 /* Große Zeichenflächen freigeben, sobald sie nicht mehr gebraucht werden (Sebastian 1.1.: auf dem Tablet war der Boden im Zuhause voller
    bunter Streifen, vorher schon die Reisekarte; Verdacht: Grafikspeicher voll). Kampf, Fest, Märchenbuch und die Szene vor dem Haus
    behielten ihre bildschirmgroße Fläche auch nach dem Schließen, zusammen mehrere Bildschirme voll. */
